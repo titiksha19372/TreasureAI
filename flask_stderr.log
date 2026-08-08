@@ -1,0 +1,44 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.36.154.228:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 979-851-895
+127.0.0.1 - - [19/May/2026 10:34:11] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [19/May/2026 10:34:11] "GET /login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:34:17] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [19/May/2026 10:34:17] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [19/May/2026 10:34:17] "GET /login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:34:17] "GET /login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:34:43] "GET /login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:34:44] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 10:34:54] "POST /login HTTP/1.1" 302 -
+C:\Users\titik\Downloads\ai_treasury_system\ai_treasury_system\app.py:517: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  return User.query.get(int(user_id))
+127.0.0.1 - - [19/May/2026 10:34:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:34:55] "GET /favicon.ico HTTP/1.1" 204 -
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779167128.724127   13392 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779167149.315319   13392 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1779167153.123644   13392 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+127.0.0.1 - - [19/May/2026 10:36:49] "POST /run HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:36:50] "GET /api/upload_history HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:36:50] "GET /api/fraud_investigations HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:52:22] "GET /logout HTTP/1.1" 302 -
+127.0.0.1 - - [19/May/2026 10:52:22] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:52:24] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 10:52:40] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [19/May/2026 10:52:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 10:52:40] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 11:08:23] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 11:13:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 11:14:00] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 11:14:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 11:14:15] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [19/May/2026 11:14:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/May/2026 11:14:17] "GET /favicon.ico HTTP/1.1" 204 -

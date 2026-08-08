@@ -1,0 +1,14 @@
+Database tables created / verified.
+
+  ╔══════════════════════════════════════════════╗
+  ║   TreasureAI — Treasury Management System   ║
+  ║   Starting Flask development server...      ║
+  ╚══════════════════════════════════════════════╝
+
+  URL      : http://127.0.0.1:5000
+  Admin    : titiksha.patil / Treasury@2026
+  Analyst  : rahul.sharma   / Analyst@123
+  
+ * Serving Flask app 'app'
+ * Debug mode: on
+Database tables created / verified.
