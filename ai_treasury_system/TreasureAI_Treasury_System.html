@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TreasureAI — Enterprise Treasury Management System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0f2040;--navy2:#1a3260;--navy3:#243d75;
+    --blue:#2563eb;--blue-light:#3b82f6;--blue-pale:#eff6ff;
+    --gold:#f59e0b;--gold-light:#fef3c7;
+    --green:#16a34a;--green-light:#dcfce7;
+    --red:#dc2626;--red-light:#fee2e2;
+    --amber:#d97706;--amber-light:#fef3c7;
+    --purple:#7c3aed;--purple-light:#ede9fe;
+    --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+    --gray-300:#cbd5e1;--gray-400:#94a3b8;--gray-500:#64748b;
+    --gray-600:#475569;--gray-700:#334155;--gray-800:#1e293b;
+    --sidebar-w:240px;--topbar-h:60px;--radius:8px;--radius-lg:12px;
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:14px}
+
+  /* ── AUTH ── */
+  #auth{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0f2040 0%,#1a3260 50%,#243d75 100%)}
+  .auth-card{background:#fff;border-radius:16px;padding:40px;width:400px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+  .auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+  .auth-logo-icon{width:44px;height:44px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .auth-logo-icon svg{width:24px;height:24px;fill:var(--gold)}
+  .auth-title{font-size:22px;font-weight:700;color:var(--navy)}
+  .auth-sub{font-size:12px;color:var(--gray-500)}
+  .auth-card h2{font-size:20px;font-weight:600;color:var(--gray-800);margin-bottom:6px}
+  .auth-card p{color:var(--gray-500);font-size:13px;margin-bottom:28px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+  .form-group input{width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;color:var(--gray-800);outline:none;transition:border-color .2s}
+  .form-group input:focus{border-color:var(--blue)}
+  .btn-primary{width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;margin-top:8px}
+  .btn-primary:hover{background:var(--navy2)}
+  .auth-badge{text-align:center;margin-top:24px;font-size:12px;color:var(--gray-400)}
+  .auth-badge span{color:var(--gold);font-weight:600}
+
+  /* ── APP SHELL ── */
+  #app{display:none;height:100vh;overflow:hidden}
+  #app.active{display:flex}
+
+  /* ── SIDEBAR ── */
+  .sidebar{width:var(--sidebar-w);background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+  .sidebar-logo{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sidebar-logo-wrap{display:flex;align-items:center;gap:10px}
+  .sidebar-logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .sidebar-logo-icon svg{width:20px;height:20px;fill:var(--navy)}
+  .sidebar-logo-text{color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+  .sidebar-logo-sub{color:rgba(255,255,255,.45);font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+  .sidebar-section{padding:16px 12px 8px;font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.3);text-transform:uppercase}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:2px 8px;border-radius:var(--radius);color:rgba(255,255,255,.65);cursor:pointer;transition:all .15s;font-size:13px;font-weight:500}
+  .nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+  .nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav-item:hover svg{opacity:1}
+  .nav-item.active{background:rgba(255,255,255,.12);color:#fff}
+  .nav-item.active svg{opacity:1}
+  .nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center}
+  .sidebar-footer{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+  .user-info{display:flex;align-items:center;gap:10px;padding:8px}
+  .user-avatar{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--navy);flex-shrink:0}
+  .user-name{color:#fff;font-size:13px;font-weight:500}
+  .user-role{color:rgba(255,255,255,.4);font-size:11px}
+
+  /* ── MAIN AREA ── */
+  .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0}
+  .topbar-title{font-size:18px;font-weight:700;color:var(--gray-800);flex:1}
+  .topbar-sub{font-size:12px;color:var(--gray-500);font-weight:400;margin-left:8px}
+  .topbar-time{font-size:12px;color:var(--gray-500)}
+  .topbar-notif{position:relative;cursor:pointer;padding:8px}
+  .topbar-notif svg{width:18px;height:18px;color:var(--gray-500)}
+  .notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+  .topbar-status{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--green-light);border-radius:20px;font-size:12px;color:var(--green);font-weight:600}
+  .status-dot{width:6px;height:6px;background:var(--green);border-radius:50%}
+  .content{flex:1;overflow-y:auto;padding:24px}
+
+  /* ── CARDS ── */
+  .page{display:none}.page.active{display:block}
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+  .kpi-card{background:#fff;border-radius:var(--radius-lg);padding:18px;border:1px solid var(--gray-200)}
+  .kpi-label{font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .kpi-label svg{width:14px;height:14px}
+  .kpi-value{font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+  .kpi-change{font-size:12px;font-weight:500}
+  .kpi-change.up{color:var(--green)}.kpi-change.down{color:var(--red)}.kpi-change.neutral{color:var(--gray-500)}
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+  .grid-equal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-200);overflow:hidden}
+  .card-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px}
+  .card-title{font-size:14px;font-weight:600;color:var(--gray-800);flex:1}
+  .card-sub{font-size:12px;color:var(--gray-500)}
+  .card-body{padding:20px}
+  .card-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+  .badge-blue{background:var(--blue-pale);color:var(--blue)}
+  .badge-green{background:var(--green-light);color:var(--green)}
+  .badge-red{background:var(--red-light);color:var(--red)}
+  .badge-amber{background:var(--amber-light);color:var(--amber)}
+  .badge-purple{background:var(--purple-light);color:var(--purple)}
+
+  /* ── TABLES ── */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead tr{background:var(--gray-50)}
+  th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--gray-200)}
+  td{padding:10px 16px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--gray-50)}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+
+  /* ── METRIC BLOCK ── */
+  .metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .metric-box{background:var(--gray-50);border-radius:var(--radius);padding:14px;text-align:center;border:1px solid var(--gray-200)}
+  .metric-val{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:2px}
+  .metric-lbl{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+
+  /* ── RISK INDICATORS ── */
+  .risk-bar-wrap{margin-bottom:12px}
+  .risk-bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+  .risk-bar-track{height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden}
+  .risk-bar-fill{height:100%;border-radius:4px;transition:width .3s}
+
+  /* ── ALERTS ── */
+  .alert-item{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:var(--radius);border:1px solid var(--gray-200);margin-bottom:10px}
+  .alert-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .alert-icon svg{width:18px;height:18px}
+  .alert-title{font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:2px}
+  .alert-meta{font-size:12px;color:var(--gray-500)}
+
+  /* ── CHARTS (canvas containers) ── */
+  .chart-container{position:relative;width:100%}
+
+  /* ── PAGE HEADER ── */
+  .page-header{margin-bottom:24px}
+  .page-header h1{font-size:22px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+  .page-header p{font-size:13px;color:var(--gray-500)}
+
+  /* ── MISC ── */
+  .text-right{text-align:right}
+  .text-center{text-align:center}
+  .flex{display:flex;align-items:center}
+  .gap-8{gap:8px}
+  .mt-16{margin-top:16px}
+  .section-divider{border:none;border-top:1px solid var(--gray-200);margin:20px 0}
+  .full-width{grid-column:1/-1}
+  .score-pill{display:inline-block;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:700}
+  .score-high{background:var(--red-light);color:var(--red)}
+  .score-med{background:var(--amber-light);color:var(--amber)}
+  .score-low{background:var(--green-light);color:var(--green)}
+  .forecast-up{color:var(--green);font-weight:600}
+  .forecast-down{color:var(--red);font-weight:600}
+  @media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ════ LOGIN ════ -->
+<div id="auth">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="auth-title">TreasureAI</div>
+        <div class="auth-sub">ENTERPRISE TREASURY PLATFORM</div>
+      </div>
+    </div>
+    <h2>Sign in to your workspace</h2>
+    <p>AI-Integrated Treasury & Capital Risk Management</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" value="titiksha.patil" placeholder="Enter username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" value="••••••••" placeholder="Enter password">
+    </div>
+    <button class="btn-primary" onclick="login()">Sign In to Treasury Platform</button>
+    <div class="auth-badge">Powered by <span>AI-Integrated BFSI Framework</span> · G.H. Raisoni College</div>
+  </div>
+</div>
+
+<!-- ════ APP ════ -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-wrap">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="sidebar-logo-text">TreasureAI</div>
+          <div class="sidebar-logo-sub">Treasury Platform</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">Main</div>
+    <div class="nav-item active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+    <div class="sidebar-section">AI Modules</div>
+    <div class="nav-item" onclick="nav('cashflow',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Cash Flow Forecast
+    </div>
+    <div class="nav-item" onclick="nav('fraud',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Fraud Detection
+      <span class="nav-badge" id="fraud-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="nav('risk',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Risk Scoring
+    </div>
+    <div class="nav-item" onclick="nav('expense',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Expense Tracking
+    </div>
+    <div class="sidebar-section">Reports</div>
+    <div class="nav-item" onclick="nav('reports',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Reports & Compliance
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">TP</div>
+        <div>
+          <div class="user-name">Titiksha Patil</div>
+          <div class="user-role">Treasury Analyst</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard <span class="topbar-sub">Overview of all treasury modules</span></div>
+      <div class="topbar-time" id="live-time"></div>
+      <div class="topbar-notif">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="topbar-status"><div class="status-dot"></div>All Systems Live</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ══ DASHBOARD PAGE ══ -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--blue)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Total Assets
+            </div>
+            <div class="kpi-value">₹8.47Cr</div>
+            <div class="kpi-change up">↑ 4.2% vs last month</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--green)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Cash Position
+            </div>
+            <div class="kpi-value">₹2.31Cr</div>
+            <div class="kpi-change up">↑ 7-day: UPWARD</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--red)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Fraud Alerts
+            </div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-change down">↑ 2 new today</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--amber)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              Risk Score
+            </div>
+            <div class="kpi-value">LOW</div>
+            <div class="kpi-change neutral">Portfolio: Stable</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--purple)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Monthly Expenses
+            </div>
+            <div class="kpi-value">₹43.2L</div>
+            <div class="kpi-change up">Within Budget</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cash Flow — 12 Month Trend</span>
+              <span class="card-badge badge-blue">LSTM Forecast</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" style="height:240px"><canvas id="dashCashChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Risk Distribution</span>
+              <span class="card-badge badge-green">88.6% Accuracy</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" style="height:200px"><canvas id="dashRiskChart"></canvas></div>
+              <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:12px">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#16a34a;display:inline-block"></span>Low (56%)</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#d97706;display:inline-block"></span>Medium (34%)</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#dc2626;display:inline-block"></span>High (10%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card full-width" style="grid-column:1/3">
+            <div class="card-header">
+              <span class="card-title">Recent Fraud Alerts</span>
+              <span class="card-badge badge-red">3 Active</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Transaction ID</th><th>Amount</th><th>Time</th><th>Risk Score</th><th>Type</th><th>Status</th></tr></thead>
+                <tbody id="dashAlerts"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Model Performance</span></div>
+            <div class="card-body">
+              <div class="risk-bar-wrap">
+                <div class="risk-bar-label"><span>Cash Flow (LSTM)</span><span style="font-weight:600">91.4%</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:91.4%;background:var(--blue)"></div></div>
+              </div>
+              <div class="risk-bar-wrap">
+                <div class="risk-bar-label"><span>Fraud Detection</span><span style="font-weight:600">94.2%</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:94.2%;background:var(--green)"></div></div>
+              </div>
+              <div class="risk-bar-wrap">
+                <div class="risk-bar-label"><span>Risk Scoring</span><span style="font-weight:600">88.6%</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:88.6%;background:var(--amber)"></div></div>
+              </div>
+              <div class="risk-bar-wrap">
+                <div class="risk-bar-label"><span>Expense Tracking</span><span style="font-weight:600">90.1%</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:90.1%;background:var(--purple)"></div></div>
+              </div>
+              <div class="risk-bar-wrap">
+                <div class="risk-bar-label"><span>Dashboard Ensemble</span><span style="font-weight:600">92.3%</span></div>
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:92.3%;background:var(--navy)"></div></div>
+              </div>
+              <hr class="section-divider">
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--navy)">
+                <span>Mean Accuracy</span><span>91.3%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-top:4px">
+                <span>Mean F1 Score</span><span>89.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CASH FLOW PAGE ══ -->
+      <div class="page" id="page-cashflow">
+        <div class="page-header">
+          <h1>Cash Flow Forecasting</h1>
+          <p>LSTM Time-Series Model · 80:20 Train-Test Split · Synthetic BFSI Dataset</p>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="metric-val" style="color:var(--blue)">91.4%</div><div class="metric-lbl">Accuracy</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--green)">89.7%</div><div class="metric-lbl">Precision</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--amber)">90.2%</div><div class="metric-lbl">Recall</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--purple)">89.9%</div><div class="metric-lbl">F1 Score</div></div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header">
+            <span class="card-title">Historical vs LSTM Forecast (30 Days)</span>
+            <span class="card-badge badge-blue">LSTM · Seq Length: 30</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:280px"><canvas id="cfMainChart"></canvas></div>
+          </div>
+        </div>
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header"><span class="card-title">7-Day Cash Flow Forecast</span><span class="card-badge badge-green">Confidence: High</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Predicted (₹)</th><th>Lower Bound</th><th>Upper Bound</th><th>Trend</th></tr></thead>
+                <tbody id="forecastTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">MAE by Month</span><span class="card-badge badge-blue">Mean: 4.45%</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:220px"><canvas id="cfMaeChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FRAUD PAGE ══ -->
+      <div class="page" id="page-fraud">
+        <div class="page-header">
+          <h1>Fraud & Anomaly Detection</h1>
+          <p>Isolation Forest + XGBoost Hybrid · 10,000 Transactions Analyzed</p>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="metric-val" style="color:var(--red)">94.2%</div><div class="metric-lbl">Accuracy</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--green)">93.1%</div><div class="metric-lbl">Precision</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--amber)">91.8%</div><div class="metric-lbl">Recall</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--purple)">92.4%</div><div class="metric-lbl">F1 Score</div></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Anomaly Score Distribution</span><span class="card-badge badge-red">3 High-Risk Detected</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:240px"><canvas id="fraudChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Alert Summary</span></div>
+            <div class="card-body" id="fraudAlerts"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Transaction Log — Flagged & Reviewed</span><span class="card-badge badge-red">60 Fraud / 9940 Normal</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Txn ID</th><th>Amount (₹)</th><th>Hour</th><th>Location Risk</th><th>Velocity</th><th>IF Score</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="fraudTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ RISK PAGE ══ -->
+      <div class="page" id="page-risk">
+        <div class="page-header">
+          <h1>Risk Scoring</h1>
+          <p>Random Forest Classifier · 8,000 Portfolio Records · Market + Credit + Liquidity Risk</p>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="metric-val" style="color:var(--amber)">88.6%</div><div class="metric-lbl">Accuracy</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--green)">87.3%</div><div class="metric-lbl">Precision</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--blue)">86.9%</div><div class="metric-lbl">Recall</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--purple)">87.1%</div><div class="metric-lbl">F1 Score</div></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Risk Factor Importance</span><span class="card-badge badge-amber">Random Forest</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:240px"><canvas id="riskFactorChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Portfolio Risk Overview</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:200px"><canvas id="riskDonutChart"></canvas></div>
+              <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:12px">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#16a34a;display:inline-block"></span>Low</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#d97706;display:inline-block"></span>Medium</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#dc2626;display:inline-block"></span>High</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Portfolio Risk Positions</span><span class="card-badge badge-amber">Top 10 by Risk Score</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Portfolio ID</th><th>Liquidity</th><th>Market Vol</th><th>Credit Score</th><th>FX Exposure</th><th>Risk Label</th><th>Score</th></tr></thead>
+              <tbody id="riskTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EXPENSE PAGE ══ -->
+      <div class="page" id="page-expense">
+        <div class="page-header">
+          <h1>Expense Tracking</h1>
+          <p>Gradient Boosting (GBM) · 9,000 Transactions · 5 Categories</p>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="metric-val" style="color:var(--purple)">90.1%</div><div class="metric-lbl">Accuracy</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--green)">88.5%</div><div class="metric-lbl">Precision</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--blue)">89.3%</div><div class="metric-lbl">Recall</div></div>
+          <div class="metric-box"><div class="metric-val" style="color:var(--amber)">88.9%</div><div class="metric-lbl">F1 Score</div></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Expense by Department</span><span class="card-badge badge-purple">GBM Classified</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:240px"><canvas id="expDeptChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Category Breakdown</span><span class="card-badge badge-blue">This Month</span></div>
+            <div class="card-body">
+              <div class="chart-container" style="height:200px"><canvas id="expCatChart"></canvas></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:12px">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#2563eb;display:inline-block"></span>Travel 18%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#7c3aed;display:inline-block"></span>IT 19%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#16a34a;display:inline-block"></span>Personnel 20%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#d97706;display:inline-block"></span>Compliance 22%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#dc2626;display:inline-block"></span>Operations 21%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent Expense Transactions</span><span class="card-badge badge-green">Within Budget</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Department</th><th>Amount (₹)</th><th>Category</th><th>Budget Var.</th><th>Status</th></tr></thead>
+              <tbody id="expenseTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ REPORTS PAGE ══ -->
+      <div class="page" id="page-reports">
+        <div class="page-header">
+          <h1>Reports & Compliance</h1>
+          <p>Automated regulatory reporting · Basel III/IV · IFRS 9</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:20px">
+          <div class="kpi-card" style="background:var(--navy);color:#fff">
+            <div class="kpi-label" style="color:var(--gold)">Compliance Score</div>
+            <div class="kpi-value" style="color:#fff">96.4%</div>
+            <div class="kpi-change neutral" style="color:rgba(255,255,255,.6)">Basel IV Aligned</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--green)">IFRS 9 Status</div>
+            <div class="kpi-value" style="color:var(--green)">Compliant</div>
+            <div class="kpi-change up">ECL Model Active</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--blue)">Reports Generated</div>
+            <div class="kpi-value">47</div>
+            <div class="kpi-change neutral">This quarter</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><span class="card-title">System Performance Summary — All Modules</span><span class="card-badge badge-blue">IEEE Paper: Table III</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Module</th><th>Algorithm</th><th>Training Set</th><th>Test Set</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Cash Flow Forecasting</strong></td><td>LSTM (Time-Series)</td><td>80%</td><td>20%</td><td style="color:var(--blue);font-weight:700">91.4%</td><td>89.7%</td><td>90.2%</td><td style="font-weight:700">89.9%</td></tr>
+                <tr><td><strong>Fraud & Anomaly Detection</strong></td><td>Isolation Forest + XGBoost</td><td>80%</td><td>20%</td><td style="color:var(--red);font-weight:700">94.2%</td><td>93.1%</td><td>91.8%</td><td style="font-weight:700">92.4%</td></tr>
+                <tr><td><strong>Risk Scoring</strong></td><td>Random Forest Classifier</td><td>80%</td><td>20%</td><td style="color:var(--amber);font-weight:700">88.6%</td><td>87.3%</td><td>86.9%</td><td style="font-weight:700">87.1%</td></tr>
+                <tr><td><strong>Expense Tracking</strong></td><td>Gradient Boosting (GBM)</td><td>80%</td><td>20%</td><td style="color:var(--purple);font-weight:700">90.1%</td><td>88.5%</td><td>89.3%</td><td style="font-weight:700">88.9%</td></tr>
+                <tr><td><strong>Treasury Dashboard</strong></td><td>Ensemble Aggregation</td><td>80%</td><td>20%</td><td style="color:var(--green);font-weight:700">92.3%</td><td>91.0%</td><td>90.7%</td><td style="font-weight:700">90.8%</td></tr>
+                <tr style="background:var(--navy);"><td style="color:var(--gold);font-weight:700">MEAN</td><td style="color:rgba(255,255,255,.7)">All Modules</td><td style="color:rgba(255,255,255,.5)"></td><td style="color:rgba(255,255,255,.5)"></td><td style="color:var(--gold);font-weight:700">91.3%</td><td style="color:rgba(255,255,255,.7)">89.9%</td><td style="color:rgba(255,255,255,.7)">89.8%</td><td style="color:var(--gold);font-weight:700">89.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Compliance Checklist</span></div>
+            <div class="card-body" id="complianceList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Upcoming Reports</span></div>
+            <div class="card-body" id="reportsList"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ── DATA GENERATORS ──
+const months = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const depts = ['Treasury','Risk','Finance','Compliance','IT'];
+const cats = ['Travel','IT Infrastructure','Personnel','Compliance','Operations'];
+const txnIds = () => 'TXN-' + Math.floor(Math.random()*900000+100000);
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+const fmtL = n => '₹' + (n/100000).toFixed(2) + 'L';
+const rnd = (a,b) => Math.round(Math.random()*(b-a)+a);
+const rndf = (a,b,d=2) => +(Math.random()*(b-a)+a).toFixed(d);
+
+function seed(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
+
+// Cash flow data
+const cfBase = [820,860,890,910,950,930,970,990,1010,1040,1060,1090].map((v,i)=>v*1000+rnd(-20000,20000));
+const cfForecast = cfBase.map((v,i)=>v+rnd(-5000,5000));
+
+// Fraud alerts data
+const alertData = [
+  {id:'TXN-847291',amt:'₹8,42,000',time:'Today 02:14',risk:'0.94',type:'High Velocity',status:'FLAGGED'},
+  {id:'TXN-631847',amt:'₹3,18,500',time:'Today 04:37',risk:'0.87',type:'Location Anomaly',status:'FLAGGED'},
+  {id:'TXN-294018',amt:'₹1,27,300',time:'Yesterday 23:51',risk:'0.81',type:'Late Night Txn',status:'REVIEW'},
+];
+
+function buildDashAlerts(){
+  const tb = document.getElementById('dashAlerts');
+  alertData.forEach(a=>{
+    const row = document.createElement('tr');
+    const statusCls = a.status==='FLAGGED'?'badge-red':'badge-amber';
+    row.innerHTML=`<td><strong>${a.id}</strong></td><td>${a.amt}</td><td>${a.time}</td><td style="font-weight:700;color:var(--red)">${a.risk}</td><td>${a.type}</td><td><span class="card-badge ${statusCls}">${a.status}</span></td>`;
+    tb.appendChild(row);
+  });
+}
+
+// 7-day forecast
+function buildForecastTable(){
+  const tb = document.getElementById('forecastTable');
+  const base = 900000;
+  const days = ['Mon 19 Mar','Tue 20 Mar','Wed 21 Mar','Thu 22 Mar','Fri 23 Mar','Sat 24 Mar','Sun 25 Mar'];
+  const vals = [912340,935000,898000,920000,945000,960000,938000];
+  days.forEach((d,i)=>{
+    const v = vals[i]; const lo = v-rnd(10000,20000); const hi = v+rnd(10000,20000);
+    const trend = i===0?'—':vals[i]>vals[i-1]?'<span class="forecast-up">↑ Up</span>':'<span class="forecast-down">↓ Down</span>';
+    const row = document.createElement('tr');
+    row.innerHTML=`<td>${d}</td><td><strong>₹${v.toLocaleString('en-IN')}</strong></td><td style="color:var(--gray-500)">₹${lo.toLocaleString('en-IN')}</td><td style="color:var(--gray-500)">₹${hi.toLocaleString('en-IN')}</td><td>${trend}</td>`;
+    tb.appendChild(row);
+  });
+}
+
+// Fraud table
+function buildFraudTable(){
+  const tb = document.getElementById('fraudTable');
+  const fraudRows = [
+    ['TXN-847291','8,42,000','02','0.94','0.96','0.89','FRAUD','Block'],
+    ['TXN-631847','3,18,500','04','0.87','0.82','0.91','FRAUD','Block'],
+    ['TXN-294018','1,27,300','23','0.81','0.79','0.83','REVIEW','Review'],
+  ];
+  const normalRows = Array.from({length:7},(_,i)=>[
+    txnIds(), rnd(5000,50000).toLocaleString('en-IN'), rnd(9,18).toString(),
+    rndf(0.05,0.3,2).toString(), rndf(0.1,0.4,2).toString(), rndf(0.1,0.35,2).toString(),
+    'NORMAL','Clear'
+  ]);
+  [...fraudRows,...normalRows].forEach(r=>{
+    const row = document.createElement('tr');
+    const cls = r[6]==='FRAUD'?'badge-red':r[6]==='REVIEW'?'badge-amber':'badge-green';
+    const actCls = r[7]==='Block'?'color:var(--red);cursor:pointer;font-weight:600':r[7]==='Review'?'color:var(--amber);cursor:pointer;font-weight:600':'color:var(--gray-400)';
+    row.innerHTML=`<td><strong>${r[0]}</strong></td><td>₹${r[1]}</td><td>${r[2]}:00</td><td>${r[3]}</td><td>${r[4]}</td><td style="font-weight:700">${r[5]}</td><td><span class="card-badge ${cls}">${r[6]}</span></td><td><span style="${actCls}">${r[7]}</span></td>`;
+    tb.appendChild(row);
+  });
+}
+
+function buildFraudAlerts(){
+  const el = document.getElementById('fraudAlerts');
+  const items = [
+    {color:'var(--red-light)',ic:'var(--red)',icon:'⚠',title:'High Velocity Transaction Detected',meta:'TXN-847291 · ₹8,42,000 · Today 02:14 · IF Score: 0.89'},
+    {color:'var(--red-light)',ic:'var(--red)',icon:'⚠',title:'Geographic Anomaly — Location Risk 0.94',meta:'TXN-631847 · ₹3,18,500 · Today 04:37 · Unusual Region'},
+    {color:'var(--amber-light)',ic:'var(--amber)',icon:'⚡',title:'Late Night Transaction Flagged',meta:'TXN-294018 · ₹1,27,300 · Yesterday 23:51 · Under Review'},
+  ];
+  items.forEach(a=>{
+    const d = document.createElement('div');
+    d.className='alert-item';
+    d.innerHTML=`<div class="alert-icon" style="background:${a.color};color:${a.ic};font-size:18px">${a.icon}</div><div><div class="alert-title">${a.title}</div><div class="alert-meta">${a.meta}</div></div>`;
+    el.appendChild(d);
+  });
+}
+
+// Risk table
+function buildRiskTable(){
+  const tb = document.getElementById('riskTable');
+  const rows = [
+    ['PTF-001','0.82','0.31','0.78','0.55','HIGH','0.74'],
+    ['PTF-002','0.71','0.45','0.65','0.32','HIGH','0.68'],
+    ['PTF-003','0.44','0.22','0.41','0.18','MEDIUM','0.48'],
+    ['PTF-004','0.38','0.18','0.55','0.22','MEDIUM','0.42'],
+    ['PTF-005','0.29','0.12','0.38','0.11','MEDIUM','0.36'],
+    ['PTF-006','0.21','0.09','0.29','0.08','LOW','0.24'],
+    ['PTF-007','0.18','0.07','0.22','0.05','LOW','0.19'],
+    ['PTF-008','0.15','0.05','0.19','0.04','LOW','0.16'],
+    ['PTF-009','0.12','0.04','0.15','0.03','LOW','0.13'],
+    ['PTF-010','0.09','0.03','0.12','0.02','LOW','0.09'],
+  ];
+  rows.forEach(r=>{
+    const row = document.createElement('tr');
+    const cls = r[5]==='HIGH'?'score-high':r[5]==='MEDIUM'?'score-med':'score-low';
+    row.innerHTML=`<td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="score-pill ${cls}">${r[5]}</span></td><td style="font-weight:700">${r[6]}</td>`;
+    tb.appendChild(row);
+  });
+}
+
+// Expense table
+function buildExpenseTable(){
+  const tb = document.getElementById('expenseTable');
+  const rows = [
+    ['15 Mar 2026','International Conference Registration','Treasury','₹84,000','Travel','+2.1%','APPROVED'],
+    ['14 Mar 2026','AWS Cloud Infrastructure Q1','IT','₹2,40,000','IT Infrastructure','-1.3%','APPROVED'],
+    ['13 Mar 2026','Salaries — March 2026','Finance','₹12,80,000','Personnel','0.0%','PROCESSED'],
+    ['12 Mar 2026','Basel IV Compliance Audit','Compliance','₹1,60,000','Compliance','+5.2%','REVIEW'],
+    ['11 Mar 2026','Data Center Maintenance','IT','₹95,000','Operations','-0.8%','APPROVED'],
+    ['10 Mar 2026','Staff Training — Risk Module','Risk','₹42,000','Personnel','+1.1%','APPROVED'],
+    ['09 Mar 2026','Travel — Client Visit Mumbai','Treasury','₹28,500','Travel','-3.2%','APPROVED'],
+    ['08 Mar 2026','Security Software License','IT','₹1,10,000','IT Infrastructure','+0.5%','APPROVED'],
+  ];
+  rows.forEach(r=>{
+    const row = document.createElement('tr');
+    const varCls = parseFloat(r[5])>3?'color:var(--red)':parseFloat(r[5])<-2?'color:var(--green)':'color:var(--gray-600)';
+    const stCls = r[6]==='REVIEW'?'badge-amber':r[6]==='PROCESSED'?'badge-blue':'badge-green';
+    row.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><strong>${r[3]}</strong></td><td><span class="card-badge badge-purple">${r[4]}</span></td><td style="${varCls};font-weight:600">${r[5]}</td><td><span class="card-badge ${stCls}">${r[6]}</span></td>`;
+    tb.appendChild(row);
+  });
+}
+
+function buildCompliance(){
+  const el = document.getElementById('complianceList');
+  const items = [
+    {ok:true,label:'Basel III Capital Adequacy Ratio — Compliant'},
+    {ok:true,label:'Basel IV Stress Test — Passed'},
+    {ok:true,label:'IFRS 9 ECL Model — Active & Calibrated'},
+    {ok:true,label:'AML Transaction Monitoring — Live'},
+    {ok:false,label:'FEMA External Reporting — Due 31 Mar'},
+    {ok:true,label:'RBI Liquidity Coverage Ratio — Compliant'},
+  ];
+  items.forEach(item=>{
+    const d = document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-100);font-size:13px';
+    d.innerHTML=`<span style="width:18px;height:18px;border-radius:50%;background:${item.ok?'var(--green-light)':'var(--amber-light)'};color:${item.ok?'var(--green)':'var(--amber)'};display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0">${item.ok?'✓':'!'}</span>${item.label}`;
+    el.appendChild(d);
+  });
+}
+
+function buildReports(){
+  const el = document.getElementById('reportsList');
+  const items = [
+    {date:'31 Mar 2026',name:'Q4 FY2026 Treasury Report',type:'Quarterly'},
+    {date:'31 Mar 2026',name:'FEMA External Remittance Report',type:'Regulatory'},
+    {date:'15 Apr 2026',name:'Basel IV Capital Adequacy Report',type:'Regulatory'},
+    {date:'30 Apr 2026',name:'IFRS 9 ECL Assessment Q1 FY27',type:'Compliance'},
+  ];
+  items.forEach(item=>{
+    const d = document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)';
+    const cls = item.type==='Regulatory'?'badge-red':item.type==='Compliance'?'badge-amber':'badge-blue';
+    d.innerHTML=`<div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:2px">${item.name}</div><div style="font-size:11px;color:var(--gray-500)">Due: ${item.date}</div></div><span class="card-badge ${cls}">${item.type}</span>`;
+    el.appendChild(d);
+  });
+}
+
+// ── CHARTS ──
+let charts = {};
+
+function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+function initDashCharts(){
+  destroyChart('dashCash'); destroyChart('dashRisk');
+  const mc = document.getElementById('dashCashChart');
+  charts.dashCash = new Chart(mc,{
+    type:'line',
+    data:{labels:months,datasets:[
+      {label:'Actual',data:cfBase,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',tension:.4,fill:true,borderWidth:2,pointRadius:3},
+      {label:'Forecast',data:cfForecast,borderColor:'#16a34a',borderDash:[5,5],tension:.4,borderWidth:2,pointRadius:0},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+(v/100000).toFixed(0)+'L'},grid:{color:'#f1f5f9'}},x:{grid:{display:false}}}}
+  });
+  const rc = document.getElementById('dashRiskChart');
+  charts.dashRisk = new Chart(rc,{
+    type:'doughnut',
+    data:{labels:['Low Risk','Medium Risk','High Risk'],datasets:[{data:[56,34,10],backgroundColor:['#16a34a','#d97706','#dc2626'],borderWidth:0,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}
+  });
+}
+
+function initCFCharts(){
+  destroyChart('cfMain'); destroyChart('cfMae');
+  const days = Array.from({length:30},(_,i)=>`D${i+1}`);
+  const actual = days.map((_,i)=>850000+Math.sin(i/5)*50000+i*2000+rnd(-15000,15000));
+  const pred   = actual.map(v=>v+rnd(-25000,25000));
+  charts.cfMain = new Chart(document.getElementById('cfMainChart'),{
+    type:'line',
+    data:{labels:days,datasets:[
+      {label:'Actual',data:actual,borderColor:'#2563eb',tension:.4,borderWidth:2,pointRadius:0},
+      {label:'LSTM Forecast',data:pred,borderColor:'#f59e0b',borderDash:[6,3],tension:.4,borderWidth:2,pointRadius:0},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top'}},scales:{y:{ticks:{callback:v=>'₹'+(v/100000).toFixed(1)+'L'},grid:{color:'#f1f5f9'}},x:{ticks:{maxTicksLimit:10},grid:{display:false}}}}
+  });
+  const maes = months.map(()=>rndf(3.5,5.8,2));
+  charts.cfMae = new Chart(document.getElementById('cfMaeChart'),{
+    type:'bar',
+    data:{labels:months,datasets:[{label:'MAE %',data:maes,backgroundColor:'rgba(37,99,235,.7)',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'},grid:{color:'#f1f5f9'},max:8},x:{grid:{display:false}}}}
+  });
+}
+
+function initFraudChart(){
+  destroyChart('fraudChart');
+  const normal = Array.from({length:50},()=>rndf(0.05,0.45,2));
+  const fraud  = Array.from({length:8 },()=>rndf(0.75,0.99,2));
+  const scores = [...normal,...fraud].sort((a,b)=>a-b);
+  const labels = scores.map((_,i)=>`T${i+1}`);
+  const colors = scores.map(v=>v>0.7?'rgba(220,38,38,.8)':v>0.5?'rgba(217,119,6,.6)':'rgba(37,99,235,.5)');
+  charts.fraudChart = new Chart(document.getElementById('fraudChart'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'Anomaly Score',data:scores,backgroundColor:colors,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:1,ticks:{callback:v=>v.toFixed(1)},grid:{color:'#f1f5f9'}},x:{ticks:{display:false},grid:{display:false}}}}
+  });
+}
+
+function initRiskCharts(){
+  destroyChart('riskFactor'); destroyChart('riskDonut');
+  charts.riskFactor = new Chart(document.getElementById('riskFactorChart'),{
+    type:'bar',
+    data:{labels:['Market Volatility','Counterparty Score','Liquidity Ratio','FX Exposure','Credit Rating','Conc. Risk','Txn Velocity'],
+          datasets:[{label:'Feature Importance',data:[0.239,0.198,0.172,0.142,0.118,0.089,0.042],backgroundColor:'rgba(15,32,64,.7)',borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:0.3,ticks:{callback:v=>+(v*100).toFixed(0)+'%'},grid:{color:'#f1f5f9'}},y:{grid:{display:false}}}}
+  });
+  charts.riskDonut = new Chart(document.getElementById('riskDonutChart'),{
+    type:'doughnut',
+    data:{labels:['Low','Medium','High'],datasets:[{data:[904,520,176],backgroundColor:['#16a34a','#d97706','#dc2626'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}
+  });
+}
+
+function initExpenseCharts(){
+  destroyChart('expDept'); destroyChart('expCat');
+  charts.expDept = new Chart(document.getElementById('expDeptChart'),{
+    type:'bar',
+    data:{labels:depts,datasets:[
+      {label:'Q3',data:[18,22,31,14,21],backgroundColor:'rgba(37,99,235,.4)',borderRadius:4},
+      {label:'Q4',data:[21,25,29,16,23],backgroundColor:'rgba(15,32,64,.8)',borderRadius:4},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top'}},scales:{y:{ticks:{callback:v=>'₹'+v+'L'},grid:{color:'#f1f5f9'}},x:{grid:{display:false}}}}
+  });
+  charts.expCat = new Chart(document.getElementById('expCatChart'),{
+    type:'doughnut',
+    data:{labels:cats,datasets:[{data:[18,19,20,22,21],backgroundColor:['#2563eb','#7c3aed','#16a34a','#d97706','#dc2626'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'55%'}
+  });
+}
+
+// ── NAVIGATION ──
+const pageTitles = {
+  dashboard:'Dashboard <span class="topbar-sub">Overview of all treasury modules</span>',
+  cashflow:'Cash Flow Forecasting <span class="topbar-sub">LSTM Time-Series Model</span>',
+  fraud:'Fraud & Anomaly Detection <span class="topbar-sub">Isolation Forest + XGBoost</span>',
+  risk:'Risk Scoring <span class="topbar-sub">Random Forest Classifier</span>',
+  expense:'Expense Tracking <span class="topbar-sub">Gradient Boosting (GBM)</span>',
+  reports:'Reports & Compliance <span class="topbar-sub">Basel III/IV · IFRS 9</span>',
+};
+
+const pageInits = {
+  dashboard: initDashCharts,
+  cashflow:  initCFCharts,
+  fraud:     initFraudChart,
+  risk:      initRiskCharts,
+  expense:   initExpenseCharts,
+  reports:   ()=>{},
+};
+
+function nav(page, el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('page-title').innerHTML = pageTitles[page];
+  setTimeout(()=>{ if(pageInits[page]) pageInits[page](); }, 50);
+}
+
+// ── LOGIN ──
+function login(){
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').classList.add('active');
+  buildDashAlerts();
+  buildForecastTable();
+  buildFraudTable();
+  buildFraudAlerts();
+  buildRiskTable();
+  buildExpenseTable();
+  buildCompliance();
+  buildReports();
+  setTimeout(initDashCharts, 100);
+}
+
+// ── LIVE CLOCK ──
+function tick(){
+  const now = new Date();
+  document.getElementById('live-time').textContent =
+    now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) + ' ' +
+    now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
