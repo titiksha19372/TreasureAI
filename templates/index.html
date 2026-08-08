@@ -1,0 +1,1668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TreasureAI — Enterprise Treasury Management System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0f2040;--navy2:#1a3260;--navy3:#243d75;
+    --blue:#2563eb;--blue-light:#3b82f6;--blue-pale:#eff6ff;
+    --gold:#f59e0b;--gold-light:#fef3c7;
+    --green:#16a34a;--green-light:#dcfce7;
+    --red:#dc2626;--red-light:#fee2e2;
+    --amber:#d97706;--amber-light:#fef3c7;
+    --purple:#7c3aed;--purple-light:#ede9fe;
+    --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+    --gray-300:#cbd5e1;--gray-400:#94a3b8;--gray-500:#64748b;
+    --gray-600:#475569;--gray-700:#334155;--gray-800:#1e293b;
+    --sidebar-w:240px;--topbar-h:60px;--radius:8px;--radius-lg:12px;
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:14px}
+
+  /* ── AUTH ── */
+  #auth{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0f2040 0%,#1a3260 50%,#243d75 100%)}
+  .auth-card{background:#fff;border-radius:16px;padding:40px;width:400px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+  .auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+  .auth-logo-icon{width:44px;height:44px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .auth-logo-icon svg{width:24px;height:24px;fill:var(--gold)}
+  .auth-title{font-size:22px;font-weight:700;color:var(--navy)}
+  .auth-sub{font-size:12px;color:var(--gray-500)}
+  .auth-card h2{font-size:20px;font-weight:600;color:var(--gray-800);margin-bottom:6px}
+  .auth-card p{color:var(--gray-500);font-size:13px;margin-bottom:28px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+  .form-group input{width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;color:var(--gray-800);outline:none;transition:border-color .2s}
+  .form-group input:focus{border-color:var(--blue)}
+  .btn-primary{width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;margin-top:8px}
+  .btn-primary:hover{background:var(--navy2)}
+  .auth-badge{text-align:center;margin-top:24px;font-size:12px;color:var(--gray-400)}
+  .auth-badge span{color:var(--gold);font-weight:600}
+
+  /* ── APP SHELL ── */
+  #app{display:none;height:100vh;overflow:hidden}
+  #app.active{display:flex}
+
+  /* ── SIDEBAR ── */
+  .sidebar{width:var(--sidebar-w);background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+  .sidebar-logo{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sidebar-logo-wrap{display:flex;align-items:center;gap:10px}
+  .sidebar-logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .sidebar-logo-icon svg{width:20px;height:20px;fill:var(--navy)}
+  .sidebar-logo-text{color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+  .sidebar-logo-sub{color:rgba(255,255,255,.45);font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+  .sidebar-section{padding:16px 12px 8px;font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.3);text-transform:uppercase}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:2px 8px;border-radius:var(--radius);color:rgba(255,255,255,.65);cursor:pointer;transition:all .15s;font-size:13px;font-weight:500}
+  .nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+  .nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav-item:hover svg{opacity:1}
+  .nav-item.active{background:rgba(255,255,255,.12);color:#fff}
+  .nav-item.active svg{opacity:1}
+  .nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center}
+  .sidebar-footer{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+  .user-info{display:flex;align-items:center;gap:10px;padding:8px}
+  .user-avatar{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--navy);flex-shrink:0}
+  .user-name{color:#fff;font-size:13px;font-weight:500}
+  .user-role{color:rgba(255,255,255,.4);font-size:11px}
+
+  /* ── MAIN AREA ── */
+  .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0}
+  .topbar-title{font-size:18px;font-weight:700;color:var(--gray-800);flex:1}
+  .topbar-sub{font-size:12px;color:var(--gray-500);font-weight:400;margin-left:8px}
+  .topbar-time{font-size:12px;color:var(--gray-500)}
+  .topbar-notif{position:relative;cursor:pointer;padding:8px}
+  .topbar-notif svg{width:18px;height:18px;color:var(--gray-500)}
+  .notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+  .topbar-status{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--green-light);border-radius:20px;font-size:12px;color:var(--green);font-weight:600}
+  .status-dot{width:6px;height:6px;background:var(--green);border-radius:50%}
+  .content{flex:1;overflow-y:auto;padding:24px}
+
+  /* ── CARDS ── */
+  .page{display:none}.page.active{display:block}
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+  .kpi-card{background:#fff;border-radius:var(--radius-lg);padding:18px;border:1px solid var(--gray-200);display:flex;flex-direction:column}
+  
+  /* ── UPLOAD ZONE ── */
+  .upload-zone {
+    flex: 1;
+    border: 2px dashed var(--gray-200);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    background: var(--gray-50);
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--blue);
+    background: var(--blue-pale);
+  }
+  .upload-zone svg {
+    width: 32px;
+    height: 32px;
+    color: var(--blue);
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .upload-text {
+    font-size: 12px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+  .upload-subtext {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 4px;
+  }
+  #file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .file-info {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    align-items: center;
+    gap: 8px;
+  }
+  .file-name {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-700);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btn-upload-analyze {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-upload-analyze:hover {
+    background: var(--blue-light);
+  }
+  
+  .kpi-label{font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .kpi-label svg{width:14px;height:14px}
+  .kpi-value{font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+  .kpi-change{font-size:12px;font-weight:500}
+  .kpi-change.up{color:var(--green)}.kpi-change.down{color:var(--red)}.kpi-change.neutral{color:var(--gray-500)}
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+  .grid-equal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-200);overflow:hidden}
+  .card-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px}
+  .card-title{font-size:14px;font-weight:600;color:var(--gray-800);flex:1}
+  .card-sub{font-size:12px;color:var(--gray-500)}
+  .card-body{padding:20px}
+  .card-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+  .badge-blue{background:var(--blue-pale);color:var(--blue)}
+  .badge-green{background:var(--green-light);color:var(--green)}
+  .badge-red{background:var(--red-light);color:var(--red)}
+  .badge-amber{background:var(--amber-light);color:var(--amber)}
+  .badge-purple{background:var(--purple-light);color:var(--purple)}
+
+  /* ── TABLES ── */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead tr{background:var(--gray-50)}
+  th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--gray-200)}
+  td{padding:10px 16px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--gray-50)}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+
+  /* ── METRIC BLOCK ── */
+  .metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .metric-box{background:var(--gray-50);border-radius:var(--radius);padding:14px;text-align:center;border:1px solid var(--gray-200)}
+  .metric-val{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:2px}
+  .metric-lbl{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+
+  /* ── RISK INDICATORS ── */
+  .risk-bar-wrap{margin-bottom:12px}
+  .risk-bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+  .risk-bar-track{height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden}
+  .risk-bar-fill{height:100%;border-radius:4px;transition:width .3s}
+
+  /* ── ALERTS ── */
+  .alert-item{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:var(--radius);border:1px solid var(--gray-200);margin-bottom:10px}
+  .alert-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .alert-icon svg{width:18px;height:18px}
+  .alert-title{font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:2px}
+  .alert-meta{font-size:12px;color:var(--gray-500)}
+  .alert-desc{font-size:12px;color:var(--gray-600);margin-top:4px;line-height:1.5}
+  .quality-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .quality-stat{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
+  .quality-stat-value{font-size:20px;font-weight:700;color:var(--navy)}
+  .quality-stat-label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .issue-list,.driver-list,.sim-list{display:flex;flex-direction:column;gap:10px}
+  .issue-item,.driver-item,.sim-item{padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--radius);background:var(--gray-50)}
+  .issue-head,.driver-head,.sim-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:4px}
+  .issue-title,.driver-title,.sim-title{font-size:13px;font-weight:600;color:var(--gray-800)}
+  .issue-detail,.driver-detail,.sim-detail{font-size:12px;color:var(--gray-600);line-height:1.5}
+  .sim-controls{display:grid;grid-template-columns:1fr 160px;gap:12px;margin-top:16px}
+  .sim-control{display:flex;flex-direction:column;gap:6px}
+  .sim-control label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+  .sim-control input,.sim-control select{width:100%}
+  .sim-output{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .sim-metric{background:var(--blue-pale);border-radius:var(--radius);padding:14px;border:1px solid #dbeafe}
+  .sim-metric-value{font-size:18px;font-weight:700;color:var(--navy)}
+  .sim-metric-label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .section-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{padding:4px 10px;border-radius:999px;background:var(--gray-100);color:var(--gray-700);font-size:11px;font-weight:600}
+  .explain-card{padding:14px;border:1px solid var(--gray-200);border-radius:var(--radius);background:#fff}
+  .explain-headline{font-size:13px;font-weight:700;color:var(--gray-800);margin-top:4px}
+  .explain-summary{font-size:12px;color:var(--gray-600);margin-top:6px;line-height:1.5}
+  .muted-empty{font-size:12px;color:var(--gray-500)}
+  .stack-12{display:flex;flex-direction:column;gap:12px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-field{display:flex;flex-direction:column;gap:6px}
+  .form-field label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+  .form-field input,.form-field select,.form-field textarea{width:100%;padding:10px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:13px;color:var(--gray-800);background:#fff}
+  .form-field textarea{min-height:110px;resize:vertical}
+  .btn-secondary{padding:10px 14px;border:none;border-radius:var(--radius);background:var(--navy);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+  .btn-secondary:hover{background:var(--navy2)}
+  .history-item,.report-item,.summary-block,.investigation-item{padding:14px;border:1px solid var(--gray-200);border-radius:var(--radius);background:var(--gray-50)}
+  .history-meta,.report-meta,.summary-meta{font-size:12px;color:var(--gray-500);margin-top:4px;line-height:1.5}
+  .history-title,.report-title,.summary-title,.investigation-title{font-size:13px;font-weight:700;color:var(--gray-800)}
+  .investigation-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+  /* ── CHARTS (canvas containers) ── */
+  .chart-container{position:relative;width:100%}
+
+  /* ── PAGE HEADER ── */
+  .page-header{margin-bottom:24px}
+  .page-header h1{font-size:22px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+  .page-header p{font-size:13px;color:var(--gray-500)}
+
+  /* ── MISC ── */
+  .text-right{text-align:right}
+  .text-center{text-align:center}
+  .flex{display:flex;align-items:center}
+  .gap-8{gap:8px}
+  .mt-16{margin-top:16px}
+  .section-divider{border:none;border-top:1px solid var(--gray-200);margin:20px 0}
+  .full-width{grid-column:1/-1}
+  .score-pill{display:inline-block;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:700}
+  .score-high{background:var(--red-light);color:var(--red)}
+  .score-med{background:var(--amber-light);color:var(--amber)}
+  .score-low{background:var(--green-light);color:var(--green)}
+  .forecast-up{color:var(--green);font-weight:600}
+  .forecast-down{color:var(--red);font-weight:600}
+  @media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+  
+  /* Loading Overlay */
+  #loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.8);
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .spinner {
+    width: 50px; height: 50px;
+    border: 5px solid var(--gray-200);
+    border-top: 5px solid var(--navy);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body onload="checkAuth()">
+
+<script>
+function checkAuth() {
+    // If we are on this page, Flask-Login has already authenticated us
+    document.getElementById('auth').style.display = 'none';
+    document.getElementById('app').classList.add('active');
+}
+</script>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div style="font-weight:600; color:var(--navy)">Processing Data...</div>
+</div>
+
+<!-- ════ LOGIN ════ -->
+<div id="auth">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="auth-title">TreasureAI</div>
+        <div class="auth-sub">ENTERPRISE TREASURY PLATFORM</div>
+      </div>
+    </div>
+    <h2>Sign in to your workspace</h2>
+    <p>AI-Integrated Treasury & Capital Risk Management</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" value="titiksha.patil" placeholder="Enter username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" value="••••••••" placeholder="Enter password">
+    </div>
+    <button class="btn-primary" onclick="login()">Sign In to Treasury Platform</button>
+    <div class="auth-badge">Powered by <span>AI-Integrated BFSI Framework</span> · G.H. Raisoni College</div>
+  </div>
+</div>
+
+<!-- ════ APP ════ -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-wrap">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="sidebar-logo-text">TreasureAI</div>
+          <div class="sidebar-logo-sub">Treasury Platform</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section">Data Management</div>
+    <div class="nav-item active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" onclick="nav('data-view',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Data Preview
+    </div>
+    <div class="nav-item" onclick="nav('alerts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Alerts Dashboard
+    </div>
+    <div class="nav-item" onclick="nav('investigation',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c.552 0 1 .448 1 1v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7c0-.552.448-1 1-1"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/></svg>
+      Fraud Investigation
+    </div>
+    <div class="nav-item" onclick="nav('reports',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>
+      Reports Center
+    </div>
+    <div class="nav-item" onclick="nav('history',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-9.36L1 10"/><path d="M12 7v5l4 2"/></svg>
+      Upload History
+    </div>
+    <div class="nav-item" onclick="nav('executive',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M12 4h9"/><path d="M4 9h16"/><path d="M4 15h16"/><path d="M4 4h4v16H4z"/></svg>
+      Executive Summary
+    </div>
+    <div class="nav-item" onclick="nav('admin-settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Admin Thresholds
+    </div>
+    <div class="nav-item" onclick="nav('terminals',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/></svg>
+      Terminals (1003-1008)
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">{{ user.full_name[0].upper() }}</div>
+        <div>
+          <div class="user-name">{{ user.full_name }}</div>
+          <div class="user-role">Treasury Analyst</div>
+        </div>
+      </div>
+      <a href="/logout" class="nav-item">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard <span class="topbar-sub">Overview of all treasury modules</span></div>
+      <div class="topbar-time" id="live-time"></div>
+      <div class="topbar-notif">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="topbar-status"><div class="status-dot"></div>All Systems Live</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+            <div class="kpi-card" id="upload-card">
+                <div class="kpi-label" style="color:var(--blue)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Data Import
+                </div>
+                <div class="upload-zone" id="drop-zone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    <span class="upload-text">Drag & drop CSV/Excel</span>
+                    <span class="upload-subtext">or click to browse</span>
+                    <input type="file" id="file-input" accept=".csv, .xlsx, .xls">
+                </div>
+                <div class="file-info" id="file-info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;margin-bottom:0;color:var(--gray-500)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span class="file-name" id="selected-file-name">filename.csv</span>
+                </div>
+                <button class="btn-upload-analyze" id="btn-upload-analyze" style="background: var(--navy)">Run AI Analysis</button>
+                <div id="processing-status" style="margin-top:10px; font-size:12px; color:var(--gray-600); display:none;"></div>
+            </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--red)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Fraud Alerts
+            </div>
+            <div class="kpi-value" id="kpi-fraud-count">0</div>
+            <div class="kpi-change neutral" id="kpi-fraud-status">Waiting for AI...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--amber)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              Risk Level
+            </div>
+            <div class="kpi-value" id="kpi-risk-level">--</div>
+            <div class="kpi-change neutral" id="kpi-risk-status">Waiting for AI...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--blue)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Cash Forecast
+            </div>
+            <div class="kpi-value" id="kpi-cash-trend">--</div>
+            <div class="kpi-change neutral" id="kpi-cash-status">Waiting for AI...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" style="color:var(--purple)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Mean Accuracy
+            </div>
+            <div class="kpi-value" id="kpi-mean-acc">0.0%</div>
+            <div class="kpi-change neutral" id="kpi-ai-status">Ready to process</div>
+          </div>
+        </div>
+
+        <!-- AI CHARTS GRID -->
+        <div class="grid-2" id="ai-charts-grid" style="display:none; margin-top:20px;">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cash Flow — AI Forecast</span>
+              <span class="card-badge badge-blue">LSTM Model</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" style="height:240px"><canvas id="dashCashChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Risk Distribution</span>
+              <span class="card-badge badge-green" id="dash-risk-acc">-- Accuracy</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" style="height:200px"><canvas id="dashRiskChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-equal" style="margin-top:20px;">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Data Quality Report</span>
+              <span class="card-badge badge-blue" id="quality-score-badge">Awaiting upload</span>
+            </div>
+            <div class="card-body">
+              <div class="quality-stat-grid">
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="quality-rows">0</div>
+                  <div class="quality-stat-label">Rows</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="quality-columns">0</div>
+                  <div class="quality-stat-label">Columns</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="quality-missing">0</div>
+                  <div class="quality-stat-label">Missing Cells</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="quality-duplicates">0</div>
+                  <div class="quality-stat-label">Duplicates</div>
+                </div>
+              </div>
+              <div class="section-pills mt-16" id="quality-sections"></div>
+              <div class="issue-list mt-16" id="quality-issues">
+                <div class="muted-empty">Upload a file to generate quality findings.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Alert Center</span>
+              <span class="card-badge badge-red" id="alert-count-badge">0 alerts</span>
+            </div>
+            <div class="card-body" id="alert-center-list">
+              <div class="muted-empty">Alerts will appear after AI analysis runs.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Scenario Simulator</span>
+              <span class="card-badge badge-amber" id="scenario-mode-badge">Baseline</span>
+            </div>
+            <div class="card-body">
+              <div class="sim-list" id="scenario-presets">
+                <div class="muted-empty">Upload a file to evaluate stress scenarios.</div>
+              </div>
+              <div class="sim-controls">
+                <div class="sim-control">
+                  <label for="scenario-outflow">Outflow Shock</label>
+                  <input type="range" id="scenario-outflow" min="0" max="40" value="0">
+                </div>
+                <div class="sim-control">
+                  <label for="scenario-fraud">Fraud Multiplier</label>
+                  <select id="scenario-fraud">
+                    <option value="1">1.00x</option>
+                    <option value="1.1">1.10x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.50x</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sim-output" id="scenario-output">
+                <div class="sim-metric">
+                  <div class="sim-metric-value" id="sim-net-position">Rs0</div>
+                  <div class="sim-metric-label">Net Position</div>
+                </div>
+                <div class="sim-metric">
+                  <div class="sim-metric-value" id="sim-risk-score">0</div>
+                  <div class="sim-metric-label">Risk Score</div>
+                </div>
+                <div class="sim-metric">
+                  <div class="sim-metric-value" id="sim-liquidity">0 days</div>
+                  <div class="sim-metric-label">Liquidity Buffer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Explainable AI Panel</span>
+              <span class="card-badge badge-purple" id="xai-count-badge">No drivers yet</span>
+            </div>
+            <div class="card-body">
+              <div class="driver-list" id="xai-panel-list">
+                <div class="muted-empty">Upload a file to see model drivers and module explanations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="card-header">
+            <span class="card-title">Data Preview</span>
+            <span class="card-badge badge-blue" id="data-count-badge">No data loaded</span>
+          </div>
+          <div class="table-wrap" style="max-height: 500px; overflow-y: auto;">
+            <table id="data-preview-table">
+              <thead id="data-preview-thead">
+                <tr><th>Upload a file to see data</th></tr>
+              </thead>
+              <tbody id="data-preview-tbody">
+                <tr><td>Waiting for user to upload a CSV or Excel file...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ DATA VIEW PAGE ══ -->
+      <div class="page" id="page-data-view">
+        <div class="page-header">
+          <h1>Data Preview & Inspection</h1>
+          <p>Full view of the uploaded treasury dataset</p>
+        </div>
+        <div class="card">
+            <div class="table-wrap">
+                <table id="full-data-table">
+                    <thead id="full-data-thead"></thead>
+                    <tbody id="full-data-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+      </div>
+
+      <!-- ══ TERMINALS PAGE ══ -->
+      <div class="page" id="page-alerts">
+        <div class="page-header">
+          <h1>Alerts Dashboard</h1>
+          <p>Central review space for upload-driven fraud, compliance, and treasury warnings</p>
+        </div>
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Alert Summary</span>
+              <span class="card-badge badge-red" id="alerts-page-badge">0 alerts</span>
+            </div>
+            <div class="card-body">
+              <div class="quality-stat-grid">
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="alerts-high-count">0</div>
+                  <div class="quality-stat-label">High Severity</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="alerts-medium-count">0</div>
+                  <div class="quality-stat-label">Medium Severity</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="alerts-low-count">0</div>
+                  <div class="quality-stat-label">Low Severity</div>
+                </div>
+                <div class="quality-stat">
+                  <div class="quality-stat-value" id="alerts-total-count">0</div>
+                  <div class="quality-stat-label">Total Alerts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Analyst Guidance</span>
+              <span class="card-badge badge-blue">Workflow</span>
+            </div>
+            <div class="card-body">
+              <div class="issue-list">
+                <div class="issue-item">
+                  <div class="issue-title">Review high severity alerts first</div>
+                  <div class="issue-detail">Start with fraud and concentration items that signal direct treasury exposure.</div>
+                </div>
+                <div class="issue-item">
+                  <div class="issue-title">Cross-check compliance queue items</div>
+                  <div class="issue-detail">Compare alerts with the uploaded data preview before escalating to operations or audit.</div>
+                </div>
+                <div class="issue-item">
+                  <div class="issue-title">Re-upload corrected data</div>
+                  <div class="issue-detail">Use a refreshed upload to confirm whether alert counts drop after fixes.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="display:flex;align-items:center;gap:12px;justify-content:space-between;">
+            <div>
+              <span class="card-title">Active Alerts</span>
+              <span class="card-badge badge-amber" id="alerts-page-status">Awaiting analysis</span>
+            </div>
+            <button class="btn-secondary" id="btn-download-fraud-pdf" style="font-size:12px;padding:8px 12px;">Download PDF</button>
+          </div>
+          <div class="card-body" id="alerts-page-list">
+            <div class="muted-empty">Run an upload to populate the alert dashboard.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Alert Severity Distribution</span>
+            <span class="card-badge badge-purple">Live</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:260px;">
+              <canvas id="alertsSeverityChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page" id="page-investigation">
+            <div class="page-header">
+              <h1>Fraud Investigation</h1>
+              <p>Review alert cases, assign ownership, and see why transactions were flagged.</p>
+            </div>
+            <div class="grid-equal">
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Open Cases</span>
+                  <span class="card-badge badge-red" id="investigation-count-badge">0 cases</span>
+                </div>
+                <div class="card-body stack-12" id="investigation-list">
+                  <div class="muted-empty">Investigation cases will load here.</div>
+                </div>
+              </div>
+            </div>
+            <div class="card" id="alert-detail-section" style="display:none;margin-top:16px;">
+              <div class="card-header">
+                <span class="card-title">Selected Fraud Alert Detail</span>
+              </div>
+              <div class="card-body" id="alert-detail-body">
+                <div class="muted-empty">Select an alert to see why it was flagged.</div>
+              </div>
+            </div>
+          </div>
+
+      <div class="page" id="page-reports">
+        <div class="page-header">
+          <h1>Reports Center</h1>
+          <p>Use the latest upload to present summaries, metrics, and board-ready highlights</p>
+        </div>
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Report Pack</span>
+              <span class="card-badge badge-blue" id="report-pack-badge">Awaiting upload</span>
+            </div>
+            <div class="card-body stack-12" id="reports-list">
+              <div class="muted-empty">Run an upload to generate report cards.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Executive Narrative</span>
+              <span class="card-badge badge-purple">Auto-generated</span>
+            </div>
+            <div class="card-body">
+              <div class="summary-block">
+                <div class="summary-title">Latest Summary</div>
+                <div class="summary-meta" id="reports-summary-text">No executive summary generated yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-history">
+        <div class="page-header">
+          <h1>Upload History</h1>
+          <p>Review recent uploads, generated summaries, and model performance snapshots</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Uploads</span>
+            <span class="card-badge badge-blue" id="history-count-badge">0 uploads</span>
+          </div>
+          <div class="card-body stack-12" id="upload-history-list">
+            <div class="muted-empty">Upload history will appear here after analyses run.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-executive">
+        <div class="page-header">
+          <h1>Executive Summary</h1>
+          <p>Condensed management view of quality, model health, risk signals, and next actions</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Management Brief</span>
+            <span class="card-badge badge-purple" id="executive-source-badge">Awaiting upload</span>
+          </div>
+          <div class="card-body stack-12">
+            <div class="summary-block">
+              <div class="summary-title">Narrative</div>
+              <div class="summary-meta" id="executive-summary-text">Run an upload to generate the management brief.</div>
+            </div>
+            <div class="quality-stat-grid">
+              <div class="quality-stat">
+                <div class="quality-stat-value" id="executive-alerts">0</div>
+                <div class="quality-stat-label">Alerts</div>
+              </div>
+              <div class="quality-stat">
+                <div class="quality-stat-value" id="executive-accuracy">0%</div>
+                <div class="quality-stat-label">Mean Accuracy</div>
+              </div>
+              <div class="quality-stat">
+                <div class="quality-stat-value" id="executive-quality">0%</div>
+                <div class="quality-stat-label">Completeness</div>
+              </div>
+              <div class="quality-stat">
+                <div class="quality-stat-value" id="executive-risk">0</div>
+                <div class="quality-stat-label">Scenario Risk</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-admin-settings">
+        <div class="page-header">
+          <h1>Admin Threshold Settings</h1>
+          <p>Adjust review thresholds used across fraud, liquidity, and compliance workflows</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Threshold Configuration</span>
+            <span class="card-badge badge-amber" id="threshold-status-badge">Not loaded</span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="threshold-fraud">Fraud Anomaly Threshold</label>
+                <input id="threshold-fraud" type="number" step="0.01">
+              </div>
+              <div class="form-field">
+                <label for="threshold-liquidity">Liquidity Buffer Min Days</label>
+                <input id="threshold-liquidity" type="number" step="1">
+              </div>
+              <div class="form-field">
+                <label for="threshold-compliance">Compliance Review Threshold</label>
+                <input id="threshold-compliance" type="number" step="1">
+              </div>
+              <div class="form-field">
+                <label for="threshold-high-value">High Value Transaction Amount</label>
+                <input id="threshold-high-value" type="number" step="1000">
+              </div>
+            </div>
+            <div class="investigation-actions">
+              <button class="btn-secondary" id="btn-save-thresholds">Save Thresholds</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-terminals">
+        <div class="page-header">
+          <h1>Terminal Management</h1>
+          <p>Active Bloomberg & POS Terminals (IDs 1003-1008)</p>
+        </div>
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Terminal ID</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>IP Address</th>
+                            <th>Last Active</th>
+                        </tr>
+                    </thead>
+                    <tbody id="terminals-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ── UTILS ──
+let lastResults = null;
+let charts = {};
+let scenarioState = null;
+let investigationCases = [];
+let selectedInvestigationId = null;
+const currentUsername = "{{ user.username }}";
+
+function destroyChart(id) {
+    if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+    }
+}
+
+// ── DATA FETCHING ──
+async function runRealAnalysis(file) {
+    const overlay = document.getElementById('loading-overlay');
+    const statusLog = document.getElementById('processing-status');
+    overlay.style.display = 'flex';
+    statusLog.style.display = 'block';
+    statusLog.textContent = 'Preparing upload...';
+    
+    const formData = new FormData();
+    if (file) {
+        formData.append('file', file);
+    } else {
+        overlay.style.display = 'none';
+        return;
+    }
+
+    // Retry logic for failed requests
+    let retries = 3;
+    let lastError = null;
+    
+    for (let attempt = 1; attempt <= retries; attempt++) {
+        try {
+            statusLog.textContent = `Uploading file to server... (Attempt ${attempt}/${retries})`;
+            const response = await fetch('/run', {
+                method: 'POST',
+                body: formData,
+                signal: AbortSignal.timeout(300000) // 5 minute timeout
+            });
+            
+            console.log('Response status:', response.status);
+            console.log('Response ok:', response.ok);
+            
+            statusLog.textContent = 'Server processing data & running AI modules (this may take 15-20 seconds)...';
+            const results = await response.json();
+            
+            console.log('Results received:', results);
+            
+            if (!response.ok) {
+                console.log('Response not ok, throwing error');
+                throw new Error(results.error || `Server returned ${response.status}`);
+            }
+            
+            if (results.error) {
+                console.log('Results has error:', results.error);
+                statusLog.textContent = 'Error: ' + results.error;
+                alert('Processing Error: ' + results.error);
+            } else {
+                console.log('Success, updating UI');
+                statusLog.textContent = 'Analysis complete! Updating dashboard...';
+                lastResults = results;
+                updateUIWithRealData(results);
+                resetUploadUI();
+                overlay.style.display = 'none'; // Hide loading overlay on success
+                setTimeout(() => {
+                    alert('Success! AI Analysis complete.');
+                }, 100); // Delay alert to ensure UI updates first
+            }
+            return; // Success, exit the retry loop
+            
+        } catch (error) {
+            console.error(`Attempt ${attempt} failed:`, error);
+            lastError = error;
+            
+            if (attempt < retries) {
+                statusLog.textContent = `Attempt ${attempt} failed. Retrying in 3 seconds...`;
+                await new Promise(resolve => setTimeout(resolve, 3000)); // Wait 3 seconds before retry
+            }
+        }
+    }
+    
+    // All retries failed
+    console.error('All retry attempts failed:', lastError);
+    
+    if (lastError.name === 'TimeoutError') {
+        statusLog.textContent = 'Request timed out after multiple attempts. The AI analysis may still be running on the server. Please try refreshing the page in a few minutes.';
+        alert('Request timed out after multiple attempts. The analysis may still be processing. Please refresh the page later.');
+    } else if (lastError.message.includes('Failed to fetch') || lastError.message.includes('NetworkError')) {
+        statusLog.textContent = 'Network error occurred after multiple attempts. The server may have restarted. Please try again.';
+        alert('Network error after multiple attempts: The server may have restarted during processing. Please try uploading again.');
+    } else {
+        statusLog.textContent = 'Critical Error after retries: ' + lastError.message;
+        alert('Critical Error after retries: ' + lastError.message);
+    }
+    
+    overlay.style.display = 'none';
+}
+
+// ── UPLOAD UI HANDLERS ──
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+const fileInfo = document.getElementById('file-info');
+const fileName = document.getElementById('selected-file-name');
+const uploadBtn = document.getElementById('btn-upload-analyze');
+const scenarioOutflow = document.getElementById('scenario-outflow');
+const scenarioFraud = document.getElementById('scenario-fraud');
+const investigationOwner = document.getElementById('investigation-owner');
+const investigationPriority = document.getElementById('investigation-priority');
+const investigationStatus = document.getElementById('investigation-status');
+const investigationTxn = document.getElementById('investigation-txn');
+const investigationNotes = document.getElementById('investigation-notes');
+const saveInvestigationBtn = document.getElementById('btn-save-investigation');
+const saveThresholdsBtn = document.getElementById('btn-save-thresholds');
+
+function resetUploadUI() {
+    fileInput.value = '';
+    fileInfo.style.display = 'none';
+    uploadBtn.style.display = 'none';
+}
+
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+    }
+});
+
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+});
+
+dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        handleFileSelect(e.dataTransfer.files[0]);
+    }
+});
+
+function handleFileSelect(file) {
+    fileName.textContent = file.name;
+    fileInfo.style.display = 'flex';
+    uploadBtn.style.display = 'block';
+}
+
+uploadBtn.addEventListener('click', () => {
+    console.log('Upload button clicked');
+    console.log('Files in input:', fileInput.files.length);
+    if (fileInput.files.length > 0) {
+        console.log('Running analysis for file:', fileInput.files[0].name);
+        runRealAnalysis(fileInput.files[0]);
+    } else {
+        console.log('No files selected');
+        alert('Please select a file first.');
+    }
+});
+scenarioOutflow.addEventListener('input', refreshScenarioOutput);
+scenarioFraud.addEventListener('change', refreshScenarioOutput);
+if (saveInvestigationBtn) {
+    saveInvestigationBtn.addEventListener('click', async () => {
+        try {
+            await saveSelectedInvestigation();
+            alert('Investigation saved successfully.');
+        } catch (error) {
+            alert('Failed to save investigation: ' + error.message);
+        }
+    });
+}
+saveThresholdsBtn.addEventListener('click', async () => {
+    try {
+        await saveThresholds();
+        alert('Threshold settings saved.');
+    } catch (error) {
+        alert('Failed to save thresholds: ' + error.message);
+    }
+});
+
+const downloadFraudPdfBtn = document.getElementById('btn-download-fraud-pdf');
+if (downloadFraudPdfBtn) {
+    downloadFraudPdfBtn.addEventListener('click', async () => {
+        try {
+            const response = await fetch('/api/fraud_report_pdf');
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || 'Unable to download fraud report PDF.');
+            }
+            const blob = await response.blob();
+            const href = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = href;
+            link.download = 'fraud_highlight_report.pdf';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(href);
+        } catch (error) {
+            alert('Failed to download fraud PDF: ' + error.message);
+        }
+    });
+}
+
+async function showAlertDetails(alertId) {
+    try {
+        const response = await fetch(`/api/fraud_alerts/${alertId}/details`);
+        if (!response.ok) {
+            const failure = await response.json().catch(() => ({}));
+            throw new Error(failure.message || 'Unable to retrieve alert details.');
+        }
+        const details = await response.json();
+        const body = document.getElementById('alert-detail-body');
+        const detailRows = [
+            {label: 'Transaction', value: details.txn_id || 'N/A'},
+            {label: 'Amount', value: details.amount ? formatCurrency(details.amount) : 'N/A'},
+            {label: 'Severity', value: details.severity || 'N/A'},
+            {label: 'Anomaly Score', value: details.anomaly_score?.toFixed(2) || 'N/A'},
+            {label: 'Status', value: details.status || 'N/A'},
+        ];
+
+        const transactionInfo = details.transaction
+            ? `<div class="issue-item" style="padding:12px;">` +
+              `<div class="issue-title">Transaction feature breakdown</div>` +
+              `<div class="issue-detail">Location risk: ${details.transaction.location_risk?.toFixed(2) || 'N/A'}</div>` +
+              `<div class="issue-detail">Velocity score: ${details.transaction.velocity_score?.toFixed(2) || 'N/A'}</div>` +
+              `<div class="issue-detail">Counterparty risk: ${details.transaction.counterparty_risk?.toFixed(2) || 'N/A'}</div>` +
+              `<div class="issue-detail">Description: ${details.transaction.description || 'N/A'}</div>` +
+              `</div>`
+            : '';
+
+        const reasonsHtml = (details.reason_details || []).map(reason => `
+            <div class="issue-item">
+              <div class="issue-detail">${reason}</div>
+            </div>
+        `).join('');
+
+        body.innerHTML = `
+            <div class="summary-title">Why this alert was flagged</div>
+            <div class="summary-meta">${details.reason_summary || 'Review the alert rules and transaction data for more context.'}</div>
+            <div class="issue-list" style="margin-top:12px;">
+              ${reasonsHtml}
+            </div>
+            <div style="margin-top:16px;padding:12px;border:1px solid var(--gray-200);border-radius:var(--radius);background:var(--gray-50);">
+              ${detailRows.map(item => `<div class="issue-detail"><strong>${item.label}:</strong> ${item.value}</div>`).join('')}
+            </div>
+            ${transactionInfo}
+        `;
+        document.getElementById('alert-detail-section').style.display = 'block';
+    } catch (error) {
+        alert('Failed to load alert details: ' + error.message);
+    }
+}
+
+function formatNumber(value, digits = 0) {
+    const num = Number(value || 0);
+    return num.toLocaleString('en-IN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function formatCurrency(value) {
+    return `Rs${formatNumber(value, 0)}`;
+}
+
+function severityBadgeClass(severity) {
+    if (severity === 'high') return 'badge-red';
+    if (severity === 'medium') return 'badge-amber';
+    return 'badge-green';
+}
+
+function renderDataQuality(report) {
+    const overview = report?.overview || {};
+    document.getElementById('quality-rows').textContent = formatNumber(overview.rows || 0);
+    document.getElementById('quality-columns').textContent = formatNumber(overview.columns || 0);
+    document.getElementById('quality-missing').textContent = formatNumber(overview.missing_cells || 0);
+    document.getElementById('quality-duplicates').textContent = formatNumber(overview.duplicate_rows || 0);
+    document.getElementById('quality-score-badge').textContent = `${overview.completeness_pct || 0}% complete`;
+
+    const sections = Object.entries(report?.sections || {});
+    document.getElementById('quality-sections').innerHTML = sections.length
+        ? sections.map(([name, count]) => `<span class="pill">${name}: ${count}</span>`).join('')
+        : '<span class="pill">No section summary available</span>';
+
+    const issues = report?.issues || [];
+    document.getElementById('quality-issues').innerHTML = issues.length
+        ? issues.map(issue => `
+            <div class="issue-item">
+              <div class="issue-head">
+                <div class="issue-title">${issue.title}</div>
+                <span class="card-badge ${severityBadgeClass(issue.severity)}">${issue.severity}</span>
+              </div>
+              <div class="issue-detail">${issue.detail}</div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">No quality issues detected.</div>';
+}
+
+function renderAlertCenter(alerts) {
+    document.getElementById('alert-count-badge').textContent = `${alerts.length} alerts`;
+    const alertMarkup = alerts.length
+        ? alerts.map(alert => `
+            <div class="alert-item">
+              <div style="flex:1">
+                <div class="alert-title">${alert.title}</div>
+                <div class="alert-meta">${alert.meta}</div>
+                <div class="alert-desc">${alert.description}</div>
+              </div>
+              <div style="margin-left:16px;display:flex;align-items:center;">
+                <button class="btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="showAlertDetails(${alert.id})">Why flagged</button>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">No active alerts for this upload.</div>';
+    document.getElementById('alert-center-list').innerHTML = alertMarkup;
+    document.getElementById('alerts-page-list').innerHTML = alertMarkup;
+
+    const highCount = alerts.filter(alert => alert.severity === 'high').length;
+    const mediumCount = alerts.filter(alert => alert.severity === 'medium').length;
+    const lowCount = alerts.filter(alert => !alert.severity || alert.severity === 'low').length;
+    document.getElementById('alerts-high-count').textContent = highCount;
+    document.getElementById('alerts-medium-count').textContent = mediumCount;
+    document.getElementById('alerts-low-count').textContent = lowCount;
+    document.getElementById('alerts-total-count').textContent = alerts.length;
+    document.getElementById('alerts-page-badge').textContent = `${alerts.length} alerts`;
+    document.getElementById('alerts-page-status').textContent = alerts.length ? 'Live alert feed' : 'No active alerts';
+
+    initAlertsSeverityChart({
+        HIGH: highCount,
+        MEDIUM: mediumCount,
+        LOW: lowCount,
+    });
+}
+
+function renderScenarioPresets(simulator) {
+    const presets = simulator?.presets || [];
+    document.getElementById('scenario-presets').innerHTML = presets.length
+        ? presets.map(item => `
+            <div class="sim-item">
+              <div class="sim-head">
+                <div class="sim-title">${item.name}</div>
+                <span class="card-badge badge-amber">${item.outflow_shock_pct}% shock</span>
+              </div>
+              <div class="sim-detail">Net ${formatCurrency(item.projected_net_position)} | Risk ${item.projected_risk_score} | Buffer ${item.liquidity_buffer_days} days</div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">No preset scenarios available.</div>';
+}
+
+function refreshScenarioOutput() {
+    if (!scenarioState?.base) return;
+    const outflowShock = Number(document.getElementById('scenario-outflow').value || 0);
+    const fraudMultiplier = Number(document.getElementById('scenario-fraud').value || 1);
+    const base = scenarioState.base;
+    
+    // Initialize with base values (no shock)
+    document.getElementById('sim-net-position').textContent = formatCurrency(base.net_position);
+    document.getElementById('sim-risk-score').textContent = base.risk_score.toFixed(1);
+    document.getElementById('sim-liquidity').textContent = `${base.liquidity_buffer_days.toFixed(1)} days`;
+    
+    // Calculate projected values with shocks
+    const projectedNet = base.cash_inflow - (base.cash_outflow * (1 + outflowShock / 100)) - (base.flagged_exposure * Math.max(fraudMultiplier - 1, 0));
+    const projectedRisk = Math.min(100, base.risk_score + outflowShock * 0.6 + Math.max(fraudMultiplier - 1, 0) * 18);
+    const projectedLiquidity = Math.max(0, base.liquidity_buffer_days - outflowShock * 0.15);
+
+    document.getElementById('scenario-mode-badge').textContent = `Shock ${outflowShock}% | Fraud ${fraudMultiplier.toFixed(2)}x`;
+    
+    // Update with projected values if there are shocks
+    if (outflowShock > 0 || fraudMultiplier > 1) {
+        document.getElementById('sim-net-position').textContent = formatCurrency(projectedNet);
+        document.getElementById('sim-risk-score').textContent = projectedRisk.toFixed(1);
+        document.getElementById('sim-liquidity').textContent = `${projectedLiquidity.toFixed(1)} days`;
+    }
+}
+
+function renderExplainableAI(items) {
+    document.getElementById('xai-count-badge').textContent = `${items.length} modules`;
+    document.getElementById('xai-panel-list').innerHTML = items.length
+        ? items.map(item => `
+            <div class="explain-card">
+              <span class="card-badge badge-purple">${item.module}</span>
+              <div class="explain-headline">${item.headline}</div>
+              <div class="explain-summary">${item.summary}</div>
+              <div class="driver-list mt-16">
+                ${(item.drivers || []).map(driver => `
+                  <div class="driver-item">
+                    <div class="driver-head">
+                      <div class="driver-title">${driver.feature}</div>
+                      <span class="card-badge badge-blue">${driver.weight}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">No explainability details available.</div>';
+}
+
+function renderReportsCenter(reportCenter) {
+    const cards = reportCenter?.report_cards || [];
+    document.getElementById('report-pack-badge').textContent = cards.length ? `${cards.length} report cards` : 'Awaiting upload';
+    document.getElementById('reports-list').innerHTML = cards.length
+        ? cards.map(card => `
+            <div class="report-item">
+              <div class="report-title">${card.title}</div>
+              <div class="report-meta">${card.description}</div>
+              <div class="report-meta"><strong>${card.metric}</strong></div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">Run an upload to generate report cards.</div>';
+    document.getElementById('reports-summary-text').textContent = reportCenter?.executive_summary || 'No executive summary generated yet.';
+}
+
+function renderExecutiveSummary(results) {
+    const summary = results?.executive_summary || 'Run an upload to generate the management brief.';
+    const meanAccuracy = results?.ai_results?.length
+        ? `${((results.ai_results.reduce((sum, item) => sum + Number(item.accuracy || 0), 0) / results.ai_results.length) * 100).toFixed(1)}%`
+        : '0%';
+    const riskScore = Number(results?.scenario_simulator?.base?.risk_score || 0);
+    document.getElementById('executive-source-badge').textContent = results?.filename || 'Awaiting upload';
+    document.getElementById('executive-summary-text').textContent = summary;
+    document.getElementById('executive-alerts').textContent = (results?.alert_center || []).length;
+    document.getElementById('executive-accuracy').textContent = meanAccuracy;
+    document.getElementById('executive-quality').textContent = `${results?.data_quality?.overview?.completeness_pct || 0}%`;
+    document.getElementById('executive-risk').textContent = riskScore.toFixed(1);
+}
+
+function selectInvestigationCase(alertId) {
+    selectedInvestigationId = alertId;
+    const item = investigationCases.find(entry => Number(entry.alert_id) === Number(alertId));
+    if (!item) return;
+    investigationOwner.value = item.owner || currentUsername || '';
+    investigationPriority.value = item.priority || 'MEDIUM';
+    investigationStatus.value = item.investigation_status || 'OPEN';
+    investigationTxn.value = item.txn_id || '';
+    investigationNotes.value = item.notes || '';
+    document.getElementById('investigation-selected-badge').textContent = item.txn_id || `Alert ${alertId}`;
+}
+
+function renderFraudInvestigations(items) {
+    investigationCases = items || [];
+    document.getElementById('investigation-count-badge').textContent = `${investigationCases.length} cases`;
+    document.getElementById('investigation-list').innerHTML = investigationCases.length
+        ? investigationCases.map(item => `
+            <div class="investigation-item">
+              <div class="investigation-title">${item.txn_id || 'Unknown Transaction'}</div>
+              <div class="history-meta">${item.alert_type} | ${item.severity} | ${item.investigation_status}</div>
+              <div class="history-meta">${item.description || ''}</div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">No fraud investigation cases found.</div>';
+}
+
+async function fetchFraudInvestigations() {
+    try {
+        const response = await fetch('/api/fraud_investigations');
+        const data = await response.json();
+        renderFraudInvestigations(data);
+    } catch (error) {
+        document.getElementById('investigation-list').innerHTML = '<div class="muted-empty">Failed to load investigations.</div>';
+    }
+}
+
+async function saveSelectedInvestigation() {
+    if (!selectedInvestigationId) return;
+    const payload = {
+        owner: investigationOwner.value,
+        priority: investigationPriority.value,
+        status: investigationStatus.value,
+        notes: investigationNotes.value,
+    };
+    const response = await fetch(`/api/fraud_investigations/${selectedInvestigationId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Failed to save investigation');
+    await fetchFraudInvestigations();
+}
+
+function renderUploadHistory(items) {
+    document.getElementById('history-count-badge').textContent = `${items.length} uploads`;
+    document.getElementById('upload-history-list').innerHTML = items.length
+        ? items.map(item => `
+            <div class="history-item">
+              <div class="history-title">${item.filename}</div>
+              <div class="history-meta">${item.total_rows} rows | ${item.total_columns} columns | ${item.alert_count} alerts | ${(Number(item.mean_accuracy || 0) * 100).toFixed(1)}% mean accuracy</div>
+              <div class="history-meta">${item.created_at} by ${item.created_by}</div>
+              <div class="history-meta">${item.executive_summary || ''}</div>
+            </div>
+          `).join('')
+        : '<div class="muted-empty">Upload history will appear here after analyses run.</div>';
+}
+
+async function fetchUploadHistory() {
+    try {
+        const response = await fetch('/api/upload_history');
+        const data = await response.json();
+        renderUploadHistory(data);
+    } catch (error) {
+        document.getElementById('upload-history-list').innerHTML = '<div class="muted-empty">Failed to load upload history.</div>';
+    }
+}
+
+async function fetchLatestReport() {
+    try {
+        const response = await fetch('/api/reports/latest');
+        const data = await response.json();
+        if (!response.ok || data.status === 'empty') return;
+        const reportPayload = data.report_payload || {};
+        renderReportsCenter({
+            executive_summary: data.executive_summary,
+            report_cards: reportPayload.report_cards || [],
+        });
+        renderExecutiveSummary({
+            filename: data.filename,
+            executive_summary: data.executive_summary,
+            report_center: reportPayload,
+        });
+    } catch (error) {
+        console.error('Failed to load latest report:', error);
+    }
+}
+
+function applyThresholdValues(items) {
+    const map = {};
+    (items || []).forEach(item => { map[item.key] = item.value; });
+    document.getElementById('threshold-fraud').value = map.fraud_anomaly_threshold || '';
+    document.getElementById('threshold-liquidity').value = map.liquidity_buffer_min_days || '';
+    document.getElementById('threshold-compliance').value = map.compliance_review_threshold || '';
+    document.getElementById('threshold-high-value').value = map.high_value_transaction_amount || '';
+    document.getElementById('threshold-status-badge').textContent = items?.length ? 'Loaded' : 'No settings';
+}
+
+async function fetchThresholds() {
+    try {
+        const response = await fetch('/api/admin/thresholds');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Not authorized');
+        applyThresholdValues(data);
+    } catch (error) {
+        document.getElementById('threshold-status-badge').textContent = 'Access restricted';
+    }
+}
+
+async function saveThresholds() {
+    const payload = {
+        fraud_anomaly_threshold: document.getElementById('threshold-fraud').value,
+        liquidity_buffer_min_days: document.getElementById('threshold-liquidity').value,
+        compliance_review_threshold: document.getElementById('threshold-compliance').value,
+        high_value_transaction_amount: document.getElementById('threshold-high-value').value,
+    };
+    const response = await fetch('/api/admin/thresholds', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || data.message || 'Failed to save thresholds');
+    document.getElementById('threshold-status-badge').textContent = 'Saved';
+}
+
+function updateUIWithRealData(results) {
+    // 1. Update AI KPI Cards
+    if (results.ai_results) {
+        const ai = results.ai_results;
+        const cf = ai.find(r => r.module === "Cash Flow Forecasting");
+        const fd = ai.find(r => r.module === "Fraud & Anomaly Detection");
+        const rs = ai.find(r => r.module === "Risk Scoring");
+        const td = ai.find(r => r.module === "Treasury Dashboard");
+
+        if (fd) {
+            document.getElementById('kpi-fraud-count').textContent = fd.detected_fraud_cases || 0;
+            document.getElementById('kpi-fraud-status').textContent = `${fd.accuracy * 100}% Model Accuracy`;
+        }
+        if (td && td.dashboard_status) {
+            document.getElementById('kpi-risk-level').textContent = td.dashboard_status.risk_level;
+            document.getElementById('kpi-risk-status').textContent = "Portfolio Analysis";
+            document.getElementById('kpi-cash-trend').textContent = td.dashboard_status.forecast_trend;
+            document.getElementById('kpi-cash-status').textContent = "7-Day Forecast";
+        }
+        
+        const accs = ai.map(r => r.accuracy);
+        const meanAcc = (accs.reduce((a, b) => a + b, 0) / accs.length * 100).toFixed(1);
+        document.getElementById('kpi-mean-acc').textContent = meanAcc + '%';
+        document.getElementById('kpi-ai-status').textContent = "Analysis Complete";
+
+        // Show Charts Grid
+        document.getElementById('ai-charts-grid').style.display = 'grid';
+
+        // Refresh Charts
+        if (cf) initDashCashChart(cf.y_true_sample, cf.y_pred_sample);
+        if (rs) {
+            initDashRiskChart(rs.risk_distribution);
+            document.getElementById('dash-risk-acc').textContent = (rs.accuracy * 100).toFixed(1) + '% Accuracy';
+        }
+    }
+
+    // 2. Update Extended Panels
+    renderDataQuality(results.data_quality || {});
+    renderAlertCenter(results.alert_center || []);
+    scenarioState = results.scenario_simulator || null;
+    renderScenarioPresets(scenarioState);
+    refreshScenarioOutput();
+    renderExplainableAI(results.explainable_ai || []);
+    renderReportsCenter(results.report_center || {});
+    renderExecutiveSummary(results);
+    fetchUploadHistory();
+    fetchFraudInvestigations();
+
+    // 3. Update Data Preview Table (Dashboard)
+    document.getElementById('data-count-badge').textContent = `Previewing ${results.data.length} rows`;
+    renderTable('data-preview-thead', 'data-preview-tbody', results.columns, results.data);
+
+    // 4. Update Full Data Table (Data View Page)
+    renderTable('full-data-thead', 'full-data-tbody', results.columns, results.data);
+}
+
+function initDashCashChart(true_data, pred_data) {
+    destroyChart('dashCash');
+    const ctx = document.getElementById('dashCashChart');
+    if (!ctx) return;
+    charts.dashCash = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: true_data.map((_, i) => `T-${true_data.length - i}`),
+            datasets: [
+                { label: 'Actual', data: true_data, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,.08)', tension: .4, fill: true, borderWidth: 2, pointRadius: 3 },
+                { label: 'Forecast', data: pred_data, borderColor: '#16a34a', borderDash: [5, 5], tension: .4, borderWidth: 2, pointRadius: 0 },
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { callback: v => '₹' + (v / 1000).toFixed(0) + 'K' }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+    });
+}
+
+function initDashRiskChart(dist) {
+    destroyChart('dashRisk');
+    const ctx = document.getElementById('dashRiskChart');
+    if (!ctx || !dist) return;
+    charts.dashRisk = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(dist),
+            datasets: [{ data: Object.values(dist), backgroundColor: ['#16a34a', '#d97706', '#dc2626'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'bottom' } }, cutout: '65%' }
+    });
+}
+
+function initAlertsSeverityChart(counts) {
+    destroyChart('alertsSeverity');
+    const ctx = document.getElementById('alertsSeverityChart');
+    if (!ctx) return;
+    const labels = ['HIGH', 'MEDIUM', 'LOW'];
+    const data = labels.map(label => counts[label] || 0);
+
+    charts.alertsSeverity = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Alert Count',
+                data,
+                backgroundColor: ['#dc2626', '#d97706', '#16a34a'],
+                borderRadius: 8,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}` } }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+}
+
+function renderTable(theadId, tbodyId, columns, data) {
+    const thead = document.getElementById(theadId);
+    const tbody = document.getElementById(tbodyId);
+    
+    // Header
+    thead.innerHTML = '<tr>' + columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
+    
+    // Body
+    tbody.innerHTML = '';
+    data.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = columns.map(c => `<td>${row[c] !== undefined ? row[c] : ''}</td>`).join('');
+        tbody.appendChild(tr);
+    });
+}
+
+// ── NAVIGATION ──
+const pageTitles = {
+  dashboard: 'Dashboard <span class="topbar-sub">Overview of uploaded data</span>',
+  'data-view': 'Data Preview <span class="topbar-sub">Inspection of the dataset</span>',
+  alerts: 'Alerts Dashboard <span class="topbar-sub">Central review of upload-driven warnings</span>',
+  investigation: 'Fraud Investigation <span class="topbar-sub">Case review, ownership, and analyst notes</span>',
+  reports: 'Reports Center <span class="topbar-sub">Board-ready summaries and report pack</span>',
+  history: 'Upload History <span class="topbar-sub">Recent files, metrics, and summaries</span>',
+  executive: 'Executive Summary <span class="topbar-sub">Management brief for the latest upload</span>',
+  'admin-settings': 'Admin Threshold Settings <span class="topbar-sub">Fraud, liquidity, and compliance controls</span>',
+  'terminals': 'Terminal Management <span class="topbar-sub">Active BFSI Terminals (1003-1008)</span>'
+};
+
+function nav(page, el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const targetPage = document.getElementById('page-' + page);
+  if (targetPage) targetPage.classList.add('active');
+  
+  const titleEl = document.getElementById('page-title');
+  if (titleEl && pageTitles[page]) titleEl.innerHTML = pageTitles[page];
+
+  if (page === 'terminals') {
+      fetchTerminals();
+  } else if (page === 'history') {
+      fetchUploadHistory();
+  } else if (page === 'investigation') {
+      fetchFraudInvestigations();
+  } else if (page === 'reports' || page === 'executive') {
+      fetchLatestReport();
+  } else if (page === 'admin-settings') {
+      fetchThresholds();
+  }
+}
+
+async function fetchTerminals() {
+    try {
+        const response = await fetch('/api/terminals');
+        const data = await response.json();
+        if (data.status === 'success') {
+            const tbody = document.getElementById('terminals-tbody');
+            tbody.innerHTML = '';
+            data.data.forEach(t => {
+                const tr = document.createElement('tr');
+                const statusCls = t.status === 'ONLINE' ? 'badge-green' : (t.status === 'OFFLINE' ? 'badge-red' : 'badge-amber');
+                tr.innerHTML = `
+                    <td><strong>Terminal #${t.terminal_id}</strong></td>
+                    <td>${t.location}</td>
+                    <td><span class="card-badge ${statusCls}">${t.status}</span></td>
+                    <td style="font-family:monospace">${t.ip_address}</td>
+                    <td>${t.last_active}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    } catch (err) {
+        console.error('Failed to fetch terminals:', err);
+    }
+}
+
+// ── LIVE CLOCK ──
+function tick() {
+  const now = new Date();
+  const el = document.getElementById('live-time');
+  if (el) {
+    el.textContent =
+      now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
+      now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
