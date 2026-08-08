@@ -1,0 +1,23 @@
+source_table,id,txn_id,amount,txn_type,department,counterparty,hour,day_of_week,location_risk,velocity_score,counterparty_risk,anomaly_score,is_fraud,status,category,description,created_at,date,actual,forecast,lower_bound,upper_bound,mae_pct,trend,alert_type,severity,resolved_by,resolved_at,portfolio_id,liquidity_ratio,counterparty_score,market_volatility,concentration_risk,fx_exposure,credit_rating_score,transaction_velocity,risk_label,risk_score,updated_at,budget_variance,approval_level,is_recurring
+transactions,1,TXN-100324,3386.15,DEBIT,Finance,Vendor A,8,5,0.208,0.334,0.024,0.053,0,NORMAL,Travel,Office supplies,2025-12-06 12:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,2,TXN-100052,3978.61,DEBIT,Treasury,Axis Bank,16,6,0.148,0.034,0.23,0.421,0,NORMAL,Compliance,Office supplies,2025-10-12 13:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,3,TXN-100374,1196.28,DEBIT,IT,Vendor B,19,6,0.253,0.215,0.196,0.252,0,NORMAL,Travel,Insurance premium,2025-12-14 08:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,4,TXN-100465,4405.93,CREDIT,Risk,HDFC Bank,19,4,0.036,0.162,0.126,0.192,0,NORMAL,Personnel,Travel reimbursement,2025-10-31 14:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,5,TXN-100392,6299.04,DEBIT,Finance,ICICI Bank,13,5,0.068,0.22,0.032,0.299,0,NORMAL,Compliance,Staff training expense,2025-12-20 02:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,6,TXN-F200029,769932.25,DEBIT,Risk,Vendor B,3,3,0.856,0.819,0.87,0.835,1,FLAGGED,Operations,Unusual high-value midnight transfer,2026-01-22 01:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+transactions,7,TXN-100467,2821.45,DEBIT,Treasury,Kotak Bank,16,3,0.29,0.273,0.101,0.254,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-10-23 08:00:00,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+cash_flow,1,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,2025-04-01,887296.0,873115.0,860609.0,885127.0,4.01,UP,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+cash_flow,2,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,2025-04-02,887517.0,894691.0,877756.0,904115.0,4.86,UP,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+cash_flow,3,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,2025-04-03,883682.0,869658.0,860123.0,881240.0,4.04,DOWN,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+cash_flow,4,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,2025-04-04,921853.0,907722.0,890527.0,918979.0,5.15,UP,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+cash_flow,5,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,2025-04-05,848913.0,847659.0,836048.0,863018.0,4.86,DOWN,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,0,0,0
+risk_portfolio,1,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,PTF-001,0.176,0.882,0.634,0.152,0.728,0.492,0.114,MEDIUM,0.503,2026-03-18 08:00:00,0,0,0
+risk_portfolio,2,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,PTF-002,0.933,0.367,0.764,0.598,0.155,0.669,0.619,MEDIUM,0.434,2026-03-18 08:00:00,0,0,0
+risk_portfolio,3,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,PTF-003,0.601,0.805,0.122,0.294,0.536,0.497,0.226,MEDIUM,0.311,2026-03-18 08:00:00,0,0,0
+risk_portfolio,4,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,PTF-004,0.184,0.236,0.288,0.576,0.204,0.864,0.491,MEDIUM,0.535,2026-03-18 08:00:00,0,0,0
+risk_portfolio,5,N/A,0,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,PTF-005,0.77,0.614,0.712,0.332,0.553,0.481,0.496,MEDIUM,0.434,2026-03-18 08:00:00,0,0,0
+expenses,1,N/A,3690.77,N/A,Finance,N/A,0,0,0,0,0,0,0,APPROVED,Travel,Client visit - Mumbai,2025-10-05 00:00:00,2025-10-05,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,-3.39,1,1
+expenses,2,N/A,4476.85,N/A,IT,N/A,0,0,0,0,0,0,0,APPROVED,Personnel,Staff training - Risk module,2026-02-26 00:00:00,2026-02-26,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,-3.16,4,0
+expenses,3,N/A,90.51,N/A,Risk,N/A,0,0,0,0,0,0,0,APPROVED,Compliance,Legal retainer - quarterly,2025-11-16 00:00:00,2025-11-16,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,-6.31,2,0
+expenses,4,N/A,2530.5,N/A,Compliance,N/A,0,0,0,0,0,0,0,APPROVED,Operations,Courier and logistics,2025-11-15 00:00:00,2025-11-15,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,-5.07,2,0
+expenses,5,N/A,2249.74,N/A,Treasury,N/A,0,0,0,0,0,0,0,APPROVED,IT Infrastructure,ERP upgrade project,2026-03-04 00:00:00,2026-03-04,0,0,0,0,0,N/A,N/A,N/A,N/A,N/A,N/A,0,0,0,0,0,0,0,N/A,0,N/A,6.54,4,0

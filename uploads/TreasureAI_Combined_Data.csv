@@ -1,0 +1,1171 @@
+source_table,id,txn_id,amount,txn_type,department,counterparty,hour,day_of_week,location_risk,velocity_score,counterparty_risk,anomaly_score,is_fraud,status,category,description,created_at
+=== TRANSACTIONS (530 rows) ===,,,,,,,,,,,,,,,,,
+transactions,1,TXN-100324,3386.15,DEBIT,Finance,Vendor A,8,5,0.208,0.334,0.024,0.053,0,NORMAL,Travel,Office supplies,2025-12-06 12:00:00
+transactions,2,TXN-100052,3978.61,DEBIT,Treasury,Axis Bank,16,6,0.148,0.034,0.23,0.421,0,NORMAL,Compliance,Office supplies,2025-10-12 13:00:00
+transactions,3,TXN-100374,1196.28,DEBIT,IT,Vendor B,19,6,0.253,0.215,0.196,0.252,0,NORMAL,Travel,Insurance premium,2025-12-14 08:00:00
+transactions,4,TXN-100465,4405.93,CREDIT,Risk,HDFC Bank,19,4,0.036,0.162,0.126,0.192,0,NORMAL,Personnel,Travel reimbursement,2025-10-31 14:00:00
+transactions,5,TXN-100392,6299.04,DEBIT,Finance,ICICI Bank,13,5,0.068,0.22,0.032,0.299,0,NORMAL,Compliance,Staff training expense,2025-12-20 02:00:00
+transactions,6,TXN-100222,6347.8,DEBIT,Treasury,Client Corp X,11,1,0.126,0.049,0.139,0.389,0,NORMAL,IT Infrastructure,IT license renewal,2025-11-11 02:00:00
+transactions,7,TXN-100319,5013.43,DEBIT,Finance,Client Corp Y,11,4,0.156,0.322,0.304,0.161,0,NORMAL,Travel,Cloud infrastructure billing,2025-11-21 14:00:00
+transactions,8,TXN-F200029,769932.25,DEBIT,Risk,Vendor B,3,3,0.856,0.819,0.87,0.835,1,FLAGGED,Operations,Unusual high-value midnight transfer,2026-01-22 01:00:00
+transactions,9,TXN-100467,2821.45,DEBIT,Treasury,Kotak Bank,16,3,0.29,0.273,0.101,0.254,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-10-23 08:00:00
+transactions,10,TXN-100397,1984.21,DEBIT,Treasury,Client Corp X,19,2,0.165,0.083,0.185,0.301,0,NORMAL,Compliance,Travel reimbursement,2026-03-25 21:00:00
+transactions,11,TXN-100481,796.01,DEBIT,Finance,Vendor A,20,3,0.086,0.038,0.218,0.203,0,NORMAL,Travel,Office supplies,2025-11-06 19:00:00
+transactions,12,TXN-100276,2920.71,DEBIT,Risk,HDFC Bank,14,1,0.234,0.016,0.109,0.192,0,NORMAL,IT Infrastructure,Legal retainer,2026-02-10 06:00:00
+transactions,13,TXN-100474,2142.23,DEBIT,Risk,Client Corp Y,8,5,0.232,0.275,0.254,0.094,0,NORMAL,Operations,Office supplies,2026-03-07 22:00:00
+transactions,14,TXN-100033,4435.71,CREDIT,Finance,Client Corp Y,11,0,0.037,0.056,0.121,0.188,0,NORMAL,Operations,Marketing expense,2026-01-12 01:00:00
+transactions,15,TXN-100112,1463.5,DEBIT,IT,Vendor B,12,0,0.277,0.039,0.349,0.097,0,NORMAL,Compliance,Legal retainer,2025-12-15 20:00:00
+transactions,16,TXN-100347,17.79,CREDIT,Compliance,Kotak Bank,8,3,0.224,0.297,0.101,0.154,0,NORMAL,Operations,Compliance audit fee,2025-12-18 09:00:00
+transactions,17,TXN-F200001,39476.69,DEBIT,IT,Client Corp X,0,1,0.843,0.888,0.906,0.932,1,FLAGGED,Operations,Geographic anomaly — foreign IP detected,2026-01-27 07:00:00
+transactions,18,TXN-100106,2929.38,DEBIT,Finance,ICICI Bank,8,5,0.278,0.36,0.192,0.318,0,NORMAL,Personnel,Regulatory filing fee,2026-02-21 07:00:00
+transactions,19,TXN-100234,2838.77,DEBIT,Compliance,Kotak Bank,13,1,0.135,0.071,0.023,0.24,0,NORMAL,IT Infrastructure,Vendor payment,2026-01-27 12:00:00
+transactions,20,TXN-100224,1396.25,DEBIT,Treasury,Client Corp Y,12,1,0.245,0.227,0.303,0.096,0,NORMAL,IT Infrastructure,Regulatory filing fee,2026-03-03 20:00:00
+transactions,21,TXN-100174,4194.61,CREDIT,Finance,Client Corp X,10,4,0.295,0.264,0.336,0.232,0,NORMAL,Personnel,Marketing expense,2026-01-16 03:00:00
+transactions,22,TXN-100468,1446.06,DEBIT,Risk,RBI Settlement,16,0,0.296,0.315,0.197,0.196,0,NORMAL,Operations,Regulatory filing fee,2026-02-16 20:00:00
+transactions,23,TXN-100378,1095.87,DEBIT,Risk,Client Corp Y,12,0,0.286,0.146,0.073,0.23,0,NORMAL,Operations,Compliance audit fee,2025-12-08 06:00:00
+transactions,24,TXN-100046,2190.04,CREDIT,Treasury,BSE Clearing,13,5,0.046,0.293,0.083,0.128,0,NORMAL,Operations,Staff training expense,2025-11-15 18:00:00
+transactions,25,TXN-F200026,1088787.84,DEBIT,Finance,Axis Bank,23,6,0.831,0.831,0.721,0.811,1,FLAGGED,Operations,Geographic anomaly — foreign IP detected,2025-10-05 12:00:00
+transactions,26,TXN-100005,655.93,CREDIT,Risk,ICICI Bank,10,0,0.259,0.186,0.317,0.206,0,NORMAL,Travel,Legal retainer,2026-03-02 07:00:00
+transactions,27,TXN-100448,7671.21,CREDIT,Compliance,NSE Clearing,18,4,0.216,0.351,0.258,0.148,0,NORMAL,Personnel,International wire transfer,2025-11-21 12:00:00
+transactions,28,TXN-100281,497.59,DEBIT,Compliance,ICICI Bank,12,1,0.111,0.263,0.255,0.082,0,NORMAL,Travel,Salary disbursement,2026-03-03 21:00:00
+transactions,29,TXN-100322,2804.01,CREDIT,Treasury,Kotak Bank,20,2,0.146,0.275,0.337,0.31,0,NORMAL,Travel,Salary disbursement,2026-02-11 03:00:00
+transactions,30,TXN-100284,589.51,CREDIT,Treasury,BSE Clearing,15,0,0.26,0.222,0.022,0.398,0,NORMAL,IT Infrastructure,Compliance audit fee,2025-12-01 16:00:00
+transactions,31,TXN-100463,1663.5,CREDIT,Treasury,Vendor A,17,1,0.11,0.24,0.182,0.421,0,NORMAL,Personnel,Insurance premium,2025-10-07 11:00:00
+transactions,32,TXN-100402,792.33,DEBIT,Risk,ICICI Bank,17,4,0.226,0.374,0.192,0.375,0,NORMAL,Operations,Travel reimbursement,2025-10-31 19:00:00
+transactions,33,TXN-100458,495.12,DEBIT,Finance,Kotak Bank,11,1,0.071,0.298,0.021,0.251,0,NORMAL,Travel,Courier charges,2025-11-18 18:00:00
+transactions,34,TXN-100413,6612.08,CREDIT,Compliance,ICICI Bank,11,6,0.22,0.084,0.304,0.354,0,NORMAL,Personnel,Marketing expense,2025-10-05 19:00:00
+transactions,35,TXN-100408,2693.57,CREDIT,Compliance,ICICI Bank,10,1,0.216,0.207,0.136,0.275,0,NORMAL,Operations,Marketing expense,2026-03-17 19:00:00
+transactions,36,TXN-100411,6434.89,CREDIT,Finance,SBI,14,1,0.265,0.378,0.312,0.109,0,NORMAL,Travel,IT license renewal,2026-01-20 19:00:00
+transactions,37,TXN-100142,2255.29,DEBIT,Risk,Client Corp X,11,4,0.21,0.115,0.155,0.019,0,NORMAL,Travel,Regulatory filing fee,2025-10-10 08:00:00
+transactions,38,TXN-100190,1877.89,DEBIT,Risk,Client Corp Y,17,5,0.156,0.139,0.062,0.298,0,NORMAL,Travel,Travel reimbursement,2025-10-25 23:00:00
+transactions,39,TXN-100302,29033.0,DEBIT,Compliance,Vendor B,10,3,0.046,0.323,0.251,0.053,0,NORMAL,Personnel,Office supplies,2026-01-22 10:00:00
+transactions,40,TXN-100214,20249.67,CREDIT,Finance,Kotak Bank,11,4,0.19,0.086,0.327,0.263,0,NORMAL,Personnel,Cloud infrastructure billing,2025-10-24 10:00:00
+transactions,41,TXN-100342,2796.29,DEBIT,Treasury,Client Corp X,13,6,0.1,0.18,0.13,0.364,0,NORMAL,Compliance,International wire transfer,2025-10-19 02:00:00
+transactions,42,TXN-100262,8427.1,DEBIT,Compliance,NSE Clearing,18,4,0.18,0.229,0.349,0.241,0,NORMAL,IT Infrastructure,Salary disbursement,2025-11-14 12:00:00
+transactions,43,TXN-100451,17094.92,CREDIT,Risk,Kotak Bank,19,4,0.138,0.207,0.262,0.38,0,NORMAL,Personnel,Office supplies,2025-10-10 12:00:00
+transactions,44,TXN-100461,11749.8,DEBIT,Treasury,Vendor B,18,6,0.243,0.286,0.205,0.064,0,NORMAL,Operations,Salary disbursement,2026-03-01 05:00:00
+transactions,45,TXN-100315,2756.43,DEBIT,Risk,BSE Clearing,18,6,0.228,0.385,0.046,0.289,0,NORMAL,Operations,Travel reimbursement,2026-01-04 09:00:00
+transactions,46,TXN-100072,666.77,CREDIT,Finance,BSE Clearing,9,3,0.143,0.282,0.125,0.142,0,NORMAL,Travel,International wire transfer,2026-01-15 11:00:00
+transactions,47,TXN-100158,13587.67,CREDIT,Finance,SBI,8,0,0.173,0.365,0.247,0.221,0,NORMAL,IT Infrastructure,International wire transfer,2025-12-08 04:00:00
+transactions,48,TXN-100247,1505.99,DEBIT,Treasury,Vendor A,10,1,0.146,0.33,0.199,0.21,0,NORMAL,Operations,Insurance premium,2026-01-27 16:00:00
+transactions,49,TXN-100362,570.74,CREDIT,Treasury,NSE Clearing,17,5,0.255,0.184,0.051,0.034,0,NORMAL,IT Infrastructure,Staff training expense,2025-11-08 08:00:00
+transactions,50,TXN-F200016,207310.85,DEBIT,Treasury,ICICI Bank,22,6,0.891,0.93,0.818,0.832,1,FLAGGED,Operations,Duplicate payment detected,2025-11-16 14:00:00
+transactions,51,TXN-100396,2368.67,DEBIT,Finance,Vendor A,20,3,0.104,0.269,0.123,0.192,0,NORMAL,Personnel,Staff training expense,2026-03-12 05:00:00
+transactions,52,TXN-100165,8226.26,CREDIT,Risk,BSE Clearing,13,5,0.206,0.26,0.069,0.374,0,NORMAL,Operations,International wire transfer,2026-03-28 13:00:00
+transactions,53,TXN-100118,86.05,DEBIT,Risk,Axis Bank,17,6,0.109,0.298,0.138,0.27,0,NORMAL,Personnel,Staff training expense,2025-12-14 21:00:00
+transactions,54,TXN-100351,3263.3,CREDIT,IT,Vendor A,17,3,0.242,0.317,0.047,0.398,0,NORMAL,Travel,IT license renewal,2026-01-22 15:00:00
+transactions,55,TXN-100164,2616.63,CREDIT,Treasury,Client Corp Y,18,2,0.167,0.3,0.259,0.109,0,NORMAL,Personnel,IT license renewal,2026-02-18 09:00:00
+transactions,56,TXN-100286,24892.37,CREDIT,Finance,ICICI Bank,8,2,0.05,0.398,0.073,0.135,0,NORMAL,Operations,Staff training expense,2026-01-28 03:00:00
+transactions,57,TXN-100456,6960.11,DEBIT,Compliance,BSE Clearing,8,2,0.229,0.378,0.142,0.429,0,NORMAL,Operations,Courier charges,2026-03-25 04:00:00
+transactions,58,TXN-100386,11555.66,DEBIT,Risk,NSE Clearing,17,5,0.21,0.07,0.225,0.052,0,NORMAL,Travel,Office supplies,2025-11-15 22:00:00
+transactions,59,TXN-100297,1668.39,DEBIT,IT,Client Corp X,10,5,0.077,0.024,0.148,0.391,0,NORMAL,Travel,International wire transfer,2026-03-28 17:00:00
+transactions,60,TXN-100227,691.4,DEBIT,Finance,RBI Settlement,13,2,0.208,0.2,0.263,0.401,0,NORMAL,Compliance,Staff training expense,2026-01-28 20:00:00
+transactions,61,TXN-100091,2808.66,DEBIT,Treasury,ICICI Bank,13,5,0.123,0.127,0.146,0.368,0,NORMAL,IT Infrastructure,Office supplies,2025-11-15 02:00:00
+transactions,62,TXN-100435,1388.8,CREDIT,Compliance,HDFC Bank,9,3,0.067,0.069,0.252,0.434,0,NORMAL,Compliance,International wire transfer,2025-10-30 09:00:00
+transactions,63,TXN-100311,7977.36,CREDIT,Finance,Client Corp Y,14,0,0.134,0.18,0.09,0.086,0,NORMAL,IT Infrastructure,Compliance audit fee,2026-01-05 07:00:00
+transactions,64,TXN-100012,1613.4,CREDIT,IT,Client Corp X,8,3,0.159,0.255,0.116,0.431,0,NORMAL,Compliance,Compliance audit fee,2025-10-16 12:00:00
+transactions,65,TXN-100391,8649.64,DEBIT,Finance,NSE Clearing,9,3,0.14,0.397,0.156,0.035,0,NORMAL,IT Infrastructure,Compliance audit fee,2025-11-13 18:00:00
+transactions,66,TXN-100024,2495.24,CREDIT,Finance,Vendor B,15,5,0.074,0.106,0.204,0.109,0,NORMAL,Personnel,Legal retainer,2025-11-29 02:00:00
+transactions,67,TXN-100326,4850.07,DEBIT,Compliance,Client Corp X,20,1,0.272,0.231,0.339,0.404,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-11-11 13:00:00
+transactions,68,TXN-100199,191.57,CREDIT,Finance,RBI Settlement,15,3,0.242,0.356,0.022,0.398,0,NORMAL,Compliance,Cloud infrastructure billing,2025-12-25 20:00:00
+transactions,69,TXN-100067,174.96,DEBIT,Compliance,Client Corp Y,11,3,0.143,0.124,0.249,0.37,0,NORMAL,Compliance,Office supplies,2026-02-12 02:00:00
+transactions,70,TXN-100009,5248.28,DEBIT,Risk,NSE Clearing,16,0,0.275,0.032,0.061,0.077,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2026-03-09 00:00:00
+transactions,71,TXN-100180,26606.19,CREDIT,Compliance,Vendor B,16,5,0.12,0.316,0.125,0.107,0,NORMAL,IT Infrastructure,IT license renewal,2025-12-27 01:00:00
+transactions,72,TXN-100110,27354.43,DEBIT,Risk,RBI Settlement,10,0,0.046,0.107,0.137,0.236,0,NORMAL,Personnel,Travel reimbursement,2026-01-12 20:00:00
+transactions,73,TXN-100044,4688.26,CREDIT,Treasury,RBI Settlement,18,5,0.208,0.316,0.125,0.193,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-11-29 18:00:00
+transactions,74,TXN-100060,2892.77,CREDIT,Compliance,SBI,18,1,0.184,0.158,0.275,0.14,0,NORMAL,IT Infrastructure,Marketing expense,2026-03-03 18:00:00
+transactions,75,TXN-100285,2513.33,DEBIT,Risk,Vendor A,12,3,0.194,0.227,0.292,0.032,0,NORMAL,IT Infrastructure,International wire transfer,2026-03-12 09:00:00
+transactions,76,TXN-100429,595.54,DEBIT,Compliance,Kotak Bank,10,6,0.296,0.277,0.119,0.119,0,NORMAL,Compliance,Travel reimbursement,2026-03-29 02:00:00
+transactions,77,TXN-100134,3862.36,CREDIT,IT,BSE Clearing,8,1,0.24,0.253,0.192,0.195,0,NORMAL,Compliance,Cloud infrastructure billing,2026-02-10 11:00:00
+transactions,78,TXN-100070,4301.18,CREDIT,Finance,NSE Clearing,9,3,0.023,0.111,0.189,0.238,0,NORMAL,Operations,Marketing expense,2025-10-16 02:00:00
+transactions,79,TXN-F200023,41710.47,DEBIT,Risk,NSE Clearing,2,6,0.92,0.885,0.967,0.903,1,FLAGGED,Operations,Amount exceeds daily limit,2026-01-04 01:00:00
+transactions,80,TXN-F200004,203494.59,DEBIT,Finance,RBI Settlement,1,3,0.829,0.924,0.809,0.827,1,FLAGGED,Operations,Amount exceeds daily limit,2025-11-13 19:00:00
+transactions,81,TXN-100038,927.95,DEBIT,IT,ICICI Bank,8,2,0.139,0.283,0.199,0.037,0,NORMAL,Travel,Regulatory filing fee,2025-10-08 10:00:00
+transactions,82,TXN-100050,1764.23,DEBIT,Compliance,Vendor B,11,4,0.16,0.265,0.246,0.123,0,NORMAL,Compliance,Marketing expense,2026-02-20 12:00:00
+transactions,83,TXN-100271,3403.14,DEBIT,Compliance,Axis Bank,17,6,0.063,0.389,0.32,0.155,0,NORMAL,Operations,Cloud infrastructure billing,2026-02-08 11:00:00
+transactions,84,TXN-100306,511.75,CREDIT,Compliance,Vendor B,20,3,0.116,0.281,0.077,0.305,0,NORMAL,Operations,Courier charges,2025-10-23 13:00:00
+transactions,85,TXN-100401,4064.91,CREDIT,Treasury,HDFC Bank,9,6,0.108,0.126,0.041,0.43,0,NORMAL,Personnel,Office supplies,2025-11-30 01:00:00
+transactions,86,TXN-100403,8425.79,DEBIT,Finance,RBI Settlement,17,3,0.226,0.324,0.266,0.422,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2026-03-19 10:00:00
+transactions,87,TXN-100026,11448.5,CREDIT,Risk,Kotak Bank,8,5,0.101,0.289,0.134,0.205,0,NORMAL,Personnel,Marketing expense,2026-02-07 14:00:00
+transactions,88,TXN-100425,9030.09,CREDIT,Treasury,NSE Clearing,12,6,0.07,0.386,0.306,0.049,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2025-10-19 22:00:00
+transactions,89,TXN-100473,6251.86,CREDIT,Treasury,RBI Settlement,14,0,0.252,0.15,0.078,0.348,0,NORMAL,Travel,Salary disbursement,2025-10-27 11:00:00
+transactions,90,TXN-100273,1275.7,DEBIT,Risk,RBI Settlement,10,6,0.224,0.309,0.31,0.192,0,NORMAL,Compliance,Travel reimbursement,2025-11-23 22:00:00
+transactions,91,TXN-100355,739.29,DEBIT,Finance,ICICI Bank,9,4,0.066,0.054,0.069,0.076,0,NORMAL,IT Infrastructure,IT license renewal,2026-03-06 06:00:00
+transactions,92,TXN-100181,6009.06,CREDIT,Treasury,RBI Settlement,11,4,0.267,0.269,0.129,0.139,0,NORMAL,Operations,IT license renewal,2025-10-24 06:00:00
+transactions,93,TXN-100274,50805.55,CREDIT,Risk,Axis Bank,9,6,0.057,0.02,0.345,0.281,0,NORMAL,Operations,Staff training expense,2026-03-01 05:00:00
+transactions,94,TXN-100201,5063.76,CREDIT,Treasury,Axis Bank,8,3,0.056,0.241,0.064,0.236,0,NORMAL,Operations,Cloud infrastructure billing,2025-12-11 22:00:00
+transactions,95,TXN-100382,988.05,CREDIT,Compliance,Axis Bank,16,2,0.134,0.394,0.161,0.387,0,NORMAL,Compliance,Office supplies,2026-03-18 12:00:00
+transactions,96,TXN-100159,23982.82,DEBIT,Treasury,Vendor A,9,6,0.223,0.05,0.104,0.112,0,NORMAL,Personnel,Travel reimbursement,2025-10-05 08:00:00
+transactions,97,TXN-100462,23044.11,DEBIT,IT,Vendor A,11,4,0.23,0.206,0.026,0.3,0,NORMAL,Operations,Cloud infrastructure billing,2025-12-05 16:00:00
+transactions,98,TXN-100393,9198.31,CREDIT,IT,HDFC Bank,13,2,0.126,0.162,0.209,0.366,0,NORMAL,Travel,Marketing expense,2026-03-25 16:00:00
+transactions,99,TXN-100443,14677.57,DEBIT,IT,HDFC Bank,16,4,0.05,0.256,0.307,0.411,0,NORMAL,IT Infrastructure,Marketing expense,2025-11-07 20:00:00
+transactions,100,TXN-100336,659.67,DEBIT,Risk,Client Corp X,8,3,0.273,0.33,0.052,0.279,0,NORMAL,Operations,Salary disbursement,2025-10-16 15:00:00
+transactions,101,TXN-F200000,8018.9,DEBIT,Risk,Client Corp Y,23,0,0.861,0.835,0.908,0.924,1,FLAGGED,Operations,Velocity breach — 18 transactions in 1 hour,2026-01-12 07:00:00
+transactions,102,TXN-100088,14628.06,DEBIT,Treasury,SBI,15,0,0.148,0.397,0.161,0.448,0,NORMAL,IT Infrastructure,Office supplies,2025-11-03 23:00:00
+transactions,103,TXN-100064,2363.03,CREDIT,Treasury,RBI Settlement,12,3,0.284,0.291,0.184,0.281,0,NORMAL,Compliance,Salary disbursement,2025-11-27 01:00:00
+transactions,104,TXN-100039,1746.72,DEBIT,Compliance,RBI Settlement,14,5,0.146,0.368,0.145,0.045,0,NORMAL,Operations,Cloud infrastructure billing,2025-10-11 19:00:00
+transactions,105,TXN-100381,6534.1,CREDIT,Treasury,Vendor A,10,5,0.159,0.151,0.115,0.328,0,NORMAL,Travel,Vendor payment,2025-11-08 12:00:00
+transactions,106,TXN-100115,753.24,CREDIT,Risk,Client Corp X,20,1,0.167,0.256,0.285,0.36,0,NORMAL,Compliance,Legal retainer,2025-10-21 19:00:00
+transactions,107,TXN-100454,839.71,CREDIT,Treasury,ICICI Bank,8,0,0.139,0.061,0.091,0.044,0,NORMAL,Operations,Insurance premium,2025-11-03 10:00:00
+transactions,108,TXN-100228,534.24,DEBIT,Finance,NSE Clearing,18,1,0.191,0.168,0.319,0.045,0,NORMAL,Personnel,Compliance audit fee,2026-01-06 19:00:00
+transactions,109,TXN-100105,7427.53,DEBIT,Finance,HDFC Bank,20,1,0.204,0.341,0.26,0.056,0,NORMAL,Operations,Compliance audit fee,2026-01-27 05:00:00
+transactions,110,TXN-100450,468.65,CREDIT,Risk,Vendor A,16,0,0.099,0.046,0.202,0.239,0,NORMAL,IT Infrastructure,International wire transfer,2026-02-16 01:00:00
+transactions,111,TXN-100135,4140.22,DEBIT,Treasury,Vendor B,20,3,0.048,0.122,0.197,0.161,0,NORMAL,Compliance,Travel reimbursement,2025-11-20 14:00:00
+transactions,112,TXN-100167,2297.82,CREDIT,Compliance,Vendor B,15,5,0.045,0.204,0.124,0.441,0,NORMAL,Travel,Salary disbursement,2026-02-07 05:00:00
+transactions,113,TXN-100317,19548.75,CREDIT,Treasury,Client Corp X,15,3,0.182,0.233,0.237,0.138,0,NORMAL,Operations,International wire transfer,2025-11-27 04:00:00
+transactions,114,TXN-100116,2461.81,CREDIT,IT,Vendor A,13,5,0.129,0.08,0.125,0.106,0,NORMAL,Personnel,International wire transfer,2026-01-31 13:00:00
+transactions,115,TXN-100215,3068.97,CREDIT,Finance,ICICI Bank,20,0,0.164,0.111,0.198,0.359,0,NORMAL,Personnel,Marketing expense,2026-02-16 23:00:00
+transactions,116,TXN-100076,3491.53,CREDIT,IT,NSE Clearing,17,1,0.052,0.147,0.171,0.086,0,NORMAL,Personnel,Staff training expense,2026-03-17 01:00:00
+transactions,117,TXN-100440,4228.35,DEBIT,Compliance,SBI,10,2,0.076,0.246,0.053,0.193,0,NORMAL,Compliance,Travel reimbursement,2026-03-11 05:00:00
+transactions,118,TXN-100058,1194.04,CREDIT,IT,RBI Settlement,14,6,0.232,0.065,0.346,0.329,0,NORMAL,Operations,Marketing expense,2026-01-11 03:00:00
+transactions,119,TXN-100149,1427.69,CREDIT,Compliance,RBI Settlement,13,4,0.093,0.125,0.301,0.217,0,NORMAL,Operations,Staff training expense,2025-10-31 11:00:00
+transactions,120,TXN-100303,940.28,DEBIT,IT,Kotak Bank,13,6,0.13,0.283,0.24,0.357,0,NORMAL,Personnel,Regulatory filing fee,2026-03-08 20:00:00
+transactions,121,TXN-100151,1982.73,CREDIT,Finance,Axis Bank,20,4,0.237,0.235,0.072,0.355,0,NORMAL,Travel,Cloud infrastructure billing,2026-03-06 04:00:00
+transactions,122,TXN-100344,10090.76,DEBIT,Treasury,BSE Clearing,17,2,0.156,0.357,0.068,0.418,0,NORMAL,Compliance,Cloud infrastructure billing,2025-12-17 17:00:00
+transactions,123,TXN-100037,13106.56,DEBIT,Compliance,SBI,16,5,0.136,0.23,0.204,0.306,0,NORMAL,Personnel,Marketing expense,2025-11-01 00:00:00
+transactions,124,TXN-100298,3687.18,CREDIT,Treasury,ICICI Bank,16,3,0.235,0.301,0.027,0.344,0,NORMAL,IT Infrastructure,Vendor payment,2026-01-15 03:00:00
+transactions,125,TXN-100104,2485.24,CREDIT,Risk,Client Corp Y,16,0,0.233,0.106,0.022,0.19,0,NORMAL,IT Infrastructure,IT license renewal,2025-12-22 19:00:00
+transactions,126,TXN-100018,2375.48,DEBIT,Risk,ICICI Bank,14,6,0.124,0.395,0.204,0.171,0,NORMAL,IT Infrastructure,Compliance audit fee,2026-03-22 02:00:00
+transactions,127,TXN-100307,417.53,CREDIT,IT,ICICI Bank,15,0,0.069,0.383,0.043,0.058,0,NORMAL,Operations,Legal retainer,2026-03-16 02:00:00
+transactions,128,TXN-100117,3865.58,DEBIT,Risk,ICICI Bank,11,2,0.204,0.114,0.289,0.414,0,NORMAL,Travel,Legal retainer,2026-03-11 00:00:00
+transactions,129,TXN-100445,191.12,CREDIT,Finance,Vendor A,10,4,0.044,0.155,0.269,0.169,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2025-10-03 05:00:00
+transactions,130,TXN-100349,5826.28,DEBIT,Risk,RBI Settlement,12,0,0.087,0.4,0.025,0.304,0,NORMAL,IT Infrastructure,Marketing expense,2025-12-22 02:00:00
+transactions,131,TXN-100484,2492.38,CREDIT,IT,Vendor B,9,5,0.115,0.376,0.278,0.21,0,NORMAL,Personnel,Staff training expense,2025-10-04 14:00:00
+transactions,132,TXN-100459,2003.32,CREDIT,Finance,NSE Clearing,15,3,0.254,0.335,0.064,0.071,0,NORMAL,Compliance,Legal retainer,2025-10-16 06:00:00
+transactions,133,TXN-F200025,94761.32,DEBIT,Treasury,Vendor B,22,5,0.837,0.887,0.9,0.975,1,FLAGGED,Operations,Unrecognized counterparty,2026-01-17 12:00:00
+transactions,134,TXN-100314,3507.38,DEBIT,IT,BSE Clearing,19,5,0.123,0.236,0.337,0.045,0,NORMAL,Operations,Courier charges,2026-03-21 06:00:00
+transactions,135,TXN-100081,4255.07,CREDIT,IT,Axis Bank,14,1,0.049,0.334,0.268,0.141,0,NORMAL,Travel,Regulatory filing fee,2026-02-03 05:00:00
+transactions,136,TXN-100288,5178.02,CREDIT,IT,Axis Bank,19,1,0.079,0.033,0.209,0.441,0,NORMAL,Operations,Salary disbursement,2025-11-11 15:00:00
+transactions,137,TXN-100420,1165.31,DEBIT,Compliance,Kotak Bank,10,3,0.218,0.18,0.348,0.418,0,NORMAL,Travel,Regulatory filing fee,2025-12-04 11:00:00
+transactions,138,TXN-100148,7681.05,DEBIT,Compliance,SBI,19,6,0.092,0.325,0.272,0.091,0,NORMAL,Personnel,Office supplies,2026-01-11 11:00:00
+transactions,139,TXN-100345,1844.01,DEBIT,Finance,Kotak Bank,11,1,0.114,0.023,0.208,0.133,0,NORMAL,Travel,Courier charges,2026-02-10 05:00:00
+transactions,140,TXN-100299,1242.64,CREDIT,Compliance,Client Corp X,9,0,0.096,0.071,0.058,0.432,0,NORMAL,Operations,IT license renewal,2025-12-08 10:00:00
+transactions,141,TXN-100447,7541.91,DEBIT,Treasury,RBI Settlement,13,5,0.132,0.311,0.163,0.183,0,NORMAL,Travel,Office supplies,2025-10-04 09:00:00
+transactions,142,TXN-100252,3732.57,CREDIT,Treasury,Axis Bank,16,3,0.047,0.293,0.195,0.093,0,NORMAL,Operations,Office supplies,2026-02-19 23:00:00
+transactions,143,TXN-100160,1223.81,CREDIT,Treasury,ICICI Bank,20,6,0.269,0.014,0.066,0.295,0,NORMAL,Personnel,Vendor payment,2026-03-08 11:00:00
+transactions,144,TXN-F200018,3288.14,DEBIT,IT,Axis Bank,3,5,0.901,0.956,0.919,0.857,1,FLAGGED,Operations,Amount exceeds daily limit,2025-11-22 09:00:00
+transactions,145,TXN-100282,9510.86,DEBIT,IT,Client Corp Y,14,5,0.224,0.39,0.222,0.08,0,NORMAL,Operations,Insurance premium,2025-11-08 23:00:00
+transactions,146,TXN-100094,19061.35,CREDIT,Risk,Vendor A,17,1,0.163,0.302,0.118,0.034,0,NORMAL,IT Infrastructure,Regulatory filing fee,2026-01-06 06:00:00
+transactions,147,TXN-100404,2522.26,DEBIT,Compliance,Vendor A,13,3,0.216,0.054,0.2,0.219,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-11-06 11:00:00
+transactions,148,TXN-100359,1348.63,DEBIT,Risk,Axis Bank,9,1,0.032,0.133,0.062,0.125,0,NORMAL,IT Infrastructure,Compliance audit fee,2026-01-06 08:00:00
+transactions,149,TXN-100253,46448.73,CREDIT,Treasury,Client Corp X,17,2,0.12,0.189,0.24,0.398,0,NORMAL,IT Infrastructure,Legal retainer,2025-12-24 21:00:00
+transactions,150,TXN-100238,6230.46,CREDIT,IT,BSE Clearing,11,4,0.11,0.069,0.34,0.02,0,NORMAL,Travel,Travel reimbursement,2025-11-07 16:00:00
+transactions,151,TXN-100152,4724.93,CREDIT,Compliance,HDFC Bank,8,3,0.169,0.295,0.334,0.402,0,NORMAL,Operations,Compliance audit fee,2026-02-26 00:00:00
+transactions,152,TXN-100028,620.03,CREDIT,Treasury,Client Corp X,20,4,0.058,0.386,0.343,0.079,0,NORMAL,Compliance,Regulatory filing fee,2025-12-19 11:00:00
+transactions,153,TXN-100449,24703.35,DEBIT,Compliance,BSE Clearing,18,6,0.077,0.222,0.28,0.297,0,NORMAL,Personnel,Legal retainer,2026-01-04 11:00:00
+transactions,154,TXN-100074,453.07,CREDIT,Treasury,Client Corp Y,17,1,0.267,0.185,0.162,0.012,0,NORMAL,IT Infrastructure,Compliance audit fee,2025-12-02 23:00:00
+transactions,155,TXN-100198,12883.48,CREDIT,Finance,Vendor B,16,1,0.18,0.157,0.145,0.269,0,NORMAL,Travel,IT license renewal,2025-10-14 14:00:00
+transactions,156,TXN-100066,2828.37,CREDIT,Finance,Kotak Bank,19,0,0.215,0.201,0.21,0.117,0,NORMAL,Compliance,Travel reimbursement,2025-12-08 13:00:00
+transactions,157,TXN-100166,4230.83,CREDIT,Compliance,SBI,9,5,0.23,0.135,0.129,0.132,0,NORMAL,Operations,Compliance audit fee,2025-10-04 23:00:00
+transactions,158,TXN-100236,1971.43,CREDIT,Risk,SBI,19,3,0.226,0.162,0.145,0.126,0,NORMAL,Compliance,Office supplies,2025-12-04 08:00:00
+transactions,159,TXN-100186,3640.91,DEBIT,IT,HDFC Bank,19,0,0.258,0.15,0.186,0.138,0,NORMAL,Personnel,Staff training expense,2025-11-10 09:00:00
+transactions,160,TXN-100412,372.68,DEBIT,Treasury,NSE Clearing,17,3,0.14,0.111,0.049,0.172,0,NORMAL,Operations,Salary disbursement,2025-12-18 01:00:00
+transactions,161,TXN-100446,5919.02,CREDIT,Compliance,NSE Clearing,15,5,0.287,0.211,0.245,0.425,0,NORMAL,Compliance,Cloud infrastructure billing,2026-02-21 22:00:00
+transactions,162,TXN-100365,6980.18,CREDIT,Finance,SBI,20,6,0.224,0.36,0.26,0.192,0,NORMAL,Operations,Staff training expense,2026-03-01 15:00:00
+transactions,163,TXN-100483,4452.59,DEBIT,Treasury,Vendor A,8,6,0.103,0.159,0.052,0.341,0,NORMAL,IT Infrastructure,Courier charges,2026-01-11 21:00:00
+transactions,164,TXN-100016,2654.57,CREDIT,Treasury,HDFC Bank,12,6,0.159,0.354,0.236,0.217,0,NORMAL,Operations,International wire transfer,2026-03-22 12:00:00
+transactions,165,TXN-100470,1742.62,DEBIT,Finance,ICICI Bank,14,1,0.216,0.334,0.259,0.449,0,NORMAL,Compliance,Compliance audit fee,2026-03-24 04:00:00
+transactions,166,TXN-100332,5566.54,DEBIT,Finance,Vendor A,13,3,0.043,0.189,0.273,0.295,0,NORMAL,IT Infrastructure,IT license renewal,2026-01-22 19:00:00
+transactions,167,TXN-100057,19600.05,DEBIT,Risk,RBI Settlement,8,6,0.289,0.239,0.268,0.324,0,NORMAL,Compliance,Salary disbursement,2026-01-04 16:00:00
+transactions,168,TXN-F200011,47023.49,DEBIT,Treasury,Kotak Bank,23,2,0.949,0.876,0.889,0.876,1,FLAGGED,Operations,Amount exceeds daily limit,2025-12-24 06:00:00
+transactions,169,TXN-100023,2380.17,CREDIT,Treasury,Client Corp Y,10,4,0.165,0.229,0.349,0.22,0,NORMAL,Compliance,Vendor payment,2025-11-21 16:00:00
+transactions,170,TXN-100125,2394.31,DEBIT,Compliance,BSE Clearing,14,0,0.118,0.156,0.294,0.357,0,NORMAL,Operations,Office supplies,2026-02-09 17:00:00
+transactions,171,TXN-100410,1024.9,DEBIT,IT,Client Corp X,14,2,0.242,0.135,0.178,0.333,0,NORMAL,Personnel,Cloud infrastructure billing,2025-10-29 01:00:00
+transactions,172,TXN-100466,886.04,DEBIT,Compliance,Vendor A,20,4,0.161,0.38,0.109,0.15,0,NORMAL,Operations,Insurance premium,2026-02-06 04:00:00
+transactions,173,TXN-100034,8815.62,CREDIT,Finance,Vendor B,11,3,0.081,0.062,0.071,0.339,0,NORMAL,Operations,Vendor payment,2026-01-15 03:00:00
+transactions,174,TXN-F200021,13354.64,DEBIT,IT,Client Corp X,1,3,0.882,0.976,0.807,0.851,1,FLAGGED,Operations,Duplicate payment detected,2025-10-16 00:00:00
+transactions,175,TXN-100415,1105.63,DEBIT,Finance,Vendor B,18,0,0.201,0.043,0.175,0.393,0,NORMAL,Compliance,Office supplies,2025-12-29 08:00:00
+transactions,176,TXN-100171,1138.97,CREDIT,Treasury,Client Corp X,18,3,0.185,0.311,0.169,0.3,0,NORMAL,Operations,Cloud infrastructure billing,2026-02-12 02:00:00
+transactions,177,TXN-100226,2616.3,CREDIT,Finance,Kotak Bank,13,4,0.121,0.227,0.287,0.161,0,NORMAL,Compliance,Salary disbursement,2025-12-26 19:00:00
+transactions,178,TXN-100452,2176.33,DEBIT,Compliance,Kotak Bank,17,0,0.226,0.187,0.344,0.364,0,NORMAL,Operations,Staff training expense,2026-03-23 05:00:00
+transactions,179,TXN-100065,1200.61,CREDIT,Compliance,RBI Settlement,14,6,0.248,0.345,0.341,0.07,0,NORMAL,Personnel,Staff training expense,2025-11-16 05:00:00
+transactions,180,TXN-100321,5404.35,DEBIT,Compliance,NSE Clearing,15,1,0.104,0.301,0.268,0.244,0,NORMAL,Compliance,Office supplies,2025-12-30 05:00:00
+transactions,181,TXN-100263,6919.68,DEBIT,Treasury,Client Corp X,14,1,0.139,0.146,0.126,0.271,0,NORMAL,Travel,Legal retainer,2025-12-30 21:00:00
+transactions,182,TXN-100331,2764.19,DEBIT,IT,Axis Bank,8,1,0.128,0.279,0.277,0.063,0,NORMAL,Operations,Vendor payment,2026-03-17 11:00:00
+transactions,183,TXN-100239,754.07,DEBIT,Risk,ICICI Bank,10,2,0.024,0.095,0.159,0.356,0,NORMAL,Compliance,Vendor payment,2025-12-31 21:00:00
+transactions,184,TXN-100367,17472.4,DEBIT,Risk,SBI,14,5,0.101,0.201,0.292,0.143,0,NORMAL,Operations,Travel reimbursement,2026-03-07 17:00:00
+transactions,185,TXN-100007,6553.43,CREDIT,Treasury,RBI Settlement,16,0,0.18,0.192,0.344,0.067,0,NORMAL,Travel,Salary disbursement,2025-12-08 14:00:00
+transactions,186,TXN-100255,8042.05,DEBIT,IT,Vendor A,11,1,0.125,0.225,0.266,0.168,0,NORMAL,Compliance,Regulatory filing fee,2026-02-24 23:00:00
+transactions,187,TXN-100111,589.49,CREDIT,IT,Client Corp Y,16,5,0.09,0.19,0.285,0.072,0,NORMAL,Travel,International wire transfer,2025-11-29 08:00:00
+transactions,188,TXN-100027,1016.64,CREDIT,Risk,ICICI Bank,17,4,0.227,0.103,0.037,0.408,0,NORMAL,IT Infrastructure,Office supplies,2026-03-13 12:00:00
+transactions,189,TXN-100264,1046.23,CREDIT,IT,SBI,15,1,0.033,0.329,0.086,0.174,0,NORMAL,Travel,Salary disbursement,2026-01-13 01:00:00
+transactions,190,TXN-100358,1196.06,CREDIT,Finance,Kotak Bank,20,1,0.257,0.068,0.114,0.431,0,NORMAL,Operations,Cloud infrastructure billing,2026-01-13 14:00:00
+transactions,191,TXN-100455,4804.9,CREDIT,Compliance,Client Corp Y,14,4,0.251,0.066,0.062,0.323,0,NORMAL,IT Infrastructure,Marketing expense,2026-03-27 03:00:00
+transactions,192,TXN-F200017,13955.42,DEBIT,IT,Client Corp Y,3,6,0.764,0.921,0.703,0.945,1,FLAGGED,Operations,Velocity breach — 18 transactions in 1 hour,2026-01-04 06:00:00
+transactions,193,TXN-100054,3184.78,CREDIT,Finance,Kotak Bank,20,6,0.131,0.155,0.154,0.259,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-11-02 21:00:00
+transactions,194,TXN-100261,1458.98,DEBIT,Finance,ICICI Bank,15,2,0.18,0.029,0.152,0.047,0,NORMAL,Operations,Insurance premium,2026-02-25 10:00:00
+transactions,195,TXN-100061,9801.53,CREDIT,Finance,RBI Settlement,9,6,0.046,0.378,0.167,0.345,0,NORMAL,Travel,Cloud infrastructure billing,2025-10-26 02:00:00
+transactions,196,TXN-100138,1521.74,CREDIT,Compliance,Vendor B,18,2,0.045,0.182,0.321,0.189,0,NORMAL,Compliance,Legal retainer,2025-12-17 19:00:00
+transactions,197,TXN-100254,3668.98,DEBIT,IT,Vendor B,15,0,0.281,0.362,0.202,0.449,0,NORMAL,Personnel,Insurance premium,2025-12-01 13:00:00
+transactions,198,TXN-100123,1141.45,DEBIT,IT,ICICI Bank,15,6,0.059,0.301,0.099,0.442,0,NORMAL,IT Infrastructure,Office supplies,2025-10-12 01:00:00
+transactions,199,TXN-100270,3022.07,CREDIT,Compliance,HDFC Bank,16,0,0.286,0.098,0.133,0.183,0,NORMAL,IT Infrastructure,Salary disbursement,2026-01-12 04:00:00
+transactions,200,TXN-100114,1447.34,CREDIT,Compliance,SBI,8,3,0.192,0.251,0.234,0.23,0,NORMAL,Operations,Regulatory filing fee,2026-01-29 19:00:00
+transactions,201,TXN-100305,1072.13,CREDIT,IT,BSE Clearing,14,3,0.185,0.103,0.1,0.08,0,NORMAL,Compliance,Insurance premium,2025-11-06 12:00:00
+transactions,202,TXN-100119,3498.34,CREDIT,IT,Kotak Bank,10,1,0.157,0.045,0.097,0.106,0,NORMAL,Operations,Regulatory filing fee,2025-11-18 12:00:00
+transactions,203,TXN-100140,1154.27,CREDIT,Risk,Kotak Bank,13,0,0.251,0.207,0.23,0.065,0,NORMAL,Travel,Compliance audit fee,2025-10-20 16:00:00
+transactions,204,TXN-100278,7972.44,DEBIT,IT,ICICI Bank,15,6,0.148,0.352,0.31,0.118,0,NORMAL,Operations,Insurance premium,2026-03-29 06:00:00
+transactions,205,TXN-100077,4993.42,DEBIT,Finance,ICICI Bank,10,2,0.125,0.065,0.148,0.272,0,NORMAL,Operations,Insurance premium,2025-10-29 22:00:00
+transactions,206,TXN-100022,478.95,CREDIT,Risk,Client Corp X,11,4,0.029,0.38,0.056,0.018,0,NORMAL,Personnel,Insurance premium,2026-03-13 23:00:00
+transactions,207,TXN-100320,49570.2,CREDIT,Compliance,Axis Bank,18,5,0.143,0.259,0.09,0.333,0,NORMAL,Personnel,International wire transfer,2025-11-22 14:00:00
+transactions,208,TXN-100259,812.21,DEBIT,IT,HDFC Bank,18,3,0.238,0.159,0.121,0.028,0,NORMAL,Operations,Staff training expense,2026-02-26 05:00:00
+transactions,209,TXN-100428,2353.52,DEBIT,IT,RBI Settlement,15,2,0.209,0.263,0.255,0.419,0,NORMAL,Operations,Office supplies,2025-12-03 14:00:00
+transactions,210,TXN-100008,1421.34,CREDIT,IT,NSE Clearing,20,2,0.135,0.234,0.061,0.149,0,NORMAL,Travel,Regulatory filing fee,2026-01-14 13:00:00
+transactions,211,TXN-100414,1945.18,DEBIT,IT,Axis Bank,12,2,0.223,0.084,0.08,0.359,0,NORMAL,Travel,Travel reimbursement,2026-03-18 16:00:00
+transactions,212,TXN-100183,8611.86,CREDIT,Compliance,HDFC Bank,12,3,0.272,0.085,0.19,0.427,0,NORMAL,IT Infrastructure,Legal retainer,2026-03-26 10:00:00
+transactions,213,TXN-100200,1435.98,CREDIT,IT,Client Corp Y,9,3,0.205,0.172,0.129,0.06,0,NORMAL,Compliance,Regulatory filing fee,2025-12-18 12:00:00
+transactions,214,TXN-F200006,24349.29,DEBIT,IT,BSE Clearing,23,2,0.953,0.8,0.728,0.878,1,FLAGGED,Operations,Unrecognized counterparty,2025-10-22 17:00:00
+transactions,215,TXN-100387,42513.63,DEBIT,Finance,Client Corp X,15,4,0.157,0.112,0.133,0.388,0,NORMAL,Operations,International wire transfer,2026-03-27 11:00:00
+transactions,216,TXN-100427,22672.0,DEBIT,Compliance,BSE Clearing,14,5,0.153,0.23,0.16,0.343,0,NORMAL,Personnel,Staff training expense,2026-01-31 13:00:00
+transactions,217,TXN-100269,4603.19,DEBIT,Risk,Vendor A,12,4,0.113,0.163,0.072,0.163,0,NORMAL,Personnel,Vendor payment,2026-03-06 07:00:00
+transactions,218,TXN-100422,3377.12,CREDIT,Treasury,Axis Bank,20,4,0.159,0.047,0.128,0.135,0,NORMAL,Travel,Insurance premium,2025-12-12 11:00:00
+transactions,219,TXN-100235,2796.32,CREDIT,Compliance,Kotak Bank,8,1,0.234,0.321,0.217,0.361,0,NORMAL,Operations,Vendor payment,2026-01-06 21:00:00
+transactions,220,TXN-100383,2924.23,CREDIT,IT,Client Corp X,18,1,0.044,0.066,0.152,0.27,0,NORMAL,Travel,Marketing expense,2026-02-03 10:00:00
+transactions,221,TXN-100313,4745.87,CREDIT,IT,BSE Clearing,14,4,0.119,0.082,0.22,0.264,0,NORMAL,IT Infrastructure,Marketing expense,2026-02-27 01:00:00
+transactions,222,TXN-100187,755.64,DEBIT,Compliance,SBI,16,3,0.082,0.301,0.283,0.384,0,NORMAL,Personnel,Office supplies,2025-10-30 12:00:00
+transactions,223,TXN-100025,11634.74,CREDIT,Finance,BSE Clearing,13,2,0.177,0.374,0.258,0.137,0,NORMAL,Operations,Office supplies,2026-01-07 15:00:00
+transactions,224,TXN-100179,1780.94,DEBIT,Risk,SBI,19,5,0.164,0.157,0.161,0.255,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2025-12-06 01:00:00
+transactions,225,TXN-100279,3810.39,DEBIT,Risk,Kotak Bank,15,1,0.131,0.129,0.293,0.213,0,NORMAL,Compliance,Travel reimbursement,2025-10-14 09:00:00
+transactions,226,TXN-F200014,22954.9,DEBIT,Treasury,RBI Settlement,0,6,0.916,0.886,0.91,0.96,1,FLAGGED,Operations,Duplicate payment detected,2025-12-14 03:00:00
+transactions,227,TXN-100121,2347.05,CREDIT,Finance,SBI,10,1,0.225,0.18,0.231,0.224,0,NORMAL,Personnel,Cloud infrastructure billing,2025-11-18 08:00:00
+transactions,228,TXN-100109,2562.26,DEBIT,IT,RBI Settlement,20,2,0.078,0.13,0.107,0.063,0,NORMAL,IT Infrastructure,Legal retainer,2025-11-26 02:00:00
+transactions,229,TXN-100471,11864.91,CREDIT,Finance,Client Corp Y,15,6,0.096,0.268,0.126,0.103,0,NORMAL,Operations,Vendor payment,2026-03-22 07:00:00
+transactions,230,TXN-100020,6021.23,CREDIT,IT,Vendor A,16,5,0.157,0.23,0.177,0.017,0,NORMAL,Personnel,Office supplies,2026-01-17 17:00:00
+transactions,231,TXN-100343,2879.03,DEBIT,Compliance,Vendor B,17,2,0.111,0.088,0.243,0.153,0,NORMAL,Travel,Vendor payment,2025-11-05 15:00:00
+transactions,232,TXN-100460,4467.17,CREDIT,Treasury,Vendor B,18,1,0.195,0.161,0.317,0.159,0,NORMAL,Travel,Office supplies,2026-03-03 13:00:00
+transactions,233,TXN-100277,2890.93,CREDIT,Risk,NSE Clearing,14,1,0.237,0.247,0.292,0.327,0,NORMAL,Compliance,Staff training expense,2025-12-09 19:00:00
+transactions,234,TXN-100316,17798.47,DEBIT,Compliance,BSE Clearing,16,6,0.274,0.234,0.129,0.165,0,NORMAL,Personnel,Travel reimbursement,2025-10-19 00:00:00
+transactions,235,TXN-100399,7875.9,CREDIT,Risk,Kotak Bank,18,1,0.188,0.168,0.057,0.094,0,NORMAL,IT Infrastructure,Legal retainer,2025-12-09 11:00:00
+transactions,236,TXN-F200007,154998.28,DEBIT,Risk,Axis Bank,0,6,0.957,0.861,0.756,0.767,1,FLAGGED,Operations,Velocity breach — 18 transactions in 1 hour,2025-11-30 15:00:00
+transactions,237,TXN-100375,1084.17,DEBIT,Compliance,Vendor B,16,5,0.234,0.143,0.254,0.023,0,NORMAL,Travel,Compliance audit fee,2026-03-07 04:00:00
+transactions,238,TXN-100113,6152.9,CREDIT,Treasury,SBI,17,3,0.141,0.293,0.184,0.178,0,NORMAL,Compliance,Cloud infrastructure billing,2025-11-13 23:00:00
+transactions,239,TXN-100173,3022.23,DEBIT,Finance,NSE Clearing,13,6,0.292,0.187,0.064,0.192,0,NORMAL,Operations,Travel reimbursement,2026-01-18 20:00:00
+transactions,240,TXN-100421,2702.74,DEBIT,Treasury,RBI Settlement,9,4,0.077,0.121,0.296,0.34,0,NORMAL,Personnel,Staff training expense,2026-01-30 16:00:00
+transactions,241,TXN-100487,5183.05,DEBIT,Risk,Vendor A,16,3,0.26,0.175,0.084,0.098,0,NORMAL,IT Infrastructure,Legal retainer,2026-03-26 16:00:00
+transactions,242,TXN-100206,617.06,DEBIT,Compliance,SBI,12,6,0.154,0.101,0.303,0.135,0,NORMAL,Operations,Insurance premium,2026-02-08 03:00:00
+transactions,243,TXN-100011,6069.56,DEBIT,Risk,Client Corp X,17,5,0.222,0.246,0.298,0.258,0,NORMAL,Travel,Salary disbursement,2026-03-21 13:00:00
+transactions,244,TXN-100418,1293.4,DEBIT,Risk,BSE Clearing,12,2,0.229,0.371,0.113,0.396,0,NORMAL,Operations,Courier charges,2026-02-25 18:00:00
+transactions,245,TXN-100092,389.75,DEBIT,Compliance,RBI Settlement,19,1,0.08,0.302,0.324,0.281,0,NORMAL,Compliance,Courier charges,2025-11-18 18:00:00
+transactions,246,TXN-100162,13477.64,DEBIT,Risk,Client Corp Y,19,5,0.036,0.378,0.073,0.193,0,NORMAL,Operations,Regulatory filing fee,2026-02-21 22:00:00
+transactions,247,TXN-100294,3346.79,CREDIT,Finance,ICICI Bank,10,4,0.099,0.022,0.345,0.286,0,NORMAL,IT Infrastructure,Staff training expense,2026-01-16 16:00:00
+transactions,248,TXN-100377,3070.2,DEBIT,Finance,HDFC Bank,9,6,0.104,0.014,0.052,0.064,0,NORMAL,Operations,Compliance audit fee,2026-03-15 07:00:00
+transactions,249,TXN-100208,387.72,CREDIT,Finance,Vendor A,14,3,0.178,0.249,0.347,0.185,0,NORMAL,IT Infrastructure,Insurance premium,2025-11-06 09:00:00
+transactions,250,TXN-100490,8213.82,CREDIT,Risk,HDFC Bank,13,3,0.023,0.15,0.203,0.073,0,NORMAL,Compliance,Compliance audit fee,2026-01-22 03:00:00
+transactions,251,TXN-100245,8074.78,DEBIT,Risk,BSE Clearing,11,4,0.109,0.228,0.233,0.163,0,NORMAL,Compliance,Marketing expense,2026-01-30 08:00:00
+transactions,252,TXN-100163,1034.93,CREDIT,IT,HDFC Bank,18,4,0.266,0.294,0.314,0.223,0,NORMAL,Compliance,Salary disbursement,2026-02-27 13:00:00
+transactions,253,TXN-100338,437.09,DEBIT,Finance,Vendor A,10,6,0.143,0.371,0.033,0.054,0,NORMAL,Operations,Insurance premium,2025-11-16 21:00:00
+transactions,254,TXN-100048,5974.4,DEBIT,IT,RBI Settlement,20,4,0.099,0.192,0.234,0.146,0,NORMAL,Personnel,IT license renewal,2026-03-13 11:00:00
+transactions,255,TXN-100334,2911.27,CREDIT,Compliance,Vendor A,20,6,0.146,0.398,0.032,0.035,0,NORMAL,Travel,Insurance premium,2025-12-21 09:00:00
+transactions,256,TXN-100211,14082.76,DEBIT,Finance,Axis Bank,13,1,0.042,0.025,0.147,0.443,0,NORMAL,Operations,Office supplies,2026-02-10 19:00:00
+transactions,257,TXN-100243,7762.64,DEBIT,Risk,Client Corp X,14,5,0.111,0.075,0.111,0.063,0,NORMAL,IT Infrastructure,International wire transfer,2026-01-10 23:00:00
+transactions,258,TXN-100231,2812.02,CREDIT,IT,ICICI Bank,9,2,0.093,0.071,0.236,0.4,0,NORMAL,Personnel,Compliance audit fee,2025-11-05 03:00:00
+transactions,259,TXN-100407,153.48,DEBIT,Compliance,Client Corp X,13,4,0.266,0.309,0.154,0.025,0,NORMAL,Travel,Courier charges,2025-10-31 19:00:00
+transactions,260,TXN-F200008,5623.62,DEBIT,Risk,RBI Settlement,3,5,0.822,0.988,0.735,0.775,1,FLAGGED,Operations,Duplicate payment detected,2026-03-28 23:00:00
+transactions,261,TXN-100143,6378.14,DEBIT,Risk,Kotak Bank,17,5,0.245,0.129,0.339,0.293,0,NORMAL,Compliance,Insurance premium,2025-11-15 03:00:00
+transactions,262,TXN-100062,927.39,CREDIT,Treasury,HDFC Bank,9,3,0.119,0.046,0.217,0.153,0,NORMAL,Compliance,International wire transfer,2025-10-30 19:00:00
+transactions,263,TXN-100013,1901.06,DEBIT,Risk,BSE Clearing,14,0,0.156,0.09,0.22,0.148,0,NORMAL,Personnel,Marketing expense,2026-02-16 14:00:00
+transactions,264,TXN-F200028,280094.8,DEBIT,IT,NSE Clearing,23,5,0.931,0.938,0.762,0.821,1,FLAGGED,Operations,Amount exceeds daily limit,2025-11-15 19:00:00
+transactions,265,TXN-100205,17965.53,DEBIT,Compliance,Vendor A,14,4,0.124,0.027,0.195,0.111,0,NORMAL,Compliance,Legal retainer,2025-11-14 11:00:00
+transactions,266,TXN-100385,1225.67,CREDIT,Compliance,Vendor A,12,5,0.061,0.187,0.06,0.225,0,NORMAL,IT Infrastructure,Office supplies,2026-02-14 14:00:00
+transactions,267,TXN-100001,1093.94,CREDIT,Risk,Client Corp Y,15,4,0.118,0.027,0.307,0.165,0,NORMAL,Compliance,Travel reimbursement,2026-01-09 21:00:00
+transactions,268,TXN-F200005,340820.29,DEBIT,IT,Vendor B,22,6,0.945,0.986,0.755,0.832,1,FLAGGED,Operations,Duplicate payment detected,2026-01-11 06:00:00
+transactions,269,TXN-100169,8613.36,CREDIT,Finance,Client Corp Y,15,0,0.052,0.306,0.093,0.16,0,NORMAL,Personnel,IT license renewal,2026-02-02 00:00:00
+transactions,270,TXN-100182,5582.48,DEBIT,Treasury,Client Corp X,13,3,0.127,0.321,0.057,0.123,0,NORMAL,Personnel,International wire transfer,2026-03-12 02:00:00
+transactions,271,TXN-100405,1105.51,CREDIT,Treasury,Client Corp X,17,2,0.03,0.298,0.284,0.034,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-11-19 11:00:00
+transactions,272,TXN-100469,7738.78,DEBIT,Treasury,HDFC Bank,15,2,0.097,0.108,0.244,0.45,0,NORMAL,IT Infrastructure,Staff training expense,2025-10-15 06:00:00
+transactions,273,TXN-100204,16381.5,DEBIT,Compliance,Vendor B,17,4,0.031,0.316,0.186,0.062,0,NORMAL,Compliance,Office supplies,2025-11-07 01:00:00
+transactions,274,TXN-100494,7235.21,DEBIT,Finance,SBI,16,4,0.291,0.355,0.089,0.046,0,NORMAL,Compliance,Legal retainer,2026-01-09 09:00:00
+transactions,275,TXN-100122,745.39,DEBIT,Compliance,Kotak Bank,19,4,0.213,0.06,0.261,0.427,0,NORMAL,Operations,Insurance premium,2026-01-30 19:00:00
+transactions,276,TXN-100161,10725.8,DEBIT,Finance,RBI Settlement,10,4,0.052,0.166,0.171,0.378,0,NORMAL,Compliance,Legal retainer,2026-02-27 09:00:00
+transactions,277,TXN-100360,801.13,DEBIT,IT,Kotak Bank,9,6,0.278,0.168,0.185,0.074,0,NORMAL,Compliance,Vendor payment,2025-10-12 20:00:00
+transactions,278,TXN-100189,545.64,CREDIT,Risk,ICICI Bank,10,0,0.208,0.231,0.038,0.34,0,NORMAL,Operations,Regulatory filing fee,2025-11-24 22:00:00
+transactions,279,TXN-100280,2411.82,DEBIT,IT,ICICI Bank,10,6,0.238,0.376,0.25,0.07,0,NORMAL,Compliance,Vendor payment,2025-10-19 14:00:00
+transactions,280,TXN-100219,1398.06,DEBIT,IT,RBI Settlement,10,1,0.238,0.057,0.046,0.431,0,NORMAL,Compliance,Staff training expense,2025-12-30 14:00:00
+transactions,281,TXN-100172,3616.23,CREDIT,IT,SBI,19,4,0.182,0.295,0.062,0.18,0,NORMAL,Operations,Staff training expense,2026-03-20 06:00:00
+transactions,282,TXN-100242,2500.86,CREDIT,Finance,SBI,18,3,0.224,0.3,0.201,0.064,0,NORMAL,Compliance,Office supplies,2025-12-11 03:00:00
+transactions,283,TXN-100379,3499.92,DEBIT,IT,Axis Bank,19,6,0.074,0.12,0.318,0.246,0,NORMAL,Travel,Compliance audit fee,2026-03-22 08:00:00
+transactions,284,TXN-100292,904.73,CREDIT,IT,Vendor B,8,4,0.253,0.086,0.295,0.416,0,NORMAL,Compliance,Regulatory filing fee,2025-10-03 02:00:00
+transactions,285,TXN-100266,829.61,CREDIT,IT,BSE Clearing,17,4,0.224,0.065,0.251,0.018,0,NORMAL,Operations,Office supplies,2025-12-12 07:00:00
+transactions,286,TXN-100457,835.09,CREDIT,Treasury,Vendor A,10,1,0.053,0.129,0.144,0.139,0,NORMAL,Travel,Legal retainer,2026-02-17 11:00:00
+transactions,287,TXN-100291,2285.59,DEBIT,Treasury,Client Corp X,11,2,0.213,0.109,0.042,0.142,0,NORMAL,Operations,Vendor payment,2025-12-10 18:00:00
+transactions,288,TXN-100267,361.71,CREDIT,Treasury,BSE Clearing,18,6,0.285,0.036,0.238,0.302,0,NORMAL,Personnel,Courier charges,2026-03-29 19:00:00
+transactions,289,TXN-F200015,138671.45,DEBIT,Finance,Client Corp Y,3,1,0.943,0.863,0.703,0.796,1,FLAGGED,Operations,Unusual high-value midnight transfer,2026-03-03 22:00:00
+transactions,290,TXN-100480,1094.22,DEBIT,Treasury,BSE Clearing,14,6,0.246,0.241,0.227,0.157,0,NORMAL,Personnel,Compliance audit fee,2025-12-07 04:00:00
+transactions,291,TXN-100021,27559.72,DEBIT,IT,BSE Clearing,12,4,0.291,0.315,0.276,0.264,0,NORMAL,Travel,Staff training expense,2025-11-07 09:00:00
+transactions,292,TXN-100341,1608.91,DEBIT,IT,RBI Settlement,20,6,0.296,0.208,0.173,0.286,0,NORMAL,IT Infrastructure,Travel reimbursement,2026-01-11 19:00:00
+transactions,293,TXN-100136,6276.4,CREDIT,Treasury,SBI,12,6,0.133,0.251,0.245,0.187,0,NORMAL,Compliance,Vendor payment,2026-02-08 17:00:00
+transactions,294,TXN-100031,3016.72,DEBIT,Finance,SBI,19,2,0.148,0.11,0.081,0.334,0,NORMAL,Personnel,Staff training expense,2026-03-18 14:00:00
+transactions,295,TXN-100004,1637.63,DEBIT,Treasury,HDFC Bank,19,1,0.072,0.212,0.321,0.062,0,NORMAL,Personnel,Marketing expense,2026-02-03 06:00:00
+transactions,296,TXN-100051,2204.46,CREDIT,Risk,SBI,19,1,0.173,0.082,0.313,0.446,0,NORMAL,Travel,IT license renewal,2026-03-17 10:00:00
+transactions,297,TXN-100248,23696.24,CREDIT,IT,Axis Bank,13,2,0.222,0.267,0.198,0.18,0,NORMAL,Operations,Office supplies,2025-12-03 07:00:00
+transactions,298,TXN-100398,959.61,CREDIT,Risk,Axis Bank,10,3,0.229,0.309,0.299,0.191,0,NORMAL,Travel,Office supplies,2026-02-26 01:00:00
+transactions,299,TXN-100120,1214.74,DEBIT,Finance,Client Corp Y,10,2,0.277,0.339,0.127,0.02,0,NORMAL,Operations,Marketing expense,2025-10-01 05:00:00
+transactions,300,TXN-100015,1051.93,CREDIT,Risk,SBI,15,4,0.299,0.192,0.31,0.229,0,NORMAL,Travel,Insurance premium,2026-02-20 17:00:00
+transactions,301,TXN-100175,10162.37,CREDIT,IT,Kotak Bank,14,6,0.246,0.214,0.028,0.074,0,NORMAL,Travel,Compliance audit fee,2025-11-09 09:00:00
+transactions,302,TXN-100032,3085.43,DEBIT,Risk,SBI,15,4,0.111,0.107,0.106,0.114,0,NORMAL,Personnel,Vendor payment,2025-12-05 22:00:00
+transactions,303,TXN-100141,2859.28,CREDIT,IT,Vendor A,13,3,0.116,0.337,0.105,0.376,0,NORMAL,Travel,Travel reimbursement,2026-02-05 03:00:00
+transactions,304,TXN-100424,2064.72,CREDIT,Finance,Client Corp Y,19,3,0.274,0.321,0.063,0.39,0,NORMAL,Personnel,Vendor payment,2025-10-02 23:00:00
+transactions,305,TXN-100492,922.9,DEBIT,Finance,Axis Bank,12,6,0.148,0.154,0.143,0.085,0,NORMAL,Operations,Legal retainer,2025-11-16 20:00:00
+transactions,306,TXN-100043,22521.94,CREDIT,Risk,Kotak Bank,10,5,0.296,0.213,0.156,0.131,0,NORMAL,Operations,Staff training expense,2026-03-21 23:00:00
+transactions,307,TXN-100150,2776.64,DEBIT,Compliance,Vendor A,12,5,0.136,0.35,0.07,0.447,0,NORMAL,Personnel,Insurance premium,2025-10-25 07:00:00
+transactions,308,TXN-100496,4730.71,DEBIT,Risk,Axis Bank,11,2,0.147,0.101,0.092,0.197,0,NORMAL,Compliance,Staff training expense,2025-12-31 14:00:00
+transactions,309,TXN-100491,1403.55,CREDIT,Risk,RBI Settlement,16,5,0.089,0.086,0.078,0.125,0,NORMAL,Travel,International wire transfer,2026-01-31 20:00:00
+transactions,310,TXN-100350,494.77,DEBIT,Compliance,SBI,20,4,0.264,0.254,0.252,0.011,0,NORMAL,Travel,Insurance premium,2026-03-06 18:00:00
+transactions,311,TXN-100489,1907.87,DEBIT,Compliance,Axis Bank,8,2,0.199,0.28,0.174,0.104,0,NORMAL,Compliance,Marketing expense,2025-11-05 18:00:00
+transactions,312,TXN-100426,6665.13,DEBIT,Treasury,Kotak Bank,15,1,0.244,0.297,0.324,0.408,0,NORMAL,Operations,Cloud infrastructure billing,2026-02-10 14:00:00
+transactions,313,TXN-100132,2826.92,DEBIT,IT,Vendor B,16,5,0.244,0.274,0.225,0.063,0,NORMAL,Compliance,Cloud infrastructure billing,2025-12-20 10:00:00
+transactions,314,TXN-100098,65081.69,DEBIT,Risk,ICICI Bank,14,4,0.052,0.249,0.038,0.303,0,NORMAL,IT Infrastructure,Salary disbursement,2026-02-27 07:00:00
+transactions,315,TXN-100395,1882.58,CREDIT,Risk,Vendor B,19,5,0.288,0.29,0.211,0.27,0,NORMAL,Personnel,Salary disbursement,2025-12-13 01:00:00
+transactions,316,TXN-100030,227.51,CREDIT,Treasury,HDFC Bank,12,6,0.179,0.052,0.344,0.135,0,NORMAL,Operations,IT license renewal,2025-11-30 00:00:00
+transactions,317,TXN-100102,10718.02,DEBIT,Finance,Axis Bank,14,4,0.276,0.135,0.293,0.261,0,NORMAL,Travel,IT license renewal,2025-11-21 05:00:00
+transactions,318,TXN-100327,1026.65,CREDIT,Finance,NSE Clearing,19,4,0.273,0.31,0.127,0.081,0,NORMAL,Travel,Travel reimbursement,2026-01-09 13:00:00
+transactions,319,TXN-100108,14205.74,CREDIT,Compliance,Kotak Bank,11,3,0.041,0.089,0.277,0.267,0,NORMAL,IT Infrastructure,Salary disbursement,2026-02-12 03:00:00
+transactions,320,TXN-100290,3328.22,CREDIT,Risk,Vendor B,11,3,0.218,0.392,0.021,0.021,0,NORMAL,Travel,Marketing expense,2026-03-19 10:00:00
+transactions,321,TXN-100230,2399.56,DEBIT,Risk,Client Corp Y,11,1,0.205,0.377,0.251,0.045,0,NORMAL,IT Infrastructure,Insurance premium,2026-03-03 16:00:00
+transactions,322,TXN-100056,4656.81,DEBIT,IT,HDFC Bank,11,3,0.079,0.349,0.313,0.219,0,NORMAL,Travel,Salary disbursement,2026-02-26 02:00:00
+transactions,323,TXN-100257,1548.66,DEBIT,Finance,Kotak Bank,9,1,0.18,0.232,0.092,0.044,0,NORMAL,Personnel,Legal retainer,2025-12-30 10:00:00
+transactions,324,TXN-F200022,13375.06,DEBIT,Treasury,NSE Clearing,23,1,0.802,0.862,0.824,0.811,1,FLAGGED,Operations,Unusual high-value midnight transfer,2025-11-11 05:00:00
+transactions,325,TXN-100249,5691.51,CREDIT,Finance,NSE Clearing,18,3,0.11,0.048,0.237,0.029,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2026-03-19 19:00:00
+transactions,326,TXN-100101,35977.77,DEBIT,Risk,Client Corp Y,16,1,0.021,0.345,0.024,0.03,0,NORMAL,Personnel,Insurance premium,2026-02-03 12:00:00
+transactions,327,TXN-100068,1027.16,CREDIT,Risk,Client Corp Y,14,4,0.241,0.039,0.347,0.221,0,NORMAL,Compliance,IT license renewal,2026-03-20 10:00:00
+transactions,328,TXN-100095,606.01,DEBIT,IT,HDFC Bank,13,0,0.281,0.061,0.304,0.26,0,NORMAL,Personnel,IT license renewal,2026-02-09 17:00:00
+transactions,329,TXN-100433,2597.09,CREDIT,Finance,Vendor B,17,3,0.121,0.273,0.248,0.184,0,NORMAL,Personnel,Salary disbursement,2026-03-12 20:00:00
+transactions,330,TXN-F200010,61096.41,DEBIT,Finance,Axis Bank,0,2,0.978,0.874,0.923,0.889,1,FLAGGED,Operations,Unrecognized counterparty,2026-01-14 22:00:00
+transactions,331,TXN-100087,11198.05,CREDIT,Finance,RBI Settlement,16,1,0.182,0.231,0.18,0.161,0,NORMAL,Travel,International wire transfer,2026-02-24 15:00:00
+transactions,332,TXN-100220,9763.15,DEBIT,Compliance,RBI Settlement,17,4,0.108,0.36,0.311,0.263,0,NORMAL,Personnel,Regulatory filing fee,2025-10-03 06:00:00
+transactions,333,TXN-100147,1413.76,DEBIT,Finance,Client Corp Y,19,4,0.082,0.219,0.279,0.409,0,NORMAL,Personnel,IT license renewal,2026-02-20 20:00:00
+transactions,334,TXN-100335,536.62,CREDIT,IT,SBI,19,0,0.182,0.371,0.032,0.072,0,NORMAL,Travel,Regulatory filing fee,2025-11-10 08:00:00
+transactions,335,TXN-100268,4447.36,CREDIT,IT,Client Corp Y,9,3,0.273,0.199,0.217,0.049,0,NORMAL,IT Infrastructure,IT license renewal,2025-11-06 19:00:00
+transactions,336,TXN-100213,5216.29,DEBIT,Risk,ICICI Bank,12,3,0.238,0.148,0.15,0.268,0,NORMAL,Operations,International wire transfer,2025-11-27 20:00:00
+transactions,337,TXN-100035,43288.45,DEBIT,Risk,Client Corp X,20,3,0.187,0.317,0.193,0.242,0,NORMAL,Personnel,Salary disbursement,2026-02-19 22:00:00
+transactions,338,TXN-100049,2090.33,CREDIT,Finance,Axis Bank,13,3,0.108,0.028,0.305,0.336,0,NORMAL,Travel,Travel reimbursement,2026-03-19 17:00:00
+transactions,339,TXN-100000,18343.85,DEBIT,Compliance,ICICI Bank,14,1,0.189,0.331,0.2,0.151,0,NORMAL,Travel,Vendor payment,2026-02-03 09:00:00
+transactions,340,TXN-100438,2500.47,CREDIT,Compliance,Client Corp Y,14,6,0.026,0.122,0.083,0.161,0,NORMAL,IT Infrastructure,IT license renewal,2025-11-09 21:00:00
+transactions,341,TXN-100086,2484.5,DEBIT,Treasury,Client Corp Y,15,1,0.198,0.282,0.301,0.36,0,NORMAL,Compliance,Compliance audit fee,2026-02-03 23:00:00
+transactions,342,TXN-100003,1908.57,DEBIT,IT,SBI,18,3,0.146,0.155,0.166,0.044,0,NORMAL,IT Infrastructure,IT license renewal,2025-11-13 02:00:00
+transactions,343,TXN-100353,9588.18,DEBIT,Risk,RBI Settlement,13,5,0.271,0.206,0.16,0.034,0,NORMAL,Personnel,Vendor payment,2025-11-08 18:00:00
+transactions,344,TXN-100370,22888.51,CREDIT,Treasury,RBI Settlement,16,3,0.225,0.017,0.106,0.266,0,NORMAL,IT Infrastructure,Vendor payment,2026-02-26 20:00:00
+transactions,345,TXN-100107,4172.22,CREDIT,Treasury,Vendor B,17,2,0.037,0.268,0.063,0.138,0,NORMAL,Personnel,Legal retainer,2025-10-29 23:00:00
+transactions,346,TXN-100137,508.74,CREDIT,Finance,HDFC Bank,13,6,0.249,0.128,0.113,0.226,0,NORMAL,Travel,Courier charges,2025-12-21 02:00:00
+transactions,347,TXN-100073,7657.88,DEBIT,Risk,Vendor A,10,0,0.175,0.139,0.161,0.213,0,NORMAL,Compliance,Office supplies,2026-01-26 02:00:00
+transactions,348,TXN-100176,5507.28,CREDIT,Finance,SBI,8,2,0.213,0.125,0.269,0.024,0,NORMAL,Compliance,Salary disbursement,2025-12-31 03:00:00
+transactions,349,TXN-100293,5314.99,CREDIT,IT,RBI Settlement,15,0,0.24,0.171,0.265,0.377,0,NORMAL,Personnel,Staff training expense,2025-10-13 03:00:00
+transactions,350,TXN-100409,2700.19,DEBIT,Risk,Client Corp X,15,1,0.241,0.063,0.152,0.286,0,NORMAL,Personnel,Staff training expense,2026-01-20 12:00:00
+transactions,351,TXN-100055,27784.01,DEBIT,Treasury,NSE Clearing,14,1,0.126,0.196,0.23,0.319,0,NORMAL,Travel,Regulatory filing fee,2025-10-28 12:00:00
+transactions,352,TXN-100045,728.95,DEBIT,Risk,Kotak Bank,19,4,0.06,0.191,0.039,0.192,0,NORMAL,Compliance,IT license renewal,2026-02-06 11:00:00
+transactions,353,TXN-100210,2068.06,DEBIT,Treasury,Axis Bank,16,3,0.132,0.142,0.202,0.317,0,NORMAL,Travel,Cloud infrastructure billing,2025-12-18 10:00:00
+transactions,354,TXN-100430,10608.62,DEBIT,IT,NSE Clearing,14,4,0.046,0.268,0.208,0.121,0,NORMAL,Personnel,Staff training expense,2025-10-17 06:00:00
+transactions,355,TXN-100368,3742.28,DEBIT,Treasury,SBI,12,2,0.104,0.26,0.23,0.065,0,NORMAL,Personnel,Insurance premium,2026-03-18 15:00:00
+transactions,356,TXN-100476,3948.71,DEBIT,IT,Client Corp X,18,5,0.189,0.078,0.214,0.338,0,NORMAL,IT Infrastructure,Travel reimbursement,2026-01-03 16:00:00
+transactions,357,TXN-100337,419.46,DEBIT,Treasury,Axis Bank,14,3,0.114,0.336,0.264,0.187,0,NORMAL,Travel,Office supplies,2025-11-06 07:00:00
+transactions,358,TXN-100272,6305.54,DEBIT,Risk,Kotak Bank,19,2,0.217,0.214,0.065,0.448,0,NORMAL,IT Infrastructure,Office supplies,2025-12-10 13:00:00
+transactions,359,TXN-100442,33257.9,CREDIT,Risk,Client Corp Y,16,4,0.189,0.051,0.037,0.426,0,NORMAL,Compliance,Courier charges,2026-01-30 06:00:00
+transactions,360,TXN-100154,1659.39,CREDIT,Compliance,Client Corp X,10,3,0.116,0.362,0.139,0.093,0,NORMAL,Compliance,International wire transfer,2025-10-16 14:00:00
+transactions,361,TXN-100354,2807.63,DEBIT,Compliance,Client Corp Y,16,2,0.21,0.218,0.116,0.283,0,NORMAL,Travel,Compliance audit fee,2026-03-04 10:00:00
+transactions,362,TXN-100129,1144.98,DEBIT,Compliance,ICICI Bank,12,4,0.24,0.194,0.315,0.127,0,NORMAL,Operations,Insurance premium,2026-03-13 22:00:00
+transactions,363,TXN-100475,6735.79,CREDIT,Finance,HDFC Bank,12,0,0.158,0.285,0.22,0.013,0,NORMAL,Compliance,Salary disbursement,2026-01-12 11:00:00
+transactions,364,TXN-100084,2456.61,CREDIT,Risk,Client Corp Y,10,6,0.09,0.287,0.293,0.345,0,NORMAL,Compliance,Regulatory filing fee,2025-11-02 12:00:00
+transactions,365,TXN-100488,1116.47,CREDIT,IT,Client Corp Y,13,4,0.259,0.231,0.131,0.142,0,NORMAL,Personnel,Cloud infrastructure billing,2025-10-24 08:00:00
+transactions,366,TXN-100096,891.89,DEBIT,Treasury,NSE Clearing,16,4,0.1,0.288,0.273,0.196,0,NORMAL,Compliance,Salary disbursement,2025-11-28 23:00:00
+transactions,367,TXN-100265,738.26,DEBIT,Finance,HDFC Bank,13,6,0.214,0.053,0.169,0.02,0,NORMAL,IT Infrastructure,Marketing expense,2025-10-19 14:00:00
+transactions,368,TXN-100041,1925.19,DEBIT,Treasury,Client Corp X,14,5,0.192,0.375,0.313,0.116,0,NORMAL,Travel,Salary disbursement,2026-03-07 05:00:00
+transactions,369,TXN-100300,1176.43,CREDIT,Finance,SBI,19,1,0.245,0.234,0.077,0.147,0,NORMAL,Personnel,IT license renewal,2025-11-04 22:00:00
+transactions,370,TXN-100416,13445.24,CREDIT,Treasury,ICICI Bank,16,4,0.036,0.14,0.097,0.41,0,NORMAL,Operations,Office supplies,2025-12-12 10:00:00
+transactions,371,TXN-100493,6317.31,CREDIT,Finance,RBI Settlement,17,3,0.14,0.258,0.324,0.346,0,NORMAL,Operations,Compliance audit fee,2026-02-26 01:00:00
+transactions,372,TXN-100432,6693.74,DEBIT,IT,Kotak Bank,18,1,0.05,0.218,0.022,0.061,0,NORMAL,IT Infrastructure,Office supplies,2025-12-30 11:00:00
+transactions,373,TXN-100364,6481.89,CREDIT,Finance,HDFC Bank,12,3,0.117,0.13,0.167,0.257,0,NORMAL,IT Infrastructure,Marketing expense,2025-11-20 11:00:00
+transactions,374,TXN-100329,515.53,CREDIT,Risk,Vendor B,18,1,0.05,0.182,0.105,0.025,0,NORMAL,Travel,Staff training expense,2026-03-17 22:00:00
+transactions,375,TXN-100047,7688.0,DEBIT,Compliance,Axis Bank,13,1,0.105,0.365,0.09,0.094,0,NORMAL,Travel,Marketing expense,2025-10-14 11:00:00
+transactions,376,TXN-100059,582.78,DEBIT,Finance,Vendor B,20,1,0.192,0.242,0.34,0.154,0,NORMAL,Personnel,Legal retainer,2026-01-27 01:00:00
+transactions,377,TXN-100444,18038.93,CREDIT,Treasury,SBI,18,3,0.122,0.329,0.061,0.099,0,NORMAL,Compliance,Legal retainer,2026-01-08 17:00:00
+transactions,378,TXN-100082,544.09,CREDIT,Treasury,Axis Bank,11,0,0.247,0.239,0.136,0.323,0,NORMAL,Compliance,Cloud infrastructure billing,2025-12-29 16:00:00
+transactions,379,TXN-100339,426.83,DEBIT,Treasury,SBI,9,6,0.218,0.242,0.114,0.315,0,NORMAL,Compliance,Marketing expense,2025-11-23 20:00:00
+transactions,380,TXN-100296,1884.84,DEBIT,Risk,ICICI Bank,15,6,0.162,0.322,0.319,0.078,0,NORMAL,Personnel,Regulatory filing fee,2026-03-29 05:00:00
+transactions,381,TXN-100308,1095.73,DEBIT,Treasury,Axis Bank,10,5,0.268,0.362,0.23,0.01,0,NORMAL,IT Infrastructure,Office supplies,2026-02-07 08:00:00
+transactions,382,TXN-100498,2496.88,CREDIT,Compliance,RBI Settlement,12,0,0.127,0.08,0.097,0.294,0,NORMAL,Personnel,Salary disbursement,2026-02-23 10:00:00
+transactions,383,TXN-100417,4475.14,DEBIT,IT,SBI,12,3,0.068,0.202,0.132,0.216,0,NORMAL,Travel,Vendor payment,2025-10-16 12:00:00
+transactions,384,TXN-100472,27501.48,DEBIT,Treasury,Client Corp X,10,0,0.136,0.359,0.252,0.345,0,NORMAL,Operations,Salary disbursement,2025-10-06 10:00:00
+transactions,385,TXN-100348,2497.11,CREDIT,IT,HDFC Bank,14,3,0.169,0.197,0.283,0.371,0,NORMAL,Compliance,Regulatory filing fee,2025-11-20 20:00:00
+transactions,386,TXN-100233,3346.1,DEBIT,IT,Vendor B,15,3,0.197,0.258,0.206,0.24,0,NORMAL,Operations,Travel reimbursement,2026-01-01 23:00:00
+transactions,387,TXN-100309,2600.24,CREDIT,Risk,Axis Bank,18,3,0.266,0.127,0.282,0.309,0,NORMAL,Compliance,Marketing expense,2025-11-20 22:00:00
+transactions,388,TXN-100133,784.8,CREDIT,Risk,Client Corp X,10,3,0.254,0.111,0.321,0.412,0,NORMAL,Travel,Salary disbursement,2025-11-27 01:00:00
+transactions,389,TXN-100075,45060.84,DEBIT,IT,ICICI Bank,20,6,0.264,0.083,0.128,0.211,0,NORMAL,Personnel,Office supplies,2026-01-04 00:00:00
+transactions,390,TXN-100330,2940.6,DEBIT,Treasury,Client Corp X,14,3,0.095,0.283,0.319,0.263,0,NORMAL,Operations,Marketing expense,2025-12-25 12:00:00
+transactions,391,TXN-100340,555.86,CREDIT,Compliance,Axis Bank,10,3,0.191,0.025,0.079,0.23,0,NORMAL,Travel,Office supplies,2025-11-13 07:00:00
+transactions,392,TXN-100357,4945.55,CREDIT,Finance,BSE Clearing,17,4,0.206,0.217,0.201,0.212,0,NORMAL,Operations,Cloud infrastructure billing,2026-03-27 08:00:00
+transactions,393,TXN-100014,1622.97,CREDIT,Risk,BSE Clearing,9,0,0.095,0.107,0.052,0.138,0,NORMAL,Compliance,Courier charges,2026-01-26 21:00:00
+transactions,394,TXN-100346,2689.51,CREDIT,Risk,Kotak Bank,17,6,0.064,0.32,0.334,0.408,0,NORMAL,Operations,IT license renewal,2026-03-08 21:00:00
+transactions,395,TXN-100361,12888.93,CREDIT,Compliance,Kotak Bank,20,6,0.295,0.234,0.069,0.259,0,NORMAL,Compliance,Vendor payment,2025-11-23 06:00:00
+transactions,396,TXN-100323,15564.5,CREDIT,Finance,Kotak Bank,12,3,0.245,0.11,0.213,0.213,0,NORMAL,IT Infrastructure,Marketing expense,2026-01-29 18:00:00
+transactions,397,TXN-100185,1228.91,DEBIT,IT,Axis Bank,12,5,0.134,0.186,0.153,0.149,0,NORMAL,Compliance,Office supplies,2025-11-22 11:00:00
+transactions,398,TXN-100017,889.17,CREDIT,Compliance,RBI Settlement,8,3,0.132,0.232,0.084,0.253,0,NORMAL,Travel,Insurance premium,2025-11-06 16:00:00
+transactions,399,TXN-100244,5113.92,DEBIT,Finance,ICICI Bank,11,2,0.064,0.046,0.224,0.42,0,NORMAL,Travel,International wire transfer,2025-10-15 08:00:00
+transactions,400,TXN-100124,22176.02,CREDIT,Compliance,HDFC Bank,12,4,0.079,0.28,0.136,0.356,0,NORMAL,Travel,International wire transfer,2025-10-31 06:00:00
+transactions,401,TXN-100126,8180.53,CREDIT,Finance,ICICI Bank,9,1,0.116,0.356,0.073,0.043,0,NORMAL,Travel,Vendor payment,2025-12-16 23:00:00
+transactions,402,TXN-100485,8765.53,DEBIT,IT,SBI,18,4,0.162,0.149,0.179,0.283,0,NORMAL,IT Infrastructure,Compliance audit fee,2025-12-05 16:00:00
+transactions,403,TXN-100217,8532.61,CREDIT,IT,Vendor A,8,3,0.216,0.113,0.115,0.186,0,NORMAL,Personnel,Salary disbursement,2025-12-18 11:00:00
+transactions,404,TXN-100423,134927.13,CREDIT,Risk,HDFC Bank,9,3,0.149,0.286,0.178,0.286,0,NORMAL,Personnel,Staff training expense,2026-02-05 12:00:00
+transactions,405,TXN-100333,1511.88,DEBIT,Finance,BSE Clearing,9,1,0.268,0.181,0.083,0.026,0,NORMAL,Travel,Marketing expense,2025-10-14 10:00:00
+transactions,406,TXN-100029,6242.54,CREDIT,Treasury,ICICI Bank,18,0,0.181,0.219,0.259,0.422,0,NORMAL,IT Infrastructure,Insurance premium,2025-12-08 01:00:00
+transactions,407,TXN-100356,3288.79,CREDIT,Compliance,BSE Clearing,19,2,0.201,0.124,0.041,0.394,0,NORMAL,IT Infrastructure,Courier charges,2025-10-08 17:00:00
+transactions,408,TXN-100188,3816.41,DEBIT,Finance,Axis Bank,19,2,0.228,0.293,0.09,0.408,0,NORMAL,Operations,Cloud infrastructure billing,2025-11-19 04:00:00
+transactions,409,TXN-100352,1441.59,CREDIT,Finance,SBI,18,0,0.176,0.036,0.254,0.1,0,NORMAL,Personnel,Compliance audit fee,2026-02-02 05:00:00
+transactions,410,TXN-F200002,123916.58,DEBIT,Risk,Vendor A,22,4,0.924,0.939,0.895,0.81,1,FLAGGED,Operations,Duplicate payment detected,2026-02-13 16:00:00
+transactions,411,TXN-100431,7493.79,DEBIT,Compliance,HDFC Bank,9,1,0.137,0.285,0.124,0.329,0,NORMAL,Compliance,Staff training expense,2025-10-28 21:00:00
+transactions,412,TXN-100363,3437.84,DEBIT,IT,NSE Clearing,11,6,0.157,0.245,0.189,0.035,0,NORMAL,Personnel,Insurance premium,2026-03-29 16:00:00
+transactions,413,TXN-100260,916.42,DEBIT,Treasury,Client Corp X,19,4,0.299,0.389,0.268,0.263,0,NORMAL,Travel,Compliance audit fee,2025-11-21 01:00:00
+transactions,414,TXN-100178,9254.91,CREDIT,Risk,Client Corp X,19,6,0.219,0.153,0.214,0.335,0,NORMAL,IT Infrastructure,Legal retainer,2025-10-19 08:00:00
+transactions,415,TXN-100369,2825.65,DEBIT,Treasury,ICICI Bank,20,0,0.098,0.398,0.042,0.338,0,NORMAL,Operations,Regulatory filing fee,2025-12-01 05:00:00
+transactions,416,TXN-100384,1312.69,CREDIT,Treasury,Axis Bank,14,3,0.223,0.119,0.255,0.266,0,NORMAL,Personnel,Legal retainer,2025-11-27 14:00:00
+transactions,417,TXN-100394,1511.52,CREDIT,Risk,Vendor B,12,2,0.122,0.18,0.184,0.383,0,NORMAL,Travel,Courier charges,2025-12-10 06:00:00
+transactions,418,TXN-100130,1940.57,DEBIT,Compliance,HDFC Bank,12,2,0.143,0.113,0.296,0.258,0,NORMAL,IT Infrastructure,Legal retainer,2025-12-03 02:00:00
+transactions,419,TXN-100223,1071.05,CREDIT,Finance,SBI,15,0,0.139,0.173,0.268,0.171,0,NORMAL,Compliance,Travel reimbursement,2025-12-29 17:00:00
+transactions,420,TXN-100477,141.21,DEBIT,IT,Vendor B,12,2,0.211,0.354,0.021,0.198,0,NORMAL,Travel,Courier charges,2025-12-17 19:00:00
+transactions,421,TXN-100099,12504.0,DEBIT,Compliance,RBI Settlement,16,6,0.165,0.331,0.106,0.174,0,NORMAL,Personnel,Marketing expense,2025-10-05 07:00:00
+transactions,422,TXN-100083,12868.72,CREDIT,IT,Vendor A,10,0,0.111,0.285,0.115,0.128,0,NORMAL,Operations,Office supplies,2025-11-17 12:00:00
+transactions,423,TXN-100289,9577.37,CREDIT,Compliance,Vendor B,13,6,0.093,0.234,0.226,0.418,0,NORMAL,Operations,Staff training expense,2026-03-15 02:00:00
+transactions,424,TXN-F200027,17529.37,DEBIT,Treasury,Axis Bank,23,3,0.875,0.979,0.9,0.87,1,FLAGGED,Operations,Velocity breach — 18 transactions in 1 hour,2026-02-05 20:00:00
+transactions,425,TXN-100063,1334.78,DEBIT,IT,Vendor A,10,3,0.212,0.076,0.109,0.128,0,NORMAL,IT Infrastructure,Salary disbursement,2026-01-08 14:00:00
+transactions,426,TXN-100019,2412.64,DEBIT,Risk,Client Corp Y,13,0,0.245,0.213,0.069,0.403,0,NORMAL,IT Infrastructure,Vendor payment,2026-03-23 18:00:00
+transactions,427,TXN-F200020,35637.62,DEBIT,Treasury,Axis Bank,0,0,0.927,0.954,0.745,0.78,1,FLAGGED,Operations,Geographic anomaly — foreign IP detected,2025-12-08 06:00:00
+transactions,428,TXN-100453,1937.92,DEBIT,Compliance,Vendor A,19,4,0.089,0.138,0.212,0.372,0,NORMAL,Personnel,Regulatory filing fee,2025-12-19 19:00:00
+transactions,429,TXN-100301,2293.41,CREDIT,Risk,Client Corp Y,17,6,0.27,0.255,0.248,0.206,0,NORMAL,Personnel,Travel reimbursement,2026-03-01 10:00:00
+transactions,430,TXN-100328,2076.54,DEBIT,Finance,Kotak Bank,10,2,0.143,0.202,0.326,0.279,0,NORMAL,IT Infrastructure,Office supplies,2025-10-22 07:00:00
+transactions,431,TXN-100157,897.18,DEBIT,Compliance,ICICI Bank,16,4,0.221,0.056,0.058,0.057,0,NORMAL,IT Infrastructure,Staff training expense,2026-03-27 14:00:00
+transactions,432,TXN-F200012,45869.65,DEBIT,IT,Client Corp Y,3,5,0.839,0.971,0.75,0.846,1,FLAGGED,Operations,Unrecognized counterparty,2026-01-10 12:00:00
+transactions,433,TXN-100196,5519.02,DEBIT,Risk,Vendor B,17,2,0.205,0.387,0.263,0.223,0,NORMAL,Personnel,International wire transfer,2025-11-26 14:00:00
+transactions,434,TXN-100439,5286.08,CREDIT,Risk,Kotak Bank,19,6,0.219,0.384,0.295,0.306,0,NORMAL,Personnel,Legal retainer,2025-12-14 23:00:00
+transactions,435,TXN-100380,11810.7,DEBIT,Compliance,Client Corp X,9,6,0.071,0.148,0.145,0.104,0,NORMAL,IT Infrastructure,Insurance premium,2026-03-22 02:00:00
+transactions,436,TXN-F200013,270615.01,DEBIT,Risk,Kotak Bank,23,6,0.86,0.92,0.718,0.847,1,FLAGGED,Operations,Amount exceeds daily limit,2025-11-02 14:00:00
+transactions,437,TXN-100212,794.65,DEBIT,Risk,Client Corp X,20,4,0.165,0.086,0.279,0.235,0,NORMAL,IT Infrastructure,Staff training expense,2026-03-27 20:00:00
+transactions,438,TXN-100207,329.94,DEBIT,IT,Vendor A,9,5,0.166,0.156,0.088,0.364,0,NORMAL,Compliance,Vendor payment,2025-12-27 23:00:00
+transactions,439,TXN-100251,388.53,DEBIT,Risk,Client Corp X,15,1,0.28,0.335,0.174,0.291,0,NORMAL,Personnel,IT license renewal,2026-02-03 01:00:00
+transactions,440,TXN-100191,9970.53,CREDIT,Finance,Vendor B,18,4,0.106,0.238,0.207,0.17,0,NORMAL,Personnel,Insurance premium,2025-10-24 19:00:00
+transactions,441,TXN-100371,7338.46,DEBIT,Treasury,Kotak Bank,13,5,0.137,0.366,0.137,0.138,0,NORMAL,Operations,Office supplies,2026-03-07 08:00:00
+transactions,442,TXN-100373,411.07,DEBIT,Treasury,SBI,16,6,0.099,0.314,0.156,0.415,0,NORMAL,IT Infrastructure,Salary disbursement,2026-02-01 17:00:00
+transactions,443,TXN-100256,1265.31,CREDIT,IT,Vendor A,16,4,0.18,0.233,0.051,0.213,0,NORMAL,IT Infrastructure,Cloud infrastructure billing,2026-02-13 12:00:00
+transactions,444,TXN-100499,12677.99,DEBIT,Finance,Axis Bank,9,4,0.053,0.15,0.2,0.157,0,NORMAL,Personnel,Travel reimbursement,2026-01-09 12:00:00
+transactions,445,TXN-100006,9794.39,CREDIT,Finance,SBI,19,6,0.219,0.283,0.077,0.169,0,NORMAL,IT Infrastructure,Salary disbursement,2026-01-18 02:00:00
+transactions,446,TXN-100002,266.82,CREDIT,IT,Client Corp Y,18,0,0.065,0.022,0.3,0.308,0,NORMAL,Compliance,International wire transfer,2025-10-20 13:00:00
+transactions,447,TXN-100097,1534.81,DEBIT,Risk,Vendor A,13,5,0.129,0.257,0.295,0.31,0,NORMAL,Travel,Travel reimbursement,2025-11-22 02:00:00
+transactions,448,TXN-100482,3560.64,DEBIT,Treasury,NSE Clearing,13,0,0.269,0.28,0.278,0.037,0,NORMAL,Compliance,International wire transfer,2026-03-02 09:00:00
+transactions,449,TXN-100100,7104.01,DEBIT,Finance,Client Corp Y,17,0,0.196,0.203,0.189,0.034,0,NORMAL,Operations,Cloud infrastructure billing,2025-11-10 07:00:00
+transactions,450,TXN-100240,4531.03,DEBIT,Risk,HDFC Bank,12,6,0.237,0.038,0.175,0.095,0,NORMAL,Personnel,Courier charges,2026-03-08 06:00:00
+transactions,451,TXN-100366,1040.15,CREDIT,Treasury,Vendor B,20,3,0.125,0.013,0.231,0.13,0,NORMAL,IT Infrastructure,IT license renewal,2025-10-30 09:00:00
+transactions,452,TXN-100069,2503.37,CREDIT,IT,Vendor B,18,6,0.276,0.053,0.102,0.302,0,NORMAL,IT Infrastructure,Office supplies,2026-03-22 22:00:00
+transactions,453,TXN-100170,2229.43,DEBIT,Compliance,SBI,19,5,0.228,0.17,0.104,0.096,0,NORMAL,Travel,Courier charges,2026-03-28 04:00:00
+transactions,454,TXN-100036,405.68,DEBIT,IT,Vendor A,10,5,0.066,0.343,0.166,0.309,0,NORMAL,Operations,Regulatory filing fee,2025-11-08 07:00:00
+transactions,455,TXN-100479,1600.32,CREDIT,Treasury,Vendor B,20,1,0.027,0.298,0.343,0.196,0,NORMAL,Travel,Compliance audit fee,2026-03-03 05:00:00
+transactions,456,TXN-F200009,3093.85,DEBIT,Risk,SBI,1,4,0.801,0.952,0.879,0.923,1,FLAGGED,Operations,Geographic anomaly — foreign IP detected,2026-03-13 05:00:00
+transactions,457,TXN-100287,2211.62,CREDIT,Finance,RBI Settlement,14,6,0.25,0.306,0.298,0.039,0,NORMAL,Compliance,Cloud infrastructure billing,2025-11-30 13:00:00
+transactions,458,TXN-100192,329.19,CREDIT,Finance,RBI Settlement,10,3,0.21,0.139,0.178,0.206,0,NORMAL,Personnel,Regulatory filing fee,2025-11-27 13:00:00
+transactions,459,TXN-100145,1872.17,DEBIT,Finance,Kotak Bank,18,0,0.111,0.118,0.237,0.429,0,NORMAL,Personnel,Compliance audit fee,2026-01-05 11:00:00
+transactions,460,TXN-100232,7175.17,DEBIT,Risk,Vendor A,10,2,0.028,0.269,0.304,0.153,0,NORMAL,Compliance,Regulatory filing fee,2025-12-24 10:00:00
+transactions,461,TXN-100156,2615.46,CREDIT,Compliance,Client Corp Y,10,1,0.078,0.277,0.023,0.195,0,NORMAL,Travel,Office supplies,2025-10-07 17:00:00
+transactions,462,TXN-100237,3536.65,CREDIT,Finance,Client Corp X,19,6,0.169,0.115,0.082,0.04,0,NORMAL,IT Infrastructure,Travel reimbursement,2025-12-21 18:00:00
+transactions,463,TXN-100194,12660.92,CREDIT,IT,Axis Bank,8,0,0.174,0.222,0.35,0.218,0,NORMAL,IT Infrastructure,Vendor payment,2026-03-23 02:00:00
+transactions,464,TXN-100131,812.65,CREDIT,IT,Axis Bank,16,0,0.037,0.161,0.192,0.435,0,NORMAL,Compliance,Staff training expense,2025-11-03 00:00:00
+transactions,465,TXN-100089,775.24,CREDIT,Treasury,RBI Settlement,18,0,0.273,0.075,0.151,0.144,0,NORMAL,IT Infrastructure,Insurance premium,2026-01-12 00:00:00
+transactions,466,TXN-100372,3368.5,DEBIT,Treasury,Vendor B,20,0,0.067,0.136,0.124,0.382,0,NORMAL,Personnel,Travel reimbursement,2025-10-27 05:00:00
+transactions,467,TXN-100283,4429.28,DEBIT,Risk,SBI,10,2,0.235,0.03,0.122,0.331,0,NORMAL,Compliance,Travel reimbursement,2025-10-15 23:00:00
+transactions,468,TXN-100078,505.32,DEBIT,IT,SBI,15,6,0.101,0.083,0.298,0.283,0,NORMAL,Personnel,International wire transfer,2026-02-22 09:00:00
+transactions,469,TXN-100275,3858.1,DEBIT,Finance,ICICI Bank,19,3,0.238,0.062,0.299,0.216,0,NORMAL,Personnel,Cloud infrastructure billing,2025-12-18 19:00:00
+transactions,470,TXN-100304,471.96,CREDIT,Compliance,BSE Clearing,10,0,0.099,0.146,0.21,0.233,0,NORMAL,Compliance,Courier charges,2026-03-16 09:00:00
+transactions,471,TXN-100153,7900.46,DEBIT,Risk,Client Corp Y,13,1,0.107,0.05,0.186,0.145,0,NORMAL,Travel,Courier charges,2025-10-07 02:00:00
+transactions,472,TXN-100464,856.04,CREDIT,Compliance,Kotak Bank,9,0,0.052,0.049,0.075,0.073,0,NORMAL,Personnel,Legal retainer,2025-12-01 14:00:00
+transactions,473,TXN-100388,716.32,CREDIT,Compliance,BSE Clearing,8,5,0.029,0.227,0.304,0.143,0,NORMAL,IT Infrastructure,Regulatory filing fee,2025-10-11 18:00:00
+transactions,474,TXN-100042,2129.88,DEBIT,Risk,Client Corp Y,8,6,0.133,0.101,0.092,0.39,0,NORMAL,Travel,Cloud infrastructure billing,2025-10-12 11:00:00
+transactions,475,TXN-100437,609.31,CREDIT,Risk,Client Corp Y,8,3,0.168,0.175,0.124,0.038,0,NORMAL,Compliance,Regulatory filing fee,2026-01-08 06:00:00
+transactions,476,TXN-100218,2766.51,CREDIT,Risk,Client Corp Y,18,6,0.28,0.084,0.263,0.113,0,NORMAL,IT Infrastructure,Courier charges,2025-11-30 22:00:00
+transactions,477,TXN-100195,244.72,CREDIT,Risk,BSE Clearing,16,2,0.163,0.165,0.186,0.302,0,NORMAL,Operations,Office supplies,2026-02-11 23:00:00
+transactions,478,TXN-100390,3049.13,CREDIT,IT,NSE Clearing,17,6,0.209,0.309,0.114,0.037,0,NORMAL,Operations,International wire transfer,2025-11-23 08:00:00
+transactions,479,TXN-100010,9466.32,CREDIT,Treasury,Kotak Bank,11,0,0.198,0.225,0.061,0.143,0,NORMAL,Operations,Salary disbursement,2026-01-19 03:00:00
+transactions,480,TXN-100497,12486.54,DEBIT,Risk,ICICI Bank,12,6,0.144,0.147,0.213,0.215,0,NORMAL,Operations,Vendor payment,2025-11-23 15:00:00
+transactions,481,TXN-100406,662.64,DEBIT,IT,Axis Bank,15,0,0.129,0.365,0.15,0.44,0,NORMAL,Personnel,Travel reimbursement,2026-02-09 07:00:00
+transactions,482,TXN-100419,3171.39,DEBIT,Finance,Client Corp Y,15,1,0.234,0.069,0.302,0.299,0,NORMAL,Compliance,International wire transfer,2025-12-30 00:00:00
+transactions,483,TXN-100079,20551.85,CREDIT,Compliance,Client Corp X,15,6,0.136,0.338,0.181,0.046,0,NORMAL,Travel,Legal retainer,2026-03-15 09:00:00
+transactions,484,TXN-100389,211.26,CREDIT,Treasury,Vendor B,18,2,0.157,0.226,0.198,0.217,0,NORMAL,Operations,Courier charges,2026-02-25 00:00:00
+transactions,485,TXN-100221,1666.54,DEBIT,Treasury,Vendor A,20,1,0.138,0.376,0.031,0.163,0,NORMAL,IT Infrastructure,Regulatory filing fee,2025-12-02 10:00:00
+transactions,486,TXN-100376,7019.73,DEBIT,Finance,SBI,11,3,0.056,0.041,0.248,0.355,0,NORMAL,Travel,International wire transfer,2025-11-13 22:00:00
+transactions,487,TXN-100312,8998.83,CREDIT,Risk,Kotak Bank,18,0,0.055,0.015,0.234,0.073,0,NORMAL,Compliance,Office supplies,2026-02-09 06:00:00
+transactions,488,TXN-100258,7487.87,DEBIT,IT,Client Corp X,12,5,0.03,0.325,0.146,0.353,0,NORMAL,Personnel,Vendor payment,2026-03-14 16:00:00
+transactions,489,TXN-100216,29482.6,CREDIT,Compliance,Vendor B,8,6,0.155,0.111,0.146,0.357,0,NORMAL,IT Infrastructure,Office supplies,2026-03-01 03:00:00
+transactions,490,TXN-100225,788.06,CREDIT,Compliance,Kotak Bank,12,5,0.177,0.231,0.151,0.314,0,NORMAL,Travel,Compliance audit fee,2025-10-04 07:00:00
+transactions,491,TXN-F200019,35577.87,DEBIT,Treasury,HDFC Bank,3,2,0.919,0.975,0.801,0.846,1,FLAGGED,Operations,Geographic anomaly — foreign IP detected,2025-11-05 02:00:00
+transactions,492,TXN-100085,3706.93,CREDIT,Compliance,BSE Clearing,9,1,0.197,0.353,0.051,0.237,0,NORMAL,Personnel,Marketing expense,2025-11-18 12:00:00
+transactions,493,TXN-100193,546.32,CREDIT,Risk,Vendor A,11,4,0.094,0.356,0.045,0.043,0,NORMAL,Travel,Courier charges,2025-11-07 03:00:00
+transactions,494,TXN-100203,435.22,CREDIT,Risk,Client Corp Y,18,1,0.116,0.187,0.215,0.111,0,NORMAL,Compliance,Cloud infrastructure billing,2025-11-18 17:00:00
+transactions,495,TXN-100184,4150.97,DEBIT,Compliance,ICICI Bank,11,4,0.171,0.284,0.342,0.351,0,NORMAL,Travel,Marketing expense,2025-10-03 12:00:00
+transactions,496,TXN-100486,1499.31,CREDIT,Finance,Vendor B,16,6,0.237,0.067,0.122,0.161,0,NORMAL,Personnel,International wire transfer,2025-11-16 23:00:00
+transactions,497,TXN-100040,2316.28,DEBIT,Treasury,HDFC Bank,12,1,0.15,0.29,0.16,0.177,0,NORMAL,IT Infrastructure,Compliance audit fee,2026-01-27 16:00:00
+transactions,498,TXN-100246,611.8,DEBIT,Finance,HDFC Bank,15,4,0.218,0.228,0.199,0.226,0,NORMAL,Operations,Cloud infrastructure billing,2025-12-05 20:00:00
+transactions,499,TXN-100400,2520.92,CREDIT,Compliance,Client Corp X,8,2,0.077,0.116,0.03,0.357,0,NORMAL,Personnel,Office supplies,2026-01-14 23:00:00
+transactions,500,TXN-100441,2101.13,DEBIT,Treasury,RBI Settlement,14,5,0.052,0.098,0.205,0.224,0,NORMAL,Personnel,Legal retainer,2025-12-20 02:00:00
+transactions,501,TXN-100139,3094.48,CREDIT,IT,NSE Clearing,10,3,0.239,0.214,0.208,0.086,0,NORMAL,IT Infrastructure,Courier charges,2026-03-26 07:00:00
+transactions,502,TXN-100103,567.35,CREDIT,Finance,RBI Settlement,9,5,0.175,0.013,0.086,0.258,0,NORMAL,Personnel,Marketing expense,2025-10-18 23:00:00
+transactions,503,TXN-100325,979.9,CREDIT,Risk,HDFC Bank,8,0,0.193,0.032,0.216,0.403,0,NORMAL,IT Infrastructure,Staff training expense,2026-03-02 05:00:00
+transactions,504,TXN-100495,973.7,CREDIT,Compliance,Vendor A,15,3,0.07,0.288,0.193,0.223,0,NORMAL,Compliance,Regulatory filing fee,2025-10-23 03:00:00
+transactions,505,TXN-100229,1751.15,CREDIT,IT,Client Corp X,14,4,0.096,0.184,0.305,0.17,0,NORMAL,Operations,IT license renewal,2026-01-16 00:00:00
+transactions,506,TXN-100295,1438.39,CREDIT,Finance,Client Corp Y,8,1,0.096,0.044,0.309,0.173,0,NORMAL,Personnel,Compliance audit fee,2026-02-10 23:00:00
+transactions,507,TXN-100146,3123.98,DEBIT,IT,NSE Clearing,18,4,0.109,0.065,0.028,0.229,0,NORMAL,Personnel,Travel reimbursement,2025-11-21 04:00:00
+transactions,508,TXN-100155,3013.56,DEBIT,Compliance,Client Corp X,12,2,0.236,0.253,0.216,0.031,0,NORMAL,Travel,Office supplies,2025-12-17 23:00:00
+transactions,509,TXN-100127,6249.87,DEBIT,IT,NSE Clearing,10,5,0.035,0.139,0.342,0.19,0,NORMAL,Operations,Marketing expense,2026-03-14 18:00:00
+transactions,510,TXN-100310,4763.85,DEBIT,Finance,HDFC Bank,13,0,0.272,0.387,0.02,0.256,0,NORMAL,Personnel,Salary disbursement,2026-01-26 12:00:00
+transactions,511,TXN-100090,2821.29,DEBIT,IT,Client Corp X,15,5,0.023,0.281,0.29,0.445,0,NORMAL,Compliance,Marketing expense,2025-11-01 03:00:00
+transactions,512,TXN-100434,1178.17,DEBIT,Risk,HDFC Bank,11,2,0.155,0.067,0.1,0.381,0,NORMAL,Operations,Compliance audit fee,2025-11-12 16:00:00
+transactions,513,TXN-100250,905.29,DEBIT,Treasury,Vendor B,18,5,0.254,0.267,0.194,0.319,0,NORMAL,Personnel,International wire transfer,2025-10-11 16:00:00
+transactions,514,TXN-100202,3157.76,DEBIT,Finance,ICICI Bank,11,0,0.146,0.397,0.306,0.085,0,NORMAL,Compliance,Staff training expense,2025-10-20 02:00:00
+transactions,515,TXN-100168,1983.29,DEBIT,Treasury,Vendor B,17,6,0.199,0.357,0.206,0.298,0,NORMAL,Compliance,Vendor payment,2026-02-15 16:00:00
+transactions,516,TXN-100318,2875.75,DEBIT,Finance,Kotak Bank,10,1,0.192,0.117,0.105,0.336,0,NORMAL,Operations,Cloud infrastructure billing,2026-01-06 21:00:00
+transactions,517,TXN-100478,696.13,CREDIT,Compliance,RBI Settlement,16,0,0.233,0.355,0.094,0.132,0,NORMAL,Compliance,IT license renewal,2026-01-19 06:00:00
+transactions,518,TXN-100436,3713.31,CREDIT,Treasury,RBI Settlement,8,1,0.049,0.341,0.162,0.193,0,NORMAL,Compliance,Marketing expense,2026-03-03 10:00:00
+transactions,519,TXN-100080,1652.03,CREDIT,Risk,BSE Clearing,17,0,0.228,0.309,0.201,0.06,0,NORMAL,Travel,Travel reimbursement,2025-12-15 06:00:00
+transactions,520,TXN-100241,6435.69,DEBIT,Compliance,BSE Clearing,11,6,0.227,0.023,0.172,0.349,0,NORMAL,Operations,Office supplies,2026-02-08 05:00:00
+transactions,521,TXN-F200024,12791.39,DEBIT,Compliance,Client Corp X,23,4,0.755,0.817,0.906,0.815,1,FLAGGED,Operations,Amount exceeds daily limit,2025-11-28 12:00:00
+transactions,522,TXN-100177,9297.16,DEBIT,IT,Client Corp Y,12,1,0.214,0.028,0.146,0.193,0,NORMAL,Personnel,IT license renewal,2025-12-16 13:00:00
+transactions,523,TXN-100093,10574.79,CREDIT,Finance,NSE Clearing,13,6,0.242,0.107,0.233,0.119,0,NORMAL,Operations,Staff training expense,2025-12-14 03:00:00
+transactions,524,TXN-100128,4772.17,DEBIT,Treasury,NSE Clearing,17,1,0.174,0.201,0.038,0.012,0,NORMAL,Travel,Travel reimbursement,2025-12-30 13:00:00
+transactions,525,TXN-100209,665.08,CREDIT,Finance,Kotak Bank,17,5,0.116,0.285,0.263,0.386,0,NORMAL,Travel,Marketing expense,2026-03-14 16:00:00
+transactions,526,TXN-100144,2675.88,CREDIT,IT,Vendor B,14,2,0.184,0.013,0.35,0.435,0,NORMAL,Personnel,IT license renewal,2026-01-28 00:00:00
+transactions,527,TXN-100053,2475.94,CREDIT,IT,Kotak Bank,8,0,0.161,0.282,0.162,0.423,0,NORMAL,IT Infrastructure,Salary disbursement,2026-03-16 12:00:00
+transactions,528,TXN-100197,6006.83,CREDIT,Finance,Axis Bank,8,6,0.207,0.212,0.281,0.181,0,NORMAL,Compliance,International wire transfer,2025-12-14 16:00:00
+transactions,529,TXN-100071,2481.63,DEBIT,Finance,HDFC Bank,15,0,0.049,0.172,0.337,0.061,0,NORMAL,IT Infrastructure,Vendor payment,2025-12-15 10:00:00
+transactions,530,TXN-F200003,33114.66,DEBIT,Compliance,Axis Bank,3,6,0.837,0.897,0.801,0.934,1,FLAGGED,Operations,Unrecognized counterparty,2026-01-25 06:00:00
+=== CASH_FLOW (365 rows) ===,,,,,,,,,,,,,,,,,
+cash_flow,1,,,,,,,,,,,,,,,,
+cash_flow,2,,,,,,,,,,,,,,,,
+cash_flow,3,,,,,,,,,,,,,,,,
+cash_flow,4,,,,,,,,,,,,,,,,
+cash_flow,5,,,,,,,,,,,,,,,,
+cash_flow,6,,,,,,,,,,,,,,,,
+cash_flow,7,,,,,,,,,,,,,,,,
+cash_flow,8,,,,,,,,,,,,,,,,
+cash_flow,9,,,,,,,,,,,,,,,,
+cash_flow,10,,,,,,,,,,,,,,,,
+cash_flow,11,,,,,,,,,,,,,,,,
+cash_flow,12,,,,,,,,,,,,,,,,
+cash_flow,13,,,,,,,,,,,,,,,,
+cash_flow,14,,,,,,,,,,,,,,,,
+cash_flow,15,,,,,,,,,,,,,,,,
+cash_flow,16,,,,,,,,,,,,,,,,
+cash_flow,17,,,,,,,,,,,,,,,,
+cash_flow,18,,,,,,,,,,,,,,,,
+cash_flow,19,,,,,,,,,,,,,,,,
+cash_flow,20,,,,,,,,,,,,,,,,
+cash_flow,21,,,,,,,,,,,,,,,,
+cash_flow,22,,,,,,,,,,,,,,,,
+cash_flow,23,,,,,,,,,,,,,,,,
+cash_flow,24,,,,,,,,,,,,,,,,
+cash_flow,25,,,,,,,,,,,,,,,,
+cash_flow,26,,,,,,,,,,,,,,,,
+cash_flow,27,,,,,,,,,,,,,,,,
+cash_flow,28,,,,,,,,,,,,,,,,
+cash_flow,29,,,,,,,,,,,,,,,,
+cash_flow,30,,,,,,,,,,,,,,,,
+cash_flow,31,,,,,,,,,,,,,,,,
+cash_flow,32,,,,,,,,,,,,,,,,
+cash_flow,33,,,,,,,,,,,,,,,,
+cash_flow,34,,,,,,,,,,,,,,,,
+cash_flow,35,,,,,,,,,,,,,,,,
+cash_flow,36,,,,,,,,,,,,,,,,
+cash_flow,37,,,,,,,,,,,,,,,,
+cash_flow,38,,,,,,,,,,,,,,,,
+cash_flow,39,,,,,,,,,,,,,,,,
+cash_flow,40,,,,,,,,,,,,,,,,
+cash_flow,41,,,,,,,,,,,,,,,,
+cash_flow,42,,,,,,,,,,,,,,,,
+cash_flow,43,,,,,,,,,,,,,,,,
+cash_flow,44,,,,,,,,,,,,,,,,
+cash_flow,45,,,,,,,,,,,,,,,,
+cash_flow,46,,,,,,,,,,,,,,,,
+cash_flow,47,,,,,,,,,,,,,,,,
+cash_flow,48,,,,,,,,,,,,,,,,
+cash_flow,49,,,,,,,,,,,,,,,,
+cash_flow,50,,,,,,,,,,,,,,,,
+cash_flow,51,,,,,,,,,,,,,,,,
+cash_flow,52,,,,,,,,,,,,,,,,
+cash_flow,53,,,,,,,,,,,,,,,,
+cash_flow,54,,,,,,,,,,,,,,,,
+cash_flow,55,,,,,,,,,,,,,,,,
+cash_flow,56,,,,,,,,,,,,,,,,
+cash_flow,57,,,,,,,,,,,,,,,,
+cash_flow,58,,,,,,,,,,,,,,,,
+cash_flow,59,,,,,,,,,,,,,,,,
+cash_flow,60,,,,,,,,,,,,,,,,
+cash_flow,61,,,,,,,,,,,,,,,,
+cash_flow,62,,,,,,,,,,,,,,,,
+cash_flow,63,,,,,,,,,,,,,,,,
+cash_flow,64,,,,,,,,,,,,,,,,
+cash_flow,65,,,,,,,,,,,,,,,,
+cash_flow,66,,,,,,,,,,,,,,,,
+cash_flow,67,,,,,,,,,,,,,,,,
+cash_flow,68,,,,,,,,,,,,,,,,
+cash_flow,69,,,,,,,,,,,,,,,,
+cash_flow,70,,,,,,,,,,,,,,,,
+cash_flow,71,,,,,,,,,,,,,,,,
+cash_flow,72,,,,,,,,,,,,,,,,
+cash_flow,73,,,,,,,,,,,,,,,,
+cash_flow,74,,,,,,,,,,,,,,,,
+cash_flow,75,,,,,,,,,,,,,,,,
+cash_flow,76,,,,,,,,,,,,,,,,
+cash_flow,77,,,,,,,,,,,,,,,,
+cash_flow,78,,,,,,,,,,,,,,,,
+cash_flow,79,,,,,,,,,,,,,,,,
+cash_flow,80,,,,,,,,,,,,,,,,
+cash_flow,81,,,,,,,,,,,,,,,,
+cash_flow,82,,,,,,,,,,,,,,,,
+cash_flow,83,,,,,,,,,,,,,,,,
+cash_flow,84,,,,,,,,,,,,,,,,
+cash_flow,85,,,,,,,,,,,,,,,,
+cash_flow,86,,,,,,,,,,,,,,,,
+cash_flow,87,,,,,,,,,,,,,,,,
+cash_flow,88,,,,,,,,,,,,,,,,
+cash_flow,89,,,,,,,,,,,,,,,,
+cash_flow,90,,,,,,,,,,,,,,,,
+cash_flow,91,,,,,,,,,,,,,,,,
+cash_flow,92,,,,,,,,,,,,,,,,
+cash_flow,93,,,,,,,,,,,,,,,,
+cash_flow,94,,,,,,,,,,,,,,,,
+cash_flow,95,,,,,,,,,,,,,,,,
+cash_flow,96,,,,,,,,,,,,,,,,
+cash_flow,97,,,,,,,,,,,,,,,,
+cash_flow,98,,,,,,,,,,,,,,,,
+cash_flow,99,,,,,,,,,,,,,,,,
+cash_flow,100,,,,,,,,,,,,,,,,
+cash_flow,101,,,,,,,,,,,,,,,,
+cash_flow,102,,,,,,,,,,,,,,,,
+cash_flow,103,,,,,,,,,,,,,,,,
+cash_flow,104,,,,,,,,,,,,,,,,
+cash_flow,105,,,,,,,,,,,,,,,,
+cash_flow,106,,,,,,,,,,,,,,,,
+cash_flow,107,,,,,,,,,,,,,,,,
+cash_flow,108,,,,,,,,,,,,,,,,
+cash_flow,109,,,,,,,,,,,,,,,,
+cash_flow,110,,,,,,,,,,,,,,,,
+cash_flow,111,,,,,,,,,,,,,,,,
+cash_flow,112,,,,,,,,,,,,,,,,
+cash_flow,113,,,,,,,,,,,,,,,,
+cash_flow,114,,,,,,,,,,,,,,,,
+cash_flow,115,,,,,,,,,,,,,,,,
+cash_flow,116,,,,,,,,,,,,,,,,
+cash_flow,117,,,,,,,,,,,,,,,,
+cash_flow,118,,,,,,,,,,,,,,,,
+cash_flow,119,,,,,,,,,,,,,,,,
+cash_flow,120,,,,,,,,,,,,,,,,
+cash_flow,121,,,,,,,,,,,,,,,,
+cash_flow,122,,,,,,,,,,,,,,,,
+cash_flow,123,,,,,,,,,,,,,,,,
+cash_flow,124,,,,,,,,,,,,,,,,
+cash_flow,125,,,,,,,,,,,,,,,,
+cash_flow,126,,,,,,,,,,,,,,,,
+cash_flow,127,,,,,,,,,,,,,,,,
+cash_flow,128,,,,,,,,,,,,,,,,
+cash_flow,129,,,,,,,,,,,,,,,,
+cash_flow,130,,,,,,,,,,,,,,,,
+cash_flow,131,,,,,,,,,,,,,,,,
+cash_flow,132,,,,,,,,,,,,,,,,
+cash_flow,133,,,,,,,,,,,,,,,,
+cash_flow,134,,,,,,,,,,,,,,,,
+cash_flow,135,,,,,,,,,,,,,,,,
+cash_flow,136,,,,,,,,,,,,,,,,
+cash_flow,137,,,,,,,,,,,,,,,,
+cash_flow,138,,,,,,,,,,,,,,,,
+cash_flow,139,,,,,,,,,,,,,,,,
+cash_flow,140,,,,,,,,,,,,,,,,
+cash_flow,141,,,,,,,,,,,,,,,,
+cash_flow,142,,,,,,,,,,,,,,,,
+cash_flow,143,,,,,,,,,,,,,,,,
+cash_flow,144,,,,,,,,,,,,,,,,
+cash_flow,145,,,,,,,,,,,,,,,,
+cash_flow,146,,,,,,,,,,,,,,,,
+cash_flow,147,,,,,,,,,,,,,,,,
+cash_flow,148,,,,,,,,,,,,,,,,
+cash_flow,149,,,,,,,,,,,,,,,,
+cash_flow,150,,,,,,,,,,,,,,,,
+cash_flow,151,,,,,,,,,,,,,,,,
+cash_flow,152,,,,,,,,,,,,,,,,
+cash_flow,153,,,,,,,,,,,,,,,,
+cash_flow,154,,,,,,,,,,,,,,,,
+cash_flow,155,,,,,,,,,,,,,,,,
+cash_flow,156,,,,,,,,,,,,,,,,
+cash_flow,157,,,,,,,,,,,,,,,,
+cash_flow,158,,,,,,,,,,,,,,,,
+cash_flow,159,,,,,,,,,,,,,,,,
+cash_flow,160,,,,,,,,,,,,,,,,
+cash_flow,161,,,,,,,,,,,,,,,,
+cash_flow,162,,,,,,,,,,,,,,,,
+cash_flow,163,,,,,,,,,,,,,,,,
+cash_flow,164,,,,,,,,,,,,,,,,
+cash_flow,165,,,,,,,,,,,,,,,,
+cash_flow,166,,,,,,,,,,,,,,,,
+cash_flow,167,,,,,,,,,,,,,,,,
+cash_flow,168,,,,,,,,,,,,,,,,
+cash_flow,169,,,,,,,,,,,,,,,,
+cash_flow,170,,,,,,,,,,,,,,,,
+cash_flow,171,,,,,,,,,,,,,,,,
+cash_flow,172,,,,,,,,,,,,,,,,
+cash_flow,173,,,,,,,,,,,,,,,,
+cash_flow,174,,,,,,,,,,,,,,,,
+cash_flow,175,,,,,,,,,,,,,,,,
+cash_flow,176,,,,,,,,,,,,,,,,
+cash_flow,177,,,,,,,,,,,,,,,,
+cash_flow,178,,,,,,,,,,,,,,,,
+cash_flow,179,,,,,,,,,,,,,,,,
+cash_flow,180,,,,,,,,,,,,,,,,
+cash_flow,181,,,,,,,,,,,,,,,,
+cash_flow,182,,,,,,,,,,,,,,,,
+cash_flow,183,,,,,,,,,,,,,,,,
+cash_flow,184,,,,,,,,,,,,,,,,
+cash_flow,185,,,,,,,,,,,,,,,,
+cash_flow,186,,,,,,,,,,,,,,,,
+cash_flow,187,,,,,,,,,,,,,,,,
+cash_flow,188,,,,,,,,,,,,,,,,
+cash_flow,189,,,,,,,,,,,,,,,,
+cash_flow,190,,,,,,,,,,,,,,,,
+cash_flow,191,,,,,,,,,,,,,,,,
+cash_flow,192,,,,,,,,,,,,,,,,
+cash_flow,193,,,,,,,,,,,,,,,,
+cash_flow,194,,,,,,,,,,,,,,,,
+cash_flow,195,,,,,,,,,,,,,,,,
+cash_flow,196,,,,,,,,,,,,,,,,
+cash_flow,197,,,,,,,,,,,,,,,,
+cash_flow,198,,,,,,,,,,,,,,,,
+cash_flow,199,,,,,,,,,,,,,,,,
+cash_flow,200,,,,,,,,,,,,,,,,
+cash_flow,201,,,,,,,,,,,,,,,,
+cash_flow,202,,,,,,,,,,,,,,,,
+cash_flow,203,,,,,,,,,,,,,,,,
+cash_flow,204,,,,,,,,,,,,,,,,
+cash_flow,205,,,,,,,,,,,,,,,,
+cash_flow,206,,,,,,,,,,,,,,,,
+cash_flow,207,,,,,,,,,,,,,,,,
+cash_flow,208,,,,,,,,,,,,,,,,
+cash_flow,209,,,,,,,,,,,,,,,,
+cash_flow,210,,,,,,,,,,,,,,,,
+cash_flow,211,,,,,,,,,,,,,,,,
+cash_flow,212,,,,,,,,,,,,,,,,
+cash_flow,213,,,,,,,,,,,,,,,,
+cash_flow,214,,,,,,,,,,,,,,,,
+cash_flow,215,,,,,,,,,,,,,,,,
+cash_flow,216,,,,,,,,,,,,,,,,
+cash_flow,217,,,,,,,,,,,,,,,,
+cash_flow,218,,,,,,,,,,,,,,,,
+cash_flow,219,,,,,,,,,,,,,,,,
+cash_flow,220,,,,,,,,,,,,,,,,
+cash_flow,221,,,,,,,,,,,,,,,,
+cash_flow,222,,,,,,,,,,,,,,,,
+cash_flow,223,,,,,,,,,,,,,,,,
+cash_flow,224,,,,,,,,,,,,,,,,
+cash_flow,225,,,,,,,,,,,,,,,,
+cash_flow,226,,,,,,,,,,,,,,,,
+cash_flow,227,,,,,,,,,,,,,,,,
+cash_flow,228,,,,,,,,,,,,,,,,
+cash_flow,229,,,,,,,,,,,,,,,,
+cash_flow,230,,,,,,,,,,,,,,,,
+cash_flow,231,,,,,,,,,,,,,,,,
+cash_flow,232,,,,,,,,,,,,,,,,
+cash_flow,233,,,,,,,,,,,,,,,,
+cash_flow,234,,,,,,,,,,,,,,,,
+cash_flow,235,,,,,,,,,,,,,,,,
+cash_flow,236,,,,,,,,,,,,,,,,
+cash_flow,237,,,,,,,,,,,,,,,,
+cash_flow,238,,,,,,,,,,,,,,,,
+cash_flow,239,,,,,,,,,,,,,,,,
+cash_flow,240,,,,,,,,,,,,,,,,
+cash_flow,241,,,,,,,,,,,,,,,,
+cash_flow,242,,,,,,,,,,,,,,,,
+cash_flow,243,,,,,,,,,,,,,,,,
+cash_flow,244,,,,,,,,,,,,,,,,
+cash_flow,245,,,,,,,,,,,,,,,,
+cash_flow,246,,,,,,,,,,,,,,,,
+cash_flow,247,,,,,,,,,,,,,,,,
+cash_flow,248,,,,,,,,,,,,,,,,
+cash_flow,249,,,,,,,,,,,,,,,,
+cash_flow,250,,,,,,,,,,,,,,,,
+cash_flow,251,,,,,,,,,,,,,,,,
+cash_flow,252,,,,,,,,,,,,,,,,
+cash_flow,253,,,,,,,,,,,,,,,,
+cash_flow,254,,,,,,,,,,,,,,,,
+cash_flow,255,,,,,,,,,,,,,,,,
+cash_flow,256,,,,,,,,,,,,,,,,
+cash_flow,257,,,,,,,,,,,,,,,,
+cash_flow,258,,,,,,,,,,,,,,,,
+cash_flow,259,,,,,,,,,,,,,,,,
+cash_flow,260,,,,,,,,,,,,,,,,
+cash_flow,261,,,,,,,,,,,,,,,,
+cash_flow,262,,,,,,,,,,,,,,,,
+cash_flow,263,,,,,,,,,,,,,,,,
+cash_flow,264,,,,,,,,,,,,,,,,
+cash_flow,265,,,,,,,,,,,,,,,,
+cash_flow,266,,,,,,,,,,,,,,,,
+cash_flow,267,,,,,,,,,,,,,,,,
+cash_flow,268,,,,,,,,,,,,,,,,
+cash_flow,269,,,,,,,,,,,,,,,,
+cash_flow,270,,,,,,,,,,,,,,,,
+cash_flow,271,,,,,,,,,,,,,,,,
+cash_flow,272,,,,,,,,,,,,,,,,
+cash_flow,273,,,,,,,,,,,,,,,,
+cash_flow,274,,,,,,,,,,,,,,,,
+cash_flow,275,,,,,,,,,,,,,,,,
+cash_flow,276,,,,,,,,,,,,,,,,
+cash_flow,277,,,,,,,,,,,,,,,,
+cash_flow,278,,,,,,,,,,,,,,,,
+cash_flow,279,,,,,,,,,,,,,,,,
+cash_flow,280,,,,,,,,,,,,,,,,
+cash_flow,281,,,,,,,,,,,,,,,,
+cash_flow,282,,,,,,,,,,,,,,,,
+cash_flow,283,,,,,,,,,,,,,,,,
+cash_flow,284,,,,,,,,,,,,,,,,
+cash_flow,285,,,,,,,,,,,,,,,,
+cash_flow,286,,,,,,,,,,,,,,,,
+cash_flow,287,,,,,,,,,,,,,,,,
+cash_flow,288,,,,,,,,,,,,,,,,
+cash_flow,289,,,,,,,,,,,,,,,,
+cash_flow,290,,,,,,,,,,,,,,,,
+cash_flow,291,,,,,,,,,,,,,,,,
+cash_flow,292,,,,,,,,,,,,,,,,
+cash_flow,293,,,,,,,,,,,,,,,,
+cash_flow,294,,,,,,,,,,,,,,,,
+cash_flow,295,,,,,,,,,,,,,,,,
+cash_flow,296,,,,,,,,,,,,,,,,
+cash_flow,297,,,,,,,,,,,,,,,,
+cash_flow,298,,,,,,,,,,,,,,,,
+cash_flow,299,,,,,,,,,,,,,,,,
+cash_flow,300,,,,,,,,,,,,,,,,
+cash_flow,301,,,,,,,,,,,,,,,,
+cash_flow,302,,,,,,,,,,,,,,,,
+cash_flow,303,,,,,,,,,,,,,,,,
+cash_flow,304,,,,,,,,,,,,,,,,
+cash_flow,305,,,,,,,,,,,,,,,,
+cash_flow,306,,,,,,,,,,,,,,,,
+cash_flow,307,,,,,,,,,,,,,,,,
+cash_flow,308,,,,,,,,,,,,,,,,
+cash_flow,309,,,,,,,,,,,,,,,,
+cash_flow,310,,,,,,,,,,,,,,,,
+cash_flow,311,,,,,,,,,,,,,,,,
+cash_flow,312,,,,,,,,,,,,,,,,
+cash_flow,313,,,,,,,,,,,,,,,,
+cash_flow,314,,,,,,,,,,,,,,,,
+cash_flow,315,,,,,,,,,,,,,,,,
+cash_flow,316,,,,,,,,,,,,,,,,
+cash_flow,317,,,,,,,,,,,,,,,,
+cash_flow,318,,,,,,,,,,,,,,,,
+cash_flow,319,,,,,,,,,,,,,,,,
+cash_flow,320,,,,,,,,,,,,,,,,
+cash_flow,321,,,,,,,,,,,,,,,,
+cash_flow,322,,,,,,,,,,,,,,,,
+cash_flow,323,,,,,,,,,,,,,,,,
+cash_flow,324,,,,,,,,,,,,,,,,
+cash_flow,325,,,,,,,,,,,,,,,,
+cash_flow,326,,,,,,,,,,,,,,,,
+cash_flow,327,,,,,,,,,,,,,,,,
+cash_flow,328,,,,,,,,,,,,,,,,
+cash_flow,329,,,,,,,,,,,,,,,,
+cash_flow,330,,,,,,,,,,,,,,,,
+cash_flow,331,,,,,,,,,,,,,,,,
+cash_flow,332,,,,,,,,,,,,,,,,
+cash_flow,333,,,,,,,,,,,,,,,,
+cash_flow,334,,,,,,,,,,,,,,,,
+cash_flow,335,,,,,,,,,,,,,,,,
+cash_flow,336,,,,,,,,,,,,,,,,
+cash_flow,337,,,,,,,,,,,,,,,,
+cash_flow,338,,,,,,,,,,,,,,,,
+cash_flow,339,,,,,,,,,,,,,,,,
+cash_flow,340,,,,,,,,,,,,,,,,
+cash_flow,341,,,,,,,,,,,,,,,,
+cash_flow,342,,,,,,,,,,,,,,,,
+cash_flow,343,,,,,,,,,,,,,,,,
+cash_flow,344,,,,,,,,,,,,,,,,
+cash_flow,345,,,,,,,,,,,,,,,,
+cash_flow,346,,,,,,,,,,,,,,,,
+cash_flow,347,,,,,,,,,,,,,,,,
+cash_flow,348,,,,,,,,,,,,,,,,
+cash_flow,349,,,,,,,,,,,,,,,,
+cash_flow,350,,,,,,,,,,,,,,,,
+cash_flow,351,,,,,,,,,,,,,,,,
+cash_flow,352,,,,,,,,,,,,,,,,
+cash_flow,353,,,,,,,,,,,,,,,,
+cash_flow,354,,,,,,,,,,,,,,,,
+cash_flow,355,,,,,,,,,,,,,,,,
+cash_flow,356,,,,,,,,,,,,,,,,
+cash_flow,357,,,,,,,,,,,,,,,,
+cash_flow,358,,,,,,,,,,,,,,,,
+cash_flow,359,,,,,,,,,,,,,,,,
+cash_flow,360,,,,,,,,,,,,,,,,
+cash_flow,361,,,,,,,,,,,,,,,,
+cash_flow,362,,,,,,,,,,,,,,,,
+cash_flow,363,,,,,,,,,,,,,,,,
+cash_flow,364,,,,,,,,,,,,,,,,
+cash_flow,365,,,,,,,,,,,,,,,,
+=== FRAUD_ALERTS (20 rows) ===,,,,,,,,,,,,,,,,,
+fraud_alerts,1,TXN-F200029,43897.88,,,,,,,,,0.788,,REVIEW,,High-value debit at 02:14 outside normal operating hours,2025-10-29 04:00:00
+fraud_alerts,2,TXN-F200001,15205.49,,,,,,,,,0.823,,RESOLVED,,Transaction exceeds configured daily transaction limit,2026-03-13 16:00:00
+fraud_alerts,3,TXN-F200026,125485.79,,,,,,,,,0.99,,OPEN,,Transaction exceeds configured daily transaction limit,2026-03-15 06:00:00
+fraud_alerts,4,TXN-F200016,37252.58,,,,,,,,,0.775,,REVIEW,,Transaction exceeds configured daily transaction limit,2026-01-20 00:00:00
+fraud_alerts,5,TXN-F200023,31218.21,,,,,,,,,0.888,,OPEN,,Counterparty not in approved vendor list,2026-02-12 09:00:00
+fraud_alerts,6,TXN-F200004,57014.56,,,,,,,,,0.933,,RESOLVED,,Counterparty not in approved vendor list,2025-11-12 08:00:00
+fraud_alerts,7,TXN-F200000,11616.6,,,,,,,,,0.761,,OPEN,,Transaction originated from high-risk geographic zone,2025-12-01 10:00:00
+fraud_alerts,8,TXN-F200025,24569.1,,,,,,,,,0.91,,OPEN,,Same amount to same counterparty within 30 minutes,2025-12-10 09:00:00
+fraud_alerts,9,TXN-F200018,7880.48,,,,,,,,,0.985,,RESOLVED,,18 transactions in under 60 minutes — velocity threshold breached,2025-10-29 21:00:00
+fraud_alerts,10,TXN-F200011,32320.47,,,,,,,,,0.985,,OPEN,,Counterparty not in approved vendor list,2026-02-22 09:00:00
+fraud_alerts,11,TXN-F200021,24030.89,,,,,,,,,0.893,,OPEN,,Transaction exceeds configured daily transaction limit,2025-11-17 17:00:00
+fraud_alerts,12,TXN-F200017,1685578.91,,,,,,,,,0.899,,OPEN,,Transaction exceeds configured daily transaction limit,2026-01-29 04:00:00
+fraud_alerts,13,TXN-F200006,188472.51,,,,,,,,,0.815,,OPEN,,Counterparty not in approved vendor list,2025-10-16 06:00:00
+fraud_alerts,14,TXN-F200014,5097.35,,,,,,,,,0.898,,OPEN,,Transaction originated from high-risk geographic zone,2025-11-15 19:00:00
+fraud_alerts,15,TXN-F200007,42919.89,,,,,,,,,0.777,,RESOLVED,,Transaction originated from high-risk geographic zone,2026-02-22 01:00:00
+fraud_alerts,16,TXN-F200008,4788.04,,,,,,,,,0.865,,OPEN,,High-value debit at 02:14 outside normal operating hours,2026-02-14 13:00:00
+fraud_alerts,17,TXN-F200028,11541.39,,,,,,,,,0.989,,REVIEW,,High-value debit at 02:14 outside normal operating hours,2025-12-31 22:00:00
+fraud_alerts,18,TXN-F200005,164670.33,,,,,,,,,0.899,,OPEN,,Transaction exceeds configured daily transaction limit,2026-03-24 13:00:00
+fraud_alerts,19,TXN-F200015,10082.69,,,,,,,,,0.766,,OPEN,,Same amount to same counterparty within 30 minutes,2026-02-07 08:00:00
+fraud_alerts,20,TXN-F200022,10119.81,,,,,,,,,0.836,,OPEN,,Counterparty not in approved vendor list,2025-10-23 12:00:00
+=== RISK_PORTFOLIO (50 rows) ===,,,,,,,,,,,,,,,,,
+risk_portfolio,1,,,,,,,,,,,,,,,,
+risk_portfolio,2,,,,,,,,,,,,,,,,
+risk_portfolio,3,,,,,,,,,,,,,,,,
+risk_portfolio,4,,,,,,,,,,,,,,,,
+risk_portfolio,5,,,,,,,,,,,,,,,,
+risk_portfolio,6,,,,,,,,,,,,,,,,
+risk_portfolio,7,,,,,,,,,,,,,,,,
+risk_portfolio,8,,,,,,,,,,,,,,,,
+risk_portfolio,9,,,,,,,,,,,,,,,,
+risk_portfolio,10,,,,,,,,,,,,,,,,
+risk_portfolio,11,,,,,,,,,,,,,,,,
+risk_portfolio,12,,,,,,,,,,,,,,,,
+risk_portfolio,13,,,,,,,,,,,,,,,,
+risk_portfolio,14,,,,,,,,,,,,,,,,
+risk_portfolio,15,,,,,,,,,,,,,,,,
+risk_portfolio,16,,,,,,,,,,,,,,,,
+risk_portfolio,17,,,,,,,,,,,,,,,,
+risk_portfolio,18,,,,,,,,,,,,,,,,
+risk_portfolio,19,,,,,,,,,,,,,,,,
+risk_portfolio,20,,,,,,,,,,,,,,,,
+risk_portfolio,21,,,,,,,,,,,,,,,,
+risk_portfolio,22,,,,,,,,,,,,,,,,
+risk_portfolio,23,,,,,,,,,,,,,,,,
+risk_portfolio,24,,,,,,,,,,,,,,,,
+risk_portfolio,25,,,,,,,,,,,,,,,,
+risk_portfolio,26,,,,,,,,,,,,,,,,
+risk_portfolio,27,,,,,,,,,,,,,,,,
+risk_portfolio,28,,,,,,,,,,,,,,,,
+risk_portfolio,29,,,,,,,,,,,,,,,,
+risk_portfolio,30,,,,,,,,,,,,,,,,
+risk_portfolio,31,,,,,,,,,,,,,,,,
+risk_portfolio,32,,,,,,,,,,,,,,,,
+risk_portfolio,33,,,,,,,,,,,,,,,,
+risk_portfolio,34,,,,,,,,,,,,,,,,
+risk_portfolio,35,,,,,,,,,,,,,,,,
+risk_portfolio,36,,,,,,,,,,,,,,,,
+risk_portfolio,37,,,,,,,,,,,,,,,,
+risk_portfolio,38,,,,,,,,,,,,,,,,
+risk_portfolio,39,,,,,,,,,,,,,,,,
+risk_portfolio,40,,,,,,,,,,,,,,,,
+risk_portfolio,41,,,,,,,,,,,,,,,,
+risk_portfolio,42,,,,,,,,,,,,,,,,
+risk_portfolio,43,,,,,,,,,,,,,,,,
+risk_portfolio,44,,,,,,,,,,,,,,,,
+risk_portfolio,45,,,,,,,,,,,,,,,,
+risk_portfolio,46,,,,,,,,,,,,,,,,
+risk_portfolio,47,,,,,,,,,,,,,,,,
+risk_portfolio,48,,,,,,,,,,,,,,,,
+risk_portfolio,49,,,,,,,,,,,,,,,,
+risk_portfolio,50,,,,,,,,,,,,,,,,
+=== EXPENSES (200 rows) ===,,,,,,,,,,,,,,,,,
+expenses,1,,3690.77,,Finance,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2025-10-05 00:00:00
+expenses,2,,4476.85,,IT,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2026-02-26 00:00:00
+expenses,3,,90.51,,Risk,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2025-11-16 00:00:00
+expenses,4,,2530.5,,Compliance,,,,,,,,,APPROVED,Operations,Courier and logistics,2025-11-15 00:00:00
+expenses,5,,2249.74,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-03-04 00:00:00
+expenses,6,,5273.11,,Treasury,,,,,,,,,APPROVED,Travel,International conference registration,2025-10-28 00:00:00
+expenses,7,,4992.95,,Risk,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2025-12-02 00:00:00
+expenses,8,,2020.17,,Treasury,,,,,,,,,APPROVED,Travel,International conference registration,2026-01-15 00:00:00
+expenses,9,,184.59,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-01-07 00:00:00
+expenses,10,,789.92,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Data center maintenance,2025-10-22 00:00:00
+expenses,11,,3615.55,,IT,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2025-12-17 00:00:00
+expenses,12,,19937.15,,Finance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-10-01 00:00:00
+expenses,13,,1007.09,,Risk,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2025-10-18 00:00:00
+expenses,14,,1240.5,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2026-01-14 00:00:00
+expenses,15,,2295.16,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-02-15 00:00:00
+expenses,16,,3268.94,,Compliance,,,,,,,,,APPROVED,Operations,Courier and logistics,2025-10-05 00:00:00
+expenses,17,,230.55,,Treasury,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2025-11-05 00:00:00
+expenses,18,,1365.56,,Risk,,,,,,,,,APPROVED,IT Infrastructure,Data center maintenance,2026-01-04 00:00:00
+expenses,19,,347.0,,IT,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-10-20 00:00:00
+expenses,20,,11334.77,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,Data center maintenance,2026-01-14 00:00:00
+expenses,21,,2394.97,,Treasury,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2026-01-10 00:00:00
+expenses,22,,4064.8,,IT,,,,,,,,,APPROVED,Operations,Facility maintenance,2025-10-24 00:00:00
+expenses,23,,838.86,,IT,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2026-02-21 00:00:00
+expenses,24,,4332.38,,Finance,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2026-03-15 00:00:00
+expenses,25,,8105.58,,Treasury,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2025-12-12 00:00:00
+expenses,26,,4138.38,,IT,,,,,,,,,REVIEW,IT Infrastructure,AWS Cloud Q1 billing,2026-03-13 00:00:00
+expenses,27,,3560.43,,IT,,,,,,,,,APPROVED,Travel,International conference registration,2025-12-20 00:00:00
+expenses,28,,1809.31,,Finance,,,,,,,,,PROCESSED,Personnel,Recruitment agency fee,2025-12-31 00:00:00
+expenses,29,,1847.49,,IT,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2026-01-06 00:00:00
+expenses,30,,146.7,,Risk,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2025-11-29 00:00:00
+expenses,31,,1580.01,,IT,,,,,,,,,APPROVED,Operations,Facility maintenance,2026-03-09 00:00:00
+expenses,32,,19120.0,,Risk,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-10-25 00:00:00
+expenses,33,,483.48,,Treasury,,,,,,,,,APPROVED,Operations,Stationery and printing,2025-11-11 00:00:00
+expenses,34,,4320.8,,Treasury,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2025-12-05 00:00:00
+expenses,35,,385.7,,IT,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-03 00:00:00
+expenses,36,,5287.68,,Compliance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-12-02 00:00:00
+expenses,37,,508.3,,Finance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2026-01-08 00:00:00
+expenses,38,,624.25,,Compliance,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2026-01-10 00:00:00
+expenses,39,,743.77,,Treasury,,,,,,,,,APPROVED,Personnel,Performance bonus Q4,2026-01-30 00:00:00
+expenses,40,,661.73,,Risk,,,,,,,,,APPROVED,Operations,Stationery and printing,2026-03-03 00:00:00
+expenses,41,,441.91,,Compliance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-10-18 00:00:00
+expenses,42,,3013.59,,Compliance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-10-24 00:00:00
+expenses,43,,1013.68,,Risk,,,,,,,,,PROCESSED,Personnel,Staff training — Risk module,2025-11-11 00:00:00
+expenses,44,,6495.21,,Compliance,,,,,,,,,APPROVED,Operations,Office supplies,2026-02-26 00:00:00
+expenses,45,,12492.12,,Risk,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2026-01-13 00:00:00
+expenses,46,,182.22,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2026-03-03 00:00:00
+expenses,47,,1147.33,,IT,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-12-18 00:00:00
+expenses,48,,263.86,,Compliance,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2025-12-25 00:00:00
+expenses,49,,2080.79,,Finance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-12-12 00:00:00
+expenses,50,,3871.27,,Treasury,,,,,,,,,REVIEW,Operations,Office supplies,2026-03-07 00:00:00
+expenses,51,,3293.16,,IT,,,,,,,,,APPROVED,Operations,Office supplies,2025-12-14 00:00:00
+expenses,52,,8495.81,,IT,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2026-01-27 00:00:00
+expenses,53,,396.05,,Risk,,,,,,,,,APPROVED,Personnel,Performance bonus Q4,2026-01-15 00:00:00
+expenses,54,,525.48,,Treasury,,,,,,,,,APPROVED,Travel,International conference registration,2026-03-03 00:00:00
+expenses,55,,263.04,,IT,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-02-25 00:00:00
+expenses,56,,1548.36,,Finance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-02-07 00:00:00
+expenses,57,,872.52,,Risk,,,,,,,,,APPROVED,Operations,Facility maintenance,2026-03-10 00:00:00
+expenses,58,,2130.83,,IT,,,,,,,,,APPROVED,Operations,Office supplies,2026-01-25 00:00:00
+expenses,59,,24746.67,,Risk,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2025-12-06 00:00:00
+expenses,60,,678.2,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-11-16 00:00:00
+expenses,61,,1771.46,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2026-03-10 00:00:00
+expenses,62,,345.12,,Compliance,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2025-10-09 00:00:00
+expenses,63,,94.68,,IT,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2025-11-19 00:00:00
+expenses,64,,2949.04,,Finance,,,,,,,,,PROCESSED,IT Infrastructure,AWS Cloud Q1 billing,2025-11-21 00:00:00
+expenses,65,,1895.12,,Compliance,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2025-11-14 00:00:00
+expenses,66,,707.04,,IT,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2026-01-19 00:00:00
+expenses,67,,2749.85,,IT,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-01-04 00:00:00
+expenses,68,,2378.46,,Treasury,,,,,,,,,PROCESSED,IT Infrastructure,Security software license,2026-03-15 00:00:00
+expenses,69,,6050.25,,Treasury,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2025-12-02 00:00:00
+expenses,70,,3344.17,,Finance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-12-22 00:00:00
+expenses,71,,1934.83,,IT,,,,,,,,,REVIEW,Personnel,Staff training — Risk module,2026-03-05 00:00:00
+expenses,72,,1782.56,,Finance,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2025-10-31 00:00:00
+expenses,73,,2294.7,,Compliance,,,,,,,,,PROCESSED,Operations,Courier and logistics,2026-02-25 00:00:00
+expenses,74,,20698.81,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-12-28 00:00:00
+expenses,75,,1734.71,,Treasury,,,,,,,,,REVIEW,Operations,Stationery and printing,2026-01-04 00:00:00
+expenses,76,,33618.89,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-10-23 00:00:00
+expenses,77,,440.05,,Finance,,,,,,,,,APPROVED,Travel,International conference registration,2026-01-06 00:00:00
+expenses,78,,10622.57,,Compliance,,,,,,,,,APPROVED,Operations,Office supplies,2025-11-01 00:00:00
+expenses,79,,5857.27,,Finance,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2025-12-15 00:00:00
+expenses,80,,4336.03,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-11-23 00:00:00
+expenses,81,,5897.19,,Risk,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2026-01-24 00:00:00
+expenses,82,,1046.61,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2026-02-25 00:00:00
+expenses,83,,244.79,,Treasury,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2026-01-30 00:00:00
+expenses,84,,1197.47,,Treasury,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-01-19 00:00:00
+expenses,85,,354.81,,Finance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-11-19 00:00:00
+expenses,86,,1894.31,,Finance,,,,,,,,,PROCESSED,Operations,Stationery and printing,2025-12-03 00:00:00
+expenses,87,,520.5,,Treasury,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2026-03-08 00:00:00
+expenses,88,,943.27,,Treasury,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-12-28 00:00:00
+expenses,89,,2996.26,,Risk,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-12 00:00:00
+expenses,90,,1152.9,,Compliance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-10-20 00:00:00
+expenses,91,,1746.46,,IT,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2025-10-05 00:00:00
+expenses,92,,22705.33,,IT,,,,,,,,,APPROVED,Operations,Courier and logistics,2025-12-25 00:00:00
+expenses,93,,1059.9,,Finance,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2025-12-25 00:00:00
+expenses,94,,477.4,,IT,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-11-06 00:00:00
+expenses,95,,880.78,,Compliance,,,,,,,,,APPROVED,Operations,Facility maintenance,2026-01-05 00:00:00
+expenses,96,,7371.37,,Risk,,,,,,,,,APPROVED,Operations,Facility maintenance,2026-02-28 00:00:00
+expenses,97,,4229.13,,Treasury,,,,,,,,,PROCESSED,IT Infrastructure,Security software license,2026-02-23 00:00:00
+expenses,98,,4214.24,,Treasury,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2026-02-20 00:00:00
+expenses,99,,550.5,,Treasury,,,,,,,,,APPROVED,Personnel,Performance bonus Q4,2025-12-18 00:00:00
+expenses,100,,1134.49,,Finance,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2026-02-21 00:00:00
+expenses,101,,2223.32,,Risk,,,,,,,,,REVIEW,IT Infrastructure,ERP upgrade project,2026-01-30 00:00:00
+expenses,102,,2349.09,,Compliance,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2025-12-22 00:00:00
+expenses,103,,2149.97,,Risk,,,,,,,,,REVIEW,Personnel,Recruitment agency fee,2026-02-23 00:00:00
+expenses,104,,426.61,,Compliance,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2025-12-31 00:00:00
+expenses,105,,10529.27,,Compliance,,,,,,,,,REVIEW,Compliance,Legal retainer — quarterly,2026-03-07 00:00:00
+expenses,106,,144.23,,IT,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2026-02-10 00:00:00
+expenses,107,,1198.19,,Finance,,,,,,,,,APPROVED,Travel,International conference registration,2026-02-01 00:00:00
+expenses,108,,4579.38,,IT,,,,,,,,,APPROVED,Operations,Office supplies,2026-02-04 00:00:00
+expenses,109,,2553.05,,Treasury,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2025-11-09 00:00:00
+expenses,110,,1274.0,,Risk,,,,,,,,,REVIEW,IT Infrastructure,AWS Cloud Q1 billing,2025-10-15 00:00:00
+expenses,111,,9713.77,,Risk,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-01-21 00:00:00
+expenses,112,,553.4,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Data center maintenance,2025-11-21 00:00:00
+expenses,113,,1202.09,,IT,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-10-28 00:00:00
+expenses,114,,451.45,,Finance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-10-09 00:00:00
+expenses,115,,8730.62,,Risk,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2025-11-10 00:00:00
+expenses,116,,768.58,,Compliance,,,,,,,,,APPROVED,Operations,Office supplies,2026-02-22 00:00:00
+expenses,117,,24720.64,,Compliance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-01-29 00:00:00
+expenses,118,,5473.67,,Finance,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2025-10-08 00:00:00
+expenses,119,,11494.14,,Treasury,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-30 00:00:00
+expenses,120,,2396.65,,Treasury,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2025-10-19 00:00:00
+expenses,121,,3685.3,,Finance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2026-02-24 00:00:00
+expenses,122,,168.3,,Compliance,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2026-02-13 00:00:00
+expenses,123,,7112.07,,Treasury,,,,,,,,,APPROVED,Operations,Office supplies,2026-02-17 00:00:00
+expenses,124,,10152.61,,Compliance,,,,,,,,,APPROVED,Operations,Courier and logistics,2025-12-30 00:00:00
+expenses,125,,12529.08,,Compliance,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2026-02-10 00:00:00
+expenses,126,,118.32,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2025-12-31 00:00:00
+expenses,127,,1808.36,,IT,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2025-10-29 00:00:00
+expenses,128,,811.29,,Finance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-05 00:00:00
+expenses,129,,8629.81,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-10-10 00:00:00
+expenses,130,,9490.82,,IT,,,,,,,,,APPROVED,Operations,Office supplies,2025-10-11 00:00:00
+expenses,131,,97.56,,Compliance,,,,,,,,,REVIEW,Personnel,Recruitment agency fee,2025-10-06 00:00:00
+expenses,132,,8503.74,,IT,,,,,,,,,APPROVED,Operations,Stationery and printing,2025-10-14 00:00:00
+expenses,133,,26219.33,,Compliance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-12-27 00:00:00
+expenses,134,,162.4,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2026-02-15 00:00:00
+expenses,135,,654.6,,Treasury,,,,,,,,,APPROVED,Travel,International conference registration,2025-12-29 00:00:00
+expenses,136,,1712.79,,IT,,,,,,,,,REVIEW,IT Infrastructure,ERP upgrade project,2025-12-04 00:00:00
+expenses,137,,4374.31,,Risk,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2026-02-12 00:00:00
+expenses,138,,6075.63,,Finance,,,,,,,,,REVIEW,Travel,Flight booking — Delhi summit,2025-11-22 00:00:00
+expenses,139,,383.79,,Risk,,,,,,,,,APPROVED,Operations,Office supplies,2025-11-30 00:00:00
+expenses,140,,521.07,,Compliance,,,,,,,,,APPROVED,Travel,International conference registration,2025-10-22 00:00:00
+expenses,141,,1539.21,,Compliance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2026-03-18 00:00:00
+expenses,142,,4251.39,,IT,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2025-12-07 00:00:00
+expenses,143,,8389.05,,IT,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2025-12-13 00:00:00
+expenses,144,,535.73,,IT,,,,,,,,,APPROVED,Operations,Facility maintenance,2025-11-30 00:00:00
+expenses,145,,4269.94,,Treasury,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2025-10-10 00:00:00
+expenses,146,,259.44,,IT,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-12-07 00:00:00
+expenses,147,,201.55,,Compliance,,,,,,,,,APPROVED,Travel,International conference registration,2026-02-20 00:00:00
+expenses,148,,11010.97,,IT,,,,,,,,,APPROVED,Personnel,Performance bonus Q4,2025-12-10 00:00:00
+expenses,149,,20062.9,,Risk,,,,,,,,,APPROVED,IT Infrastructure,Data center maintenance,2026-03-17 00:00:00
+expenses,150,,876.86,,IT,,,,,,,,,APPROVED,Travel,Client visit — Mumbai,2025-12-30 00:00:00
+expenses,151,,1839.87,,Treasury,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-11-22 00:00:00
+expenses,152,,554.49,,Compliance,,,,,,,,,PROCESSED,Travel,Team offsite — Pune,2025-12-25 00:00:00
+expenses,153,,7363.34,,IT,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-02-08 00:00:00
+expenses,154,,2730.17,,IT,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2026-03-16 00:00:00
+expenses,155,,1995.99,,IT,,,,,,,,,APPROVED,Operations,Stationery and printing,2025-10-14 00:00:00
+expenses,156,,7084.18,,Risk,,,,,,,,,APPROVED,Personnel,Performance bonus Q4,2026-01-01 00:00:00
+expenses,157,,1124.01,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-01-01 00:00:00
+expenses,158,,6357.73,,Risk,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-02-27 00:00:00
+expenses,159,,360.68,,Finance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-02-25 00:00:00
+expenses,160,,573.59,,Treasury,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-01-29 00:00:00
+expenses,161,,7305.8,,Treasury,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-02-20 00:00:00
+expenses,162,,4127.61,,Finance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-01-13 00:00:00
+expenses,163,,6096.94,,Risk,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-02-08 00:00:00
+expenses,164,,1368.19,,Compliance,,,,,,,,,APPROVED,Compliance,RBI inspection preparation,2025-10-25 00:00:00
+expenses,165,,830.85,,IT,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-06 00:00:00
+expenses,166,,518.55,,Finance,,,,,,,,,APPROVED,Operations,Facility maintenance,2025-12-10 00:00:00
+expenses,167,,658.9,,Finance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-11-13 00:00:00
+expenses,168,,1205.77,,Compliance,,,,,,,,,APPROVED,Travel,International conference registration,2026-01-18 00:00:00
+expenses,169,,1453.33,,Treasury,,,,,,,,,PROCESSED,Personnel,Salaries — March 2026,2025-11-05 00:00:00
+expenses,170,,827.02,,Risk,,,,,,,,,APPROVED,Travel,International conference registration,2026-03-11 00:00:00
+expenses,171,,138.88,,Compliance,,,,,,,,,APPROVED,Travel,International conference registration,2026-03-10 00:00:00
+expenses,172,,5240.86,,IT,,,,,,,,,APPROVED,IT Infrastructure,ERP upgrade project,2026-01-29 00:00:00
+expenses,173,,2514.5,,Risk,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2025-11-24 00:00:00
+expenses,174,,2943.13,,IT,,,,,,,,,APPROVED,Operations,Courier and logistics,2026-03-07 00:00:00
+expenses,175,,22451.54,,IT,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-03-11 00:00:00
+expenses,176,,4015.01,,Treasury,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2025-12-23 00:00:00
+expenses,177,,3130.75,,Compliance,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2025-11-02 00:00:00
+expenses,178,,430.54,,Compliance,,,,,,,,,APPROVED,Operations,Courier and logistics,2026-01-13 00:00:00
+expenses,179,,5997.01,,Compliance,,,,,,,,,APPROVED,Personnel,Recruitment agency fee,2025-10-14 00:00:00
+expenses,180,,1129.46,,Finance,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-22 00:00:00
+expenses,181,,530.01,,IT,,,,,,,,,APPROVED,IT Infrastructure,AWS Cloud Q1 billing,2025-12-30 00:00:00
+expenses,182,,6295.5,,Risk,,,,,,,,,APPROVED,Operations,Facility maintenance,2025-12-14 00:00:00
+expenses,183,,414.74,,Risk,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-11-10 00:00:00
+expenses,184,,35612.68,,Treasury,,,,,,,,,APPROVED,IT Infrastructure,Security software license,2026-01-11 00:00:00
+expenses,185,,5697.12,,Treasury,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2026-02-28 00:00:00
+expenses,186,,799.95,,Compliance,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2026-03-17 00:00:00
+expenses,187,,1209.35,,Treasury,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2025-12-02 00:00:00
+expenses,188,,1405.05,,IT,,,,,,,,,APPROVED,Personnel,Salaries — March 2026,2025-11-29 00:00:00
+expenses,189,,610.21,,Finance,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2026-02-03 00:00:00
+expenses,190,,2503.72,,IT,,,,,,,,,APPROVED,Compliance,Legal retainer — quarterly,2025-10-16 00:00:00
+expenses,191,,10022.15,,Finance,,,,,,,,,APPROVED,Personnel,Staff training — Risk module,2025-11-23 00:00:00
+expenses,192,,1530.53,,Risk,,,,,,,,,REVIEW,Personnel,Performance bonus Q4,2025-10-21 00:00:00
+expenses,193,,90.72,,Risk,,,,,,,,,APPROVED,Compliance,Basel IV compliance audit,2026-01-21 00:00:00
+expenses,194,,3267.72,,Compliance,,,,,,,,,APPROVED,Compliance,IFRS 9 advisory fee,2026-02-18 00:00:00
+expenses,195,,851.21,,Compliance,,,,,,,,,APPROVED,Travel,Team offsite — Pune,2026-02-22 00:00:00
+expenses,196,,1915.48,,Risk,,,,,,,,,REVIEW,Operations,Facility maintenance,2025-12-24 00:00:00
+expenses,197,,1101.72,,Compliance,,,,,,,,,APPROVED,Operations,Office supplies,2025-10-02 00:00:00
+expenses,198,,1210.33,,IT,,,,,,,,,APPROVED,Travel,Flight booking — Delhi summit,2025-11-10 00:00:00
+expenses,199,,984.03,,Risk,,,,,,,,,REVIEW,Travel,Team offsite — Pune,2026-01-12 00:00:00
+expenses,200,,3693.92,,Risk,,,,,,,,,APPROVED,Operations,Office supplies,2025-10-27 00:00:00
